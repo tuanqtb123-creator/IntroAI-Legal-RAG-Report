@@ -1,0 +1,19 @@
+\unnumchapter{MỞ ĐẦU}
+
+Văn bản pháp luật có cấu trúc rõ về hình thức nhưng việc tìm đúng quy định để trả lời một câu hỏi thông thường vẫn đòi hỏi nhiều bước. Người tra cứu có thể biết tình huống cần giải quyết mà chưa biết tên luật, số Điều hoặc thuật ngữ được sử dụng trong văn bản. Một hệ thống chỉ khớp từ khóa dễ bỏ sót cách diễn đạt tương đương; một mô hình sinh ngôn ngữ đơn thuần lại khó bảo đảm nguồn gốc của nội dung trả lời. Với bài toán này, tìm đúng căn cứ và cho phép kiểm tra căn cứ là hai yêu cầu gắn liền nhau.
+
+Retrieval-Augmented Generation (RAG) kết hợp truy hồi từ một kho tài liệu bên ngoài với thành phần tạo câu trả lời. Công trình của Lewis và cộng sự cho thấy cách kết nối bộ nhớ phi tham số với mô hình sinh có tham số trong các tác vụ cần tri thức~\cite{lewis2020rag}. Trong phạm vi học phần, nhóm vận dụng cách tổ chức pipeline này để xây dựng hệ thống hỏi đáp trên một corpus pháp luật tiếng Việt hữu hạn. Báo cáo tập trung giải thích cách hệ thống tìm đoạn văn, chọn bằng chứng và trả lời kèm tham chiếu đến văn bản, Điều luật.
+
+Đối tượng khảo sát là repository \repo, nhánh \code{main}, tại commit:\par
+\begin{center}\snapshot\end{center}
+Mốc khảo sát là ngày 03/12/2026. Mọi mô tả chức năng và cấu hình trong báo cáo đều gắn với phiên bản này~\cite{projectcode}. Việc khảo sát chỉ đọc mã nguồn và dữ liệu; không sửa chương trình, không dựng lại chỉ mục gốc và không thực hiện huấn luyện mô hình.
+
+Mục tiêu của đồ án là xây dựng một quy trình hỏi đáp có thể chạy bằng CPU, hỗ trợ tiếng Việt, kết hợp truy hồi từ khóa và vector, đồng thời trả về tên văn bản, số Điều và URL nguồn. Đầu ra mặc định được \textbf{trích xuất từ văn bản}, không phải văn bản do LLM sinh ra. Nhánh LLM được cài đặt như một tùy chọn diễn đạt câu trả lời. Vì vậy, tên đề tài RAG được hiểu theo kiến trúc truy hồi tăng cường trả lời; báo cáo không đồng nhất chế độ mặc định với mô hình RAG được huấn luyện đầu cuối trong bài báo gốc.
+
+Nhóm có bốn thành viên: ba thành viên phụ trách xây dựng hệ thống và một thành viên phụ trách báo cáo, slide. Báo cáo này chỉ thực hiện phần tài liệu viết. Danh tính thành viên, giảng viên, đơn vị đào tạo và thông tin học phần chưa được cung cấp đầy đủ nên để các ô thay thế rõ ràng trên trang bìa. Không suy ra các thông tin này từ báo cáo mẫu của nhóm khác.
+
+Về phương pháp, báo cáo kết hợp đọc ba tài liệu nền tảng với phân tích tài liệu kỹ thuật, cấu hình, luồng gọi hàm, dữ liệu chỉ mục và bộ kiểm thử của dự án. Ba tài liệu gồm giáo trình của Manning và cộng sự~\cite{manning2008ir}, nghiên cứu RAG của Lewis và cộng sự~\cite{lewis2020rag}, và nghiên cứu truy hồi pháp luật Việt Nam bằng dữ liệu tổng hợp của Pham Tien Son và cộng sự~\cite{pham2024synthetic}. Báo cáo mẫu chỉ được tham khảo về hình thức: trang thông tin, mục lục, công thức, bảng và cách trình bày học thuật; không được dùng làm nguồn khoa học hoặc sao chép nội dung.
+
+Phạm vi dữ liệu tại commit khảo sát gồm bảy văn bản, 3.281 chunk trong chỉ mục và 30 câu hỏi phát triển. Một số số liệu mô tả trong README khác với tệp dữ liệu thực tế. Báo cáo giữ tách biệt \emph{số liệu kiểm đếm hiện tại} với \emph{kết quả thực nghiệm được tài liệu dự án công bố}; các sai khác và giới hạn tái lập được phân tích ở Chương~\ref{chap:evaluation}. Các minh họa về Điều luật là ví dụ xử lý dữ liệu trong corpus, không phải xác nhận tình trạng hiệu lực hiện hành hay tư vấn cho một trường hợp cá nhân.
+
+Bốn chương của báo cáo lần lượt trình bày cơ sở lý thuyết; phân tích và thiết kế; triển khai; thực nghiệm và đánh giá. Cách sắp xếp này đi từ nguyên lý tới quyết định thiết kế, sau đó tới bằng chứng thực thi và giới hạn kết luận. Phần kết luận tổng hợp kết quả và đề xuất những bước phát triển có thể kiểm chứng.

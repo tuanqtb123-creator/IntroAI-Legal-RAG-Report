@@ -1,0 +1,135 @@
+\chapter{TRIỂN KHAI HỆ THỐNG}
+\label{chap:implementation}
+
+\section{Công nghệ và tổ chức mã nguồn}
+
+Hệ thống được triển khai bằng Python, chia thành các gói theo trách nhiệm. \code{text/} chuẩn hóa và token hóa; \code{ingest/} nạp dữ liệu, nhận diện cấu trúc và chia chunk; \code{index/} dựng chỉ mục và truy hồi; \code{generate/} chọn câu hoặc gọi LLM; \code{eval/} đánh giá; \code{api/} cung cấp dịch vụ và giao diện~\cite{projectcode}. Cách chia này tương ứng với ranh giới xử lý ở Chương~\ref{chap:design}, giúp kiểm tra độc lập từng bước.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Công nghệ được khai báo hoặc sử dụng trong repository}
+\label{tab:technologies}
+\input{tables/technologies}
+\end{table}
+
+Tệp \code{requirements.txt} quy định các khoảng phiên bản thay vì khóa tuyệt đối mọi dependency. Torch và Sentence Transformers có thể không cần cho đường chạy hashing, nhưng vẫn nằm trong danh sách cài đặt mặc định. Điều này giải thích sự khác nhau giữa ``tùy chọn về chức năng'' và ``được pip cài khi dùng nguyên requirements''. Muốn tái lập thí nghiệm neural chặt chẽ cần ghi thêm phiên bản gói thực tế, revision mô hình và thông tin máy.
+
+Cấu hình dùng lớp \code{Settings} trong \code{config.py}, với biến môi trường có tiền tố \code{LEGAL_RAG_}. Các giá trị quan trọng gồm bộ mã hóa, số ứng viên ở từng tầng, ngưỡng tin cậy, chế độ LLM, cờ parent và MMR. Đường dẫn dữ liệu được quy về thư mục gốc dự án. Đây là cấu hình của hệ thống RAG; mã nguồn LaTeX của báo cáo chỉ ghi nhận các đường dẫn để giải thích và không phụ thuộc vào chúng khi biên dịch.
+
+Các lớp dữ liệu trong \code{types.py} mô tả văn bản, chunk, đoạn đã chấm điểm, citation, trace và câu trả lời. \code{ScoredChunk} giữ cả điểm tổng lẫn các thành phần như BM25, dense, coverage. Nhờ đó, bộ trả lời có thể tiếp tục dùng các tín hiệu xếp hạng và bộ đánh giá có thể truy nguyên các Điều đã lấy. Đây là điểm thuận lợi cho phân tích lỗi, dù chưa có dashboard phân tích chi tiết riêng.
+
+\section{Xây dựng corpus và chỉ mục}
+
+Lệnh \code{python -m legal_rag ingest} đọc dữ liệu theo pipeline chuẩn hóa và chunking. Đường mặc định trỏ tới JSONL văn bản đã chuẩn hóa. Bộ nạp còn hỗ trợ TXT, Markdown, HTML, PDF, DOCX, JSON và JSONL. DOCX được đọc trực tiếp từ XML trong gói tài liệu; HTML được bỏ thẻ có giữ các ngắt khối cần thiết. Các khả năng đầu vào này là những nhánh cài đặt, không phải bằng chứng corpus thực nghiệm có đủ mọi định dạng.
+
+Sau khi có corpus, lệnh \code{python -m legal_rag build-index} tạo BM25 và vector. Văn bản đưa vào cả hai chỉ mục lấy từ \code{chunk.text}. Nếu bật doc2query và cung cấp ánh xạ truy vấn tổng hợp, chương trình ghép tối đa ba câu hỏi bổ sung cho mỗi chunk trước khi đánh chỉ mục. Chỉ mục lưu kèm hiện có \code{doc2query=false}, nên không gán kết quả đánh giá công bố cho kỹ thuật mở rộng này.
+
+Các tệp lưu trữ chính là \code{chunks.jsonl}, \code{parents.jsonl}, \code{bm25.pkl}, \code{embeddings.npy}, \code{chunk_ids.json}, các tệp metadata và \code{manifest.json}. Bộ nạp ưu tiên chunk trong thư mục chỉ mục, giúp việc tìm kiếm dùng đúng các dòng đã mã hóa. Văn bản đầy đủ và metadata cấp văn bản vẫn được đọc từ corpus. Vì vậy, ``chỉ mục tự chứa'' trong mô tả dự án chủ yếu áp dụng cho chunk/parent, không nên hiểu là có thể xóa mọi tệp corpus mà hệ thống vẫn chạy đầy đủ.
+
+Tại commit khảo sát, cả \code{data/corpus/chunks.jsonl} và \code{data/index/chunks.jsonl} đều có 3.281 dòng; ma trận vector có kích thước $3.281\times384$; danh sách parent có 697 dòng. Manifest ghi 31.059 token phân biệt và độ dài BM25 trung bình 506,183 token. Độ dài này được tính sau token hóa nhiều kênh, nên không phải số từ tiếng Việt trung bình trong một chunk. Chunk có header và chồng lấn; kiểm đếm độ dài \code{text} nằm trong khoảng 86--1.893 ký tự.
+
+Tính nhất quán giữa số dòng chunk và số vector là điều kiện bắt buộc khi nạp. Nếu số lượng không khớp, chương trình báo lỗi và yêu cầu dựng lại. Nếu chữ ký embedder khác chữ ký ghi trong chỉ mục, nhánh dense bị tắt hoặc phát sinh lỗi khi yêu cầu bắt buộc dense. Kiểm tra chữ ký chỉ dựa trên tên/định danh đang lưu, không xác nhận bằng hàm băm toàn bộ trọng số mô hình. Trường \code{text_hash} trong metadata hiện rỗng, nên dấu vết nguồn còn có thể tăng cường.
+
+Để bảo toàn mốc khảo sát, lần thực hiện báo cáo không chạy lại ingest hoặc build-index trên dữ liệu gốc. Chạy lặp chuẩn hóa có thể làm thay đổi ranh giới chunk, như chính README đã lưu ý. Kiểm thử tích hợp sử dụng corpus nhỏ và thư mục tạm riêng; số liệu của fixture đó không được đưa vào Bảng~\ref{tab:corpus}.
+
+\section{Cài đặt tokenizer, BM25 và tìm kiếm vector}
+
+Tokenizer lấy các chuỗi chữ/số bằng biểu thức chính quy, chuyển chữ thường, lọc hư từ rồi tạo ba kênh token. Ví dụ ``đất đai'' có thể tạo \code{w:đất}, \code{w:đai}, \code{f:dat}, \code{f:dai}, \code{b:dat_dai}. Prefix tách các kênh tránh đụng định danh và hỗ trợ truy vấn không dấu. Tokenizer không phải bộ phân đoạn từ tiếng Việt như Underthesea; không nên mô tả nó là đã nhận diện mọi từ ghép.
+
+Bộ lọc hư từ nền giữ phủ định, nhưng reranker và bộ chọn câu dùng thêm tập từ loại trừ riêng. Các tập này có thể bỏ những từ như \code{khong}, \code{duoc}, \code{phai} khi tính coverage; đặc trưng loại câu hỏi chỉ bổ sung lại một phần tín hiệu. Vì vậy, việc giữ phủ định trong chỉ mục không bảo đảm mọi tầng xếp hạng đều bảo toàn đầy đủ khác biệt phủ định. Đây là trường hợp nên kiểm thử bằng các cặp câu đối nghĩa.
+
+BM25 tự xây danh sách posting từ tần suất token của từng chunk. Khi tìm kiếm, chương trình chỉ cộng điểm từ các posting tương ứng token truy vấn, áp dụng trọng số lặp truy vấn $1+\ln f(t,q)$ và chọn các điểm dương. Nếu có mặt nạ văn bản, ứng viên ngoài tập được đặt điểm âm vô cùng. Công thức triển khai tương ứng với \eqref{eq:bm25}; không sử dụng thư viện \code{rank_bm25}.
+
+Nhánh vector dùng wrapper \code{SentenceTransformerEmbedder}. Nó chuẩn hóa L2 ngay khi mã hóa và hỗ trợ các tiền tố truy vấn/tài liệu cho một số họ mô hình. Với MiniLM đa ngữ trong cấu hình, vector có 384 chiều. \code{DenseIndex.search} thực hiện phép nhân ma trận $V\mathbf q$ rồi dùng \code{argpartition} để lấy ứng viên tốt; chỉ sắp xếp lại phần được chọn. Cài đặt này là brute-force NumPy, không có FAISS hoặc HNSW trong luồng hiện tại.
+
+Khi không nạp được mô hình ở chế độ \code{auto}, chương trình có thể chuyển sang hashing. Tuy nhiên, chỉ mục lưu kèm được mã hóa bằng MiniLM; hashing không thể dùng các vector MiniLM như thể cùng không gian. Bộ kiểm tra chữ ký sẽ tắt dense. Muốn chạy hybrid với hashing phải dựng chỉ mục hashing riêng. Khi phân tích kết quả, cần xác nhận nhánh dense thực sự hoạt động thay vì chỉ nhìn cấu hình \code{embedder=auto}.
+
+\section{Cài đặt hợp nhất và xếp hạng lại}
+
+Hàm \code{reciprocal_rank_fusion} nhận các danh sách \code{(doc_idx, score)} đã sắp xếp. Nó cộng $w_r/(60+\operatorname{rank})$ cho mỗi lần ứng viên xuất hiện, rồi sắp giảm dần tổng. Khi bằng điểm RRF, mã dùng điểm gốc lớn nhất để phá hòa. Đây là một chi tiết thực thi có thể làm hai thứ tự khác nhau khi các nhánh cung cấp cùng tập vị trí. Ngoài RRF còn có weighted fusion sau chuẩn hóa min--max, nhưng mặc định không chọn cách này.
+
+Heuristic reranker chuẩn hóa riêng điểm dense và BM25 trong tập ứng viên. Gọi $D,B,C,P,T,T_p,T_c,Q,U,A$ lần lượt là điểm dense, BM25, coverage, khớp cụm nội dung, khớp từ tiêu đề, bigram tiêu đề, coverage tiêu đề, khớp loại câu hỏi, định ngữ số lượng và khớp số Điều. Điểm thực thi có thể viết:
+\begin{equation}
+\begin{split}
+ s_h={}&0{,}24D+0{,}22B+0{,}20C+0{,}05P+0{,}04T\\
+       &+0{,}08T_p+0{,}09T_c+0{,}08Q+0{,}10U+0{,}10A.
+\end{split}
+\label{eq:heuristic}
+\end{equation}
+$U$ nằm trong $[-1,1]$ và $A$ là chỉ báo khớp số Điều được hỏi. Một số đặc trưng còn lại nằm trong $[0,1]$. Đây là hàm xếp hạng theo luật, không phải mô hình learning-to-rank có trọng số học từ dữ liệu. Tổng hệ số và các khoản thưởng cũng không được dùng như một phân phối xác suất.
+
+Đặc trưng loại câu hỏi ưu tiên đoạn có đơn vị ngày/tháng/năm khi hỏi thời hạn, có tỷ lệ hoặc đơn vị tiền khi hỏi mức hưởng, có tuổi khi hỏi độ tuổi. Với định ngữ số lượng, chương trình cộng hoặc trừ điểm nếu tiêu đề khớp hay mâu thuẫn giữa ``một'', ``hai'' và danh từ đi kèm. Cách này giải quyết một số nhiễu từ vựng nhưng không đủ phân biệt hai Điều cùng nói về ``hai thành viên'' ở hai hoàn cảnh khác nhau.
+
+Late interaction lấy token embedding từ Sentence Transformer rồi tính MaxSim trên một tập ứng viên nhỏ, có cache cho tài liệu. Nó không lưu sẵn chỉ mục ColBERT được nén hoặc huấn luyện late interaction như bài báo của Pham Tien Son và cộng sự. Cross-encoder là mô hình chấm cặp có sẵn, nạp khi được chọn. Nếu các nhánh neural này lỗi, mã có đường quay về heuristic và ghi cảnh báo; khi dùng hashing với lựa chọn \code{late}, điều kiện loại embedder có thể khiến chương trình chỉ giữ thứ tự điểm ứng viên thay vì chạy late interaction.
+
+MMR chỉ chạy khi hệ số cấu hình lớn hơn không và có vector phù hợp. Tương tự, mở rộng parent chỉ chạy khi được yêu cầu. Không có kết quả ablation lưu kèm cho MMR, parent, weighted fusion hoặc reranker neural; báo cáo trình bày chúng là khả năng cài đặt và hướng thực nghiệm, không đưa bảng cải thiện giả định.
+
+\section{Quy trình xử lý câu hỏi và trích xuất câu trả lời}
+
+Hàm \code{RAGAnswerer.ask} bỏ khoảng trắng thừa, xử lý câu rỗng, gọi \code{LegalIndex.search} và tạo trace. Nếu không có ứng viên, nó trả thông báo thiếu căn cứ. Nếu có tuyến tra cứu Điều trực tiếp, chương trình trả chế độ \code{article-lookup} với điểm cố định 0,92. Giá trị cố định này không phải tỷ lệ đúng đo từ dữ liệu. Một số câu hỏi yêu cầu xem nội dung Điều được trả phần thân có giới hạn ký tự, nên có thể bị cắt và không đại diện toàn Điều.
+
+Với truy hồi thường, chương trình focus theo \eqref{eq:focus}, rồi tạo pool câu từ \code{raw_text}. Tiêu đề Điều được bỏ trước khi tách để tránh chọn mảnh tiêu đề như nội dung trả lời. Câu quá ngắn, quá dài hoặc thiếu token nội dung thường bị loại; các điểm liệt kê có ngưỡng riêng. Điểm một câu $s$ được tính gần dạng:
+\begin{equation}
+ u(s)=0{,}58C_s+0{,}15Q_s+0{,}10T_s+0{,}12R_s
+       +B_{\mathrm{pos}}+B_{\mathrm{group}}+0{,}10H_s.
+ \label{eq:sentence}
+\end{equation}
+$C_s$ là độ phủ từ câu hỏi có trọng số IDF ước lượng trên pool câu; $Q_s$ là đặc trưng loại câu hỏi; $T_s$ là mức khớp tiêu đề; $R_s$ là điểm chunk tương đối; $H_s$ là khớp gợi ý cực trị như ``tối đa'', ``ít nhất''. Hai khoản $B$ thưởng vị trí và ưu tiên nhóm Điều đứng đầu. Mã còn điều chỉnh câu dài, câu dẫn nhập và câu liệt kê; do đó \eqref{eq:sentence} là phần lõi, không phải toàn bộ mọi nhánh rẽ.
+
+Các câu được chọn được khử trùng bằng độ tương đồng tập token và chuỗi chuẩn hóa. Mặc định giới hạn bốn câu; khi phát hiện câu hỏi liệt kê, giới hạn tăng ít nhất lên 12. \code{compose_answer} gom theo parent/Điều và giữ nhiều nhất hai nhóm có điểm câu gần nhóm đầu. Cách ghép này có thể giúp người dùng đọc trực tiếp căn cứ, nhưng thứ tự ưu tiên theo điểm không bảo đảm tái hiện nguyên trật tự Điều luật.
+
+Điểm tin cậy extractive dùng các đặc trưng của chunk đứng đầu và sự tồn tại câu đã chọn. Viết $C'$ là coverage đã điều chỉnh theo độ dài câu hỏi, $B_0$ là điểm BM25 gốc, $P,T$ là khớp cụm và tiêu đề, $I_s$ là chỉ báo có câu được chọn:
+\begin{equation}
+ \gamma_0=0{,}40C'+0{,}28\frac{B_0}{B_0+8}
+ +0{,}14P+0{,}10T+0{,}08I_s.
+ \label{eq:confidence}
+\end{equation}
+Phân số BM25 được đặt bằng không nếu $B_0\leq0$. Với câu hỏi có ít nhất ba token nội dung, coverage dưới 0,7 và khớp cụm dưới 0,15, mã nhân thêm 0,72. Cuối cùng điểm bị chặn trong $[0,1]$. Hệ thống chỉ giữ câu trả lời extractive nếu điểm đạt 0,60 và có citation; nếu không, thay bằng thông báo thiếu căn cứ.
+
+Ví dụ câu hỏi thai sản trong bộ phát triển có Điều vàng 139 của Bộ luật Lao động 2019 và cụm vàng ``06 tháng''. Pipeline mong muốn tìm chunk chứa Điều này, chọn câu có đơn vị tháng và gắn nguồn luật. Ví dụ mô tả quan hệ giữa câu hỏi, nhãn và thuật toán; không phải một lần chạy mới bằng MiniLM. Các số điểm, thời gian trả lời trong README không được sao chép vào ví dụ này như bằng chứng thực thi hiện tại.
+
+\section{Nhánh LLM và các chức năng tùy chọn}
+
+\code{build_llm} trả \code{None} khi provider là \code{extractive}, \code{offline} hoặc \code{none}. Khi chọn provider khác, client gửi yêu cầu chat tới endpoint tương thích OpenAI; với Ollama và URL mặc định, nó chuyển sang địa chỉ cục bộ. Mô hình mặc định trong cấu hình là một tên dịch vụ, không có nghĩa mô hình đó đã được gọi trong thực nghiệm. Chế độ mặc định không cần khóa API và không phát sinh chi phí gọi LLM.
+
+Ngữ cảnh được đánh số \code{[S1]}, \code{[S2]}, kèm tên luật, số hiệu, Điều và Khoản nếu có. Hàm đóng gói có ngân sách 9.000 ký tự, nhưng vẫn giữ khối đầu tiên dù nó vượt ngân sách để tránh ngữ cảnh rỗng. Vì vậy, không mô tả con số này như giới hạn tuyệt đối cho mọi request. Prompt yêu cầu nêu căn cứ, giữ marker, chỉ dùng ngữ cảnh và từ chối khi thiếu thông tin~\cite{projectcode}.
+
+Client có timeout và thử lại khi có lỗi. Nếu cuối cùng phát sinh \code{LLMError}, bộ trả lời chuyển về extractive và ghi cảnh báo. Hậu xử lý marker bỏ nguồn không tồn tại và đánh lại số. Nếu mô hình không có marker hợp lệ, chương trình cảnh báo; nó không thực hiện kiểm chứng suy diễn giữa từng câu với nguồn. Điểm tin cậy LLM cũng là công thức khác với \eqref{eq:confidence}, nên không nên so trực tiếp hai điểm như xác suất cùng thang hiệu chuẩn.
+
+Hai tùy chọn nghiên cứu khác là sinh dữ liệu tổng hợp và fine-tune embedder. \code{synthetic.py} sinh truy vấn từ mẫu tiêu đề Điều, đơn vị số và từ khóa, không gọi Llama 3. Script \code{finetune_embedder.py} tạo cặp câu hỏi--chunk dương và dùng \code{MultipleNegativesRankingLoss}. Có script chưa phải bằng chứng đã chạy: repository không lưu mô hình đầu ra hoặc log huấn luyện chứng minh fine-tune, và chỉ mục hiện tại mang chữ ký MiniLM gốc. Báo cáo không tuyên bố đã cải thiện embedding bằng huấn luyện miền pháp luật.
+
+\section{CLI, API và giao diện người dùng}
+
+CLI cung cấp các lệnh ingest, build-index, search, ask, eval, synthetic, stats và serve. \code{search} phục vụ quan sát danh sách truy hồi; \code{ask} chạy cả chuỗi trả lời. Các lựa chọn \code{--method} và \code{--reranker} giúp thay phương thức mà không cần sửa mã. Tuy nhiên, đặt cờ chưa bảo đảm mô hình tương ứng sẵn có; trace và cảnh báo cần được đọc để xác định đường chạy thực tế.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Các điểm truy cập HTTP đã được cài đặt}
+\label{tab:api}
+\begin{tabularx}{\textwidth}{p{2.1cm}p{3.0cm}Y}
+\toprule
+Phương thức & Đường dẫn & Chức năng\\
+\midrule
+GET & \code{/} & Trả giao diện HTML tĩnh\\
+GET & \code{/health}, \code{/stats} & Trạng thái chỉ mục, thống kê dữ liệu\\
+GET & \code{/documents} & Danh mục văn bản, số Điều và chunk\\
+GET & \code{/examples} & Câu hỏi mẫu từ tập JSONL\\
+POST & \code{/ask} & Hỏi đáp kèm citation, confidence, cảnh báo\\
+GET / POST & \code{/search} & Tìm kiếm các chunk theo truy vấn\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Request hỏi đáp có các trường \code{question}, \code{top_k}, \code{doc_ids}, \code{method}, \code{reranker}. FastAPI kiểm tra độ dài câu hỏi từ 1 đến 1.000 ký tự và top-$k$ trong khoảng 1--50 khi được cung cấp. Với lỗi thiếu chỉ mục, API có nhánh trả HTTP 503. Đầu ra có cấu trúc phù hợp cho giao diện hiển thị câu trả lời, nguồn, chế độ và thời gian xử lý.
+
+Đối tượng chỉ mục được nạp lười và giữ dùng chung, có khóa đồng bộ khi khởi tạo. Cách này giúp thao tác import không phải tải mô hình ngay, nhưng request đầu tiên cần dùng chỉ mục có thể chịu thêm độ trễ. Endpoint health cũng có thể gọi thống kê chỉ mục, vì vậy không luôn là phép kiểm tra trạng thái hoàn toàn không khởi tạo mô hình. Khi đo hiệu năng cần phân biệt khởi tạo dịch vụ, nạp model và truy vấn ở trạng thái đã sẵn sàng.
+
+Giao diện HTML/CSS/JavaScript có hai chế độ hỏi đáp và tìm kiếm, bộ lọc văn bản, lựa chọn truy hồi và vùng hiển thị đoạn nguồn. Frontend không cần CDN. Báo cáo không chèn ảnh giao diện dựng giả hoặc dùng ảnh như bằng chứng thực nghiệm. Các chức năng giao diện được xác nhận từ tệp HTML và kiểm thử API, chưa phải kiểm thử thao tác trực tiếp trên trình duyệt trong lần khảo sát này.
+
+\section{Kiểm thử và dấu vết kiểm chứng}
+
+Bộ test bao phủ chuẩn hóa, tokenizer, cấu trúc, chunking, BM25, fusion, phân tích câu hỏi, rerank, extractive, metric, synthetic và luồng tích hợp. Test tích hợp tạo văn bản nhỏ, dựng chỉ mục hashing, hỏi đáp và kiểm tra API bằng TestClient. Đây là phép kiểm tra hành vi chương trình trong môi trường được kiểm soát; fixture không được coi là nguồn pháp luật chính thức hoặc tập đánh giá chất lượng trên corpus thực.
+
+Trong lần khảo sát, lệnh pytest trên toàn bộ \code{tests/} cho kết quả \textbf{66 passed in 2.07s}. Python được chạy không ghi bytecode, tắt plugin tự nạp và cache pytest; dữ liệu tạm được chuyển ra ngoài repository. Kiểm tra Git sau đó không phát hiện thay đổi mã nguồn hoặc dữ liệu được theo dõi. Kết quả này cập nhật con số 64 test được nêu trong README, nhưng không sửa README của dự án.
+
+Việc 66 test đạt chứng minh các ca kiểm thử hiện có chạy qua, không xác nhận độ chính xác tổng quát của hỏi đáp hoặc chế độ neural tùy chọn. Không có lần gọi LLM thật, không huấn luyện mô hình, không chạy lại đánh giá MiniLM trên 30 câu trong lần làm báo cáo. Sự phân biệt giữa kiểm thử chức năng và đánh giá chất lượng được giữ xuyên suốt Chương~\ref{chap:evaluation}.

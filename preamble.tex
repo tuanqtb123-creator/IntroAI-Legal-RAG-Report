@@ -1,0 +1,63 @@
+\usepackage[margin=2.5cm,left=3cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,
+ BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,
+ BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{lmmono10-regular.otf}[Scale=0.86,
+ BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setotherlanguage{english}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,float,booktabs,array,tabularx,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{setspace}
+\setstretch{1.25}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{3pt}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=1.6em}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\usepackage{titlesec,needspace}
+\titleformat{\chapter}[display]{\normalfont\bfseries\Large}
+ {CHƯƠNG \thechapter}{8pt}{\Large}
+\titlespacing*{\chapter}{0pt}{-10pt}{22pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Nhập môn Trí tuệ Nhân tạo}
+\fancyhead[R]{\small Hỏi đáp pháp luật Việt Nam}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Hỏi đáp văn bản pháp luật Việt Nam bằng RAG},
+ pdfauthor={Nhóm đồ án Nhập môn Trí tuệ Nhân tạo}}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibsection}{\chapter*{TÀI LIỆU THAM KHẢO}}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\repo}{\url{https://github.com/Terivn/Ai_Project}}
+\newcommand{\snapshot}{\code{922834e22ef45621673e3032ea49a4e52937f6f7}}
+\newcommand{\sourcefile}[1]{\emph{Nguồn mã:} \code{#1}, tại commit khảo sát.}
+\newcommand{\unnumchapter}[1]{\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}

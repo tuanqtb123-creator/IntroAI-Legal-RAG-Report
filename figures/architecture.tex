@@ -1,0 +1,38 @@
+\begin{tikzpicture}[
+ box/.style={draw,rounded corners=2pt,align=center,font=\small,
+ text width=4.7cm,minimum height=11mm,fill=black!3},
+ flow/.style={-{Stealth[length=2mm]},semithick}]
+\node[box,text width=5.4cm] (raw) at (0,0)
+ {PDF / HTML / TXT / JSONL\\Nội dung văn bản và metadata};
+\node[box,text width=6.2cm] (clean) at (0,-1.4)
+ {Chuẩn hóa; phân tích cấu trúc\\Chia Điều / Khoản; thêm header};
+\node[box] (bm) at (-3.5,-3.0)
+ {BM25 tiếng Việt\\Giữ dấu / bỏ dấu / bigram};
+\node[box] (dense) at (3.5,-3.0)
+ {Chỉ mục vector NumPy\\MiniLM; hashing dự phòng};
+\node[box,text width=5cm] (fusion) at (0,-4.7)
+ {RRF ($c=60$); heuristic rerank\\Chọn top-$k$ ứng viên};
+\node[box,text width=3.4cm] (query) at (4.8,-4.8)
+ {Câu hỏi tiếng Việt\\Loại câu hỏi\\Tên luật / số Điều};
+\node[box,text width=5.4cm] (focus) at (0,-6.1)
+ {Chọn tối đa 2 nhóm Điều\\Tối đa 4 chunk mỗi nhóm};
+\node[box] (ext) at (-3.5,-7.6)
+ {Extractive (mặc định)\\Chọn câu, kiểm tra ngưỡng};
+\node[box] (llm) at (3.5,-7.6)
+ {LLM (tùy chọn)\\Prompt có nguồn, sửa marker};
+\node[box,text width=6.2cm] (out) at (0,-9.2)
+ {Câu trả lời / thông báo thiếu căn cứ\\Trích dẫn, điểm tin cậy, cảnh báo};
+\draw[flow] (raw)--(clean);
+\draw[flow] (clean.south)--(bm.north);
+\draw[flow] (clean.south)--(dense.north);
+\coordinate (join) at (0,-3.95);
+\draw (bm.south)|-(join);
+\draw (dense.south)|-(join);
+\draw[flow] (join)--(fusion.north);
+\draw[flow] (query.west)--(fusion.east);
+\draw[flow] (fusion)--(focus);
+\draw[flow] (focus.south)--(ext.north);
+\draw[flow] (focus.south)--(llm.north);
+\draw[flow] (ext.south)|-(out.west);
+\draw[flow] (llm.south)|-(out.east);
+\end{tikzpicture}

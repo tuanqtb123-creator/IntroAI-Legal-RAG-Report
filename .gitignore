@@ -1,0 +1,46 @@
+# LaTeX build products
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+texput.*
+
+# Only the reviewed publication PDF and Overleaf ZIP belong in Git
+*.pdf
+!report.pdf
+*.zip
+!report-overleaf.zip
+
+# Local data, tooling, credentials and caches
+project/
+references/
+tmp/
+verification/
+build/
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+TinyTeX*/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

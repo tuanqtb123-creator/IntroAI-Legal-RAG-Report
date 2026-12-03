@@ -1,0 +1,57 @@
+% !TeX program = xelatex
+% !BIB program = bibtex
+\documentclass[12pt,a4paper,oneside]{report}
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\centering
+{\large\bfseries [TÊN TRƯỜNG ĐẠI HỌC]\\[5pt]
+[TÊN KHOA / ĐƠN VỊ ĐÀO TẠO]\par}
+\vspace{1.8cm}
+{\Large\bfseries BÁO CÁO ĐỒ ÁN\par}
+\vspace{0.3cm}
+{\large Học phần: Nhập môn Trí tuệ Nhân tạo\par}
+\vspace{1.3cm}
+{\LARGE\bfseries XÂY DỰNG HỆ THỐNG HỎI ĐÁP\\[7pt]
+VĂN BẢN PHÁP LUẬT VIỆT NAM\\[7pt]
+BẰNG RETRIEVAL-AUGMENTED\\[7pt]
+GENERATION (RAG)\par}
+\vspace{1.2cm}
+\begin{tabular}{ll}
+Giảng viên hướng dẫn: & [HỌ TÊN GIẢNG VIÊN]\\
+Nhóm thực hiện: & [TÊN / SỐ NHÓM]\\
+Lớp học phần: & [MÃ LỚP HỌC PHẦN]\\
+Học kỳ, năm học: & [HỌC KỲ, NĂM HỌC]
+\end{tabular}
+\vspace{0.7cm}
+\begin{tabularx}{\textwidth}{lXll}
+\toprule
+STT & Họ và tên & Mã sinh viên & Phân công\\
+\midrule
+1 & [HỌ TÊN THÀNH VIÊN 1] & [MSSV 1] & Hệ thống\\
+2 & [HỌ TÊN THÀNH VIÊN 2] & [MSSV 2] & Hệ thống\\
+3 & [HỌ TÊN THÀNH VIÊN 3] & [MSSV 3] & Hệ thống\\
+4 & [HỌ TÊN THÀNH VIÊN 4] & [MSSV 4] & Báo cáo, slide\\
+\bottomrule
+\end{tabularx}
+\vfill
+{[ĐỊA ĐIỂM], [THÁNG / NĂM NỘP BÁO CÁO]\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/introduction}
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/conclusion}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

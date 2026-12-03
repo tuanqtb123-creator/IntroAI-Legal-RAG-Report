@@ -1,0 +1,129 @@
+\chapter{PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG}
+\label{chap:design}
+
+\section{Phát biểu bài toán và yêu cầu}
+
+Đầu vào của hệ thống là câu hỏi tiếng Việt $q$, corpus pháp luật $\mathcal D$ và các lựa chọn truy hồi của người dùng. Đầu ra mong muốn là bộ $(a,C,\gamma,e)$: $a$ là nội dung trả lời, $C$ là danh sách căn cứ, $\gamma$ là điểm tin cậy do hệ thống tính và $e$ là cờ thể hiện đủ bằng chứng. Nếu không có đoạn phù hợp hoặc điểm thấp hơn ngưỡng, đầu ra extractive chuyển thành thông báo chưa tìm đủ căn cứ. Cách phát biểu này đặt nguồn chứng minh vào cùng mức quan trọng với nội dung văn bản.
+
+Những câu hỏi phù hợp là tra cứu quy định trong bảy văn bản đã nạp: thời hạn, độ tuổi, mức hưởng, định nghĩa, điều kiện hoặc liệt kê đối tượng. Hệ thống cũng hỗ trợ câu hỏi nêu rõ số Điều. Những trường hợp cần phối hợp nhiều văn bản, xác định quy định theo thời điểm, tính toán tình huống hoặc đánh giá chứng cứ thực tế vượt quá phạm vi đã được kiểm chứng. Bộ 30 câu phát triển chủ yếu kiểm tra những nhu cầu tra cứu ngắn, không bao phủ mọi biến thể của bài toán pháp lý.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Yêu cầu và biểu hiện tương ứng trong thiết kế}
+\label{tab:requirements}
+\begin{tabularx}{\textwidth}{p{3.2cm}YY}
+\toprule
+Nhóm yêu cầu & Biểu hiện trong hệ thống & Điều kiện đánh giá\\
+\midrule
+Tra cứu tiếng Việt & Chuẩn hóa, nhận diện ý định, token có dấu và bỏ dấu & Đúng văn bản và Điều, không chỉ trùng chủ đề\\
+Trả lời có căn cứ & Chọn câu từ chunk; citation chứa metadata & Có thể truy ngược về nguồn trong corpus\\
+Vận hành cục bộ & BM25, NumPy, extractive; hashing dự phòng & Tách biệt với việc tải mô hình lần đầu\\
+Tương tác & CLI, API FastAPI, giao diện HTML & Kiểm tra đầu vào và trả dữ liệu có cấu trúc\\
+Đánh giá & Câu hỏi JSONL, metric, báo cáo tự động & Phân biệt tập phát triển với test độc lập\\
+Mở rộng tùy chọn & LLM, reranker neural, doc2query & Cần mô hình hoặc dịch vụ và đánh giá riêng\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Yêu cầu phi chức năng chính là dễ tái lập, ít phụ thuộc bắt buộc và quan sát được quá trình xử lý. Câu trả lời có trace truy hồi, điểm, chế độ và cảnh báo. Tuy nhiên, điểm tin cậy là tổ hợp đặc trưng thủ công, không phải xác suất đúng đã hiệu chuẩn. Tên gọi ``offline-first'' cũng cần hiểu có điều kiện: chế độ extractive không gọi LLM, còn embedding neural phải có sẵn trên máy nếu muốn hoạt động hoàn toàn không mạng.
+
+Phân công ba thành viên hệ thống và một thành viên báo cáo/slide chỉ mô tả tổ chức nhóm ở mức đã được cung cấp. Không gán tên hoặc quy kết một mô-đun cho cá nhân khi chưa có thông tin xác nhận. Các nội dung kỹ thuật dưới đây được trình bày như kết quả của repository chung.
+
+\section{Kiến trúc tổng thể và ranh giới xử lý}
+
+Thiết kế gồm hai luồng. Luồng chuẩn bị dữ liệu nạp tài liệu, chuẩn hóa, phân tích cấu trúc, chia chunk và lập chỉ mục. Luồng trực tuyến nhận câu hỏi, tìm ứng viên, hợp nhất, xếp hạng lại, chọn ngữ cảnh và tạo đầu ra. Hai luồng trao đổi qua các tệp corpus và chỉ mục; việc trả lời không cần phân tích lại PDF gốc ở mỗi yêu cầu~\cite{projectarchitecture,projectcode}.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/architecture}
+\caption{Pipeline thực tế của Legal-RAG; nhánh tra cứu trực tiếp theo Điều được mô tả riêng trong nội dung. Sơ đồ dựng từ mã nguồn, không phải ảnh thực nghiệm.}
+\label{fig:architecture}
+\end{figure}
+
+Như Hình~\ref{fig:architecture}, BM25 và dense cùng truy cập các chunk, sau đó đưa kết quả vào RRF và reranker. Metadata đi theo chunk xuyên suốt pipeline, thay vì cố khôi phục số Điều sau khi đã tạo câu trả lời. Đây là quyết định giúp citation nhất quán với bằng chứng được sử dụng. Một tuyến rẽ khác là tra cứu trực tiếp: nếu nhận diện được số Điều và văn bản, chương trình có thể trả các chunk tương ứng mà không qua xếp hạng lai.
+
+Ở tầng phần mềm, \code{LegalIndex} đảm nhiệm nạp, dựng và tìm kiếm; \code{RAGAnswerer} điều phối trả lời; \code{Evaluator} chạy bộ câu hỏi và tổng hợp metric. CLI và API sử dụng các thành phần chung này. Nhờ vậy, giao diện không tự cài lại logic truy hồi; thay đổi phương thức truy cập không làm xuất hiện một bộ thuật toán khác.
+
+Ranh giới giữa dữ liệu và mô hình cũng rõ ràng. Các tệp JSONL lưu nội dung và metadata, pickle lưu BM25, NumPy lưu vector. Trình trả lời không có một cơ sở tri thức pháp luật riêng ngoài corpus được nạp. Khi câu hỏi vượt corpus, một câu trả lời trôi chảy từ mô hình tùy chọn vẫn không đủ để xem là có căn cứ.
+
+\section{Nguồn dữ liệu và thiết kế tiền xử lý}
+
+Corpus tại commit gồm bảy văn bản được nêu ở Bảng~\ref{tab:corpus}. Metadata lưu URL thuộc Cổng thông tin điện tử Chính phủ và LuatVietnam. Repository có các bản PDF, HTML và văn bản trích xuất; đường nạp mặc định dùng \code{data/raw/documents.jsonl} đã chuẩn hóa nhằm tránh đưa nhiều định dạng của cùng một luật vào corpus lặp lại. Đây là mô tả nguồn dữ liệu được lưu trong dự án, không phải kết quả thu thập mới trong lần viết báo cáo.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Corpus kiểm đếm trực tiếp từ chỉ mục tại commit khảo sát}
+\label{tab:corpus}
+\input{tables/corpus}
+\vspace{4pt}
+\begin{minipage}{\textwidth}\footnotesize
+Nguồn: \code{data/index/chunks.jsonl} và \code{data/corpus/documents.jsonl}. Số Điều là số định danh Điều phân biệt trong mỗi văn bản. Các giá trị chunk khác bảng README; không thay thế hồi tố cấu hình thí nghiệm cũ bằng bảng này.
+\end{minipage}
+\end{table}
+
+Chuẩn hóa bắt đầu từ Unicode: sửa ký tự thay thế, loại ký tự zero-width, quy về NFKC rồi NFC, thống nhất xuống dòng và khoảng trắng. Tiếp theo, chương trình loại header/footer lặp theo trang, dòng số trang và nhãn giao diện web, nối chỗ ngắt dòng bất thường, cuối cùng thu gọn khoảng trắng. Văn bản dùng làm chứng cứ vẫn giữ dấu tiếng Việt. Bỏ dấu chỉ là một biểu diễn phục vụ matching, không phải thay nội dung luật bằng bản không dấu.
+
+Trình tự xử lý có ý nghĩa về cấu trúc. Nếu ghép dòng trước khi bỏ số trang, số trang có thể bị nhập vào một câu. Nếu bỏ toàn bộ xuống dòng, nhãn Khoản và tiêu đề Điều mất tín hiệu ranh giới. Ngược lại, giữ mọi ngắt dòng PDF có thể làm câu bị chia nhỏ thành những mảnh không đủ nghĩa. Bộ chuẩn hóa dùng điều kiện ở đầu dòng, dấu câu và nhãn cấu trúc để cân bằng hai nguy cơ này.
+
+Việc nhận diện Điều dựa trên mẫu dòng như ``Điều N.'' nhưng có thêm kiểm tra để tránh nhầm dẫn chiếu thành tiêu đề. Dòng ``theo quy định tại khoản 7'' nối với ``Điều 124 của Luật này'' không nhất thiết mở một Điều mới. Chương trình xét trình tự số Điều, chữ đầu của phần sau và ngữ cảnh dòng trước. Bộ parser còn nhận diện Chương, Mục, Phần, Phụ lục; phần được sử dụng chủ yếu trong chunking là cấu trúc Điều và Khoản.
+
+Pipeline không chứa OCR tổng quát cho PDF ảnh. Bộ nạp PDF sử dụng trích xuất lớp văn bản bằng \code{pypdf}. Vì vậy, khả năng mở tệp PDF không đồng nghĩa với đọc được mọi bản scan. Tương tự, hỗ trợ nhiều định dạng đầu vào không chứng minh đã xử lý đầy đủ bảng, phụ lục hoặc văn bản hợp nhất. Các hạn chế này tác động trực tiếp đến độ phủ của corpus.
+
+\section{Thiết kế chunk, metadata và liên kết parent}
+
+Chunk là đơn vị nhỏ đủ để tìm kiếm nhưng phải giữ được căn cứ pháp lý. Điều ngắn được giữ thành một chunk; Điều dài được chia theo Khoản rồi gom thành nhóm. Cấu hình đặt kích thước mục tiêu 900 ký tự, kích thước nhỏ 80 ký tự và chồng lấn một Khoản. Một Khoản quá dài được chia tiếp theo câu hoặc khoảng trắng. Ngưỡng 900 là mục tiêu xử lý nội dung, không phải một bảo đảm cứng cho độ dài cuối cùng: header và phần chồng lấn có thể làm chunk dài hơn.
+
+Mỗi chunk có header gồm tên văn bản, Chương, số Điều, tiêu đề và nhãn Khoản nếu có. Nội dung chứa header phục vụ truy hồi; trường \code{raw_text} giữ phần nội dung để trích xuất câu. Trường \code{section} được lưu riêng, nhưng hàm tạo header hiện tại không ghép Mục vào chuỗi header. Chi tiết này khác với cách mô tả rút gọn ``Chương/Mục'' trong tài liệu thiết kế và cần bám theo mã nguồn khi triển khai thực tế.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Các trường metadata quan trọng của một chunk}
+\label{tab:metadata}
+\begin{tabularx}{\textwidth}{p{3.8cm}Y}
+\toprule
+Trường & Vai trò\\
+\midrule
+\code{chunk_id}, \code{doc_id} & Định danh chunk và văn bản, dùng để nối chỉ mục với dữ liệu\\
+\code{article_no}, \code{article_title} & Xác định số Điều và tiêu đề; phục vụ rerank, citation, metric\\
+\code{chapter}, \code{section}, \code{clause} & Lưu ngữ cảnh phân cấp, nhãn Khoản\\
+\code{text}, \code{raw_text} & Tách chuỗi truy hồi có header khỏi nội dung trích xuất\\
+\code{parent_id}, \code{order} & Liên kết về Điều và giữ thứ tự\\
+\code{source_url}, \code{doc_number} & Truy nguyên nguồn và số hiệu văn bản\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ví dụ định danh có dạng \code{bo-luat-lao-dong-2019::a139::c0}, liên kết với parent \code{bo-luat-lao-dong-2019::a139::full} khi Điều dài có bản parent được lưu. Khóa đánh giá mức Điều dùng cặp \code{(doc_id, article_no)}; chỉ dùng số ``139'' sẽ không đủ vì các luật khác nhau có thể có cùng số Điều. Thiết kế metadata ở Bảng~\ref{tab:metadata} giúp thống nhất khóa này giữa truy hồi, trả lời và đánh giá.
+
+Đối với Điều dài, hệ thống lưu thêm parent để hỗ trợ small-to-big retrieval. Trường \code{text} của parent giới hạn phần thân ở 6.000 ký tự, trong khi \code{raw_text} giữ toàn bộ thân Điều. Do hai trường không có cùng giới hạn, không nên mô tả parent là đối tượng luôn có tổng độ dài tối đa 6.000 ký tự. Chỉ mục hiện có 697 parent và cờ \code{expand_parent=False}; lưu parent không đồng nghĩa với bật mở rộng trong luồng mặc định.
+
+Nếu parser không nhận đủ cấu trúc, hệ thống chia theo đoạn. Điều kiện sử dụng chiến lược theo Điều là tìm được ít nhất hai Điều; một dòng dẫn chiếu đơn lẻ không làm toàn văn được coi là văn bản có cấu trúc. Chiến lược dự phòng giúp tiếp nhận công văn hoặc biểu mẫu, nhưng các chunk dạng này không tự có số Điều đủ chính xác để đánh giá như một văn bản luật đã phân tích tốt.
+
+\section{Thiết kế truy hồi nhiều tầng}
+
+Tầng phân tích câu hỏi nhận diện tên luật, số Điều và loại nhu cầu như thời hạn, số tiền, độ tuổi, thủ tục, định nghĩa hoặc có/không. Các từ viết tắt được mở rộng bằng từ điển, chẳng hạn BHXH thành bảo hiểm xã hội và TNHH thành trách nhiệm hữu hạn. Truy vấn mở rộng phục vụ BM25; nhánh dense trong mã hiện tại mã hóa câu hỏi gốc. Đây là hai đầu vào có liên hệ nhưng không hoàn toàn trùng nhau.
+
+Nếu người dùng chỉ định văn bản, chỉ mục tạo mặt nạ để chỉ xét chunk của văn bản đó. Nếu tên luật được suy ra từ câu hỏi, mã nguồn cũng áp dụng mặt nạ nhưng có ý định nới lọc khi quá ít kết quả. Nhánh nới lọc hiện gọi lại hàm tìm kiếm mà vẫn phân tích lại cùng câu hỏi, nên có nguy cơ áp dụng lại cùng gợi ý văn bản. Báo cáo xem đây là một điểm cần kiểm tra thêm, không khẳng định cơ chế nới lọc đã được chứng minh hoạt động với mọi trường hợp.
+
+Trong truy hồi thường, BM25 lấy tối đa 60 ứng viên, dense lấy tối đa 100 ứng viên; hợp nhất giữ tối đa 60 ứng viên để rerank. RRF dùng thứ hạng nên tránh yêu cầu điểm của hai nhánh có cùng thang đo. Tuy nhiên, heuristic reranker sau đó dùng lại điểm BM25, dense đã chuẩn hóa cùng đặc trưng pháp luật. Do vậy, hợp nhất quyết định tập ứng viên và thứ tự trung gian, còn reranker có thể thay đổi thứ tự cuối cùng.
+
+Truy hồi và chọn ngữ cảnh là hai bước khác nhau. Sau khi tìm top-$k$, \code{_focus_chunks} gom theo văn bản--Điều, giữ nhiều nhất hai nhóm đủ gần nhóm đầu và tối đa bốn chunk mỗi nhóm. Với điểm đứng đầu $s_1$, ngưỡng thực thi là:
+\begin{equation}
+ \tau_{\mathrm{focus}}=\max(0{,}95s_1,\ s_1-0{,}10).
+ \label{eq:focus}
+\end{equation}
+Một nhóm được giữ nếu điểm chunk cao nhất của nhóm đạt ngưỡng. Tổng cộng tối đa tám chunk được xét, nhưng thực tế còn bị giới hạn bởi số chunk mà truy hồi đã trả về. Mục tiêu là giữ đủ Khoản liên quan và giảm các Điều chỉ giống chủ đề.
+
+Thiết kế này có đánh đổi: nhóm Điều đúng phải có ứng viên lọt qua truy hồi và rerank trước khi focus có thể giữ lại. Nếu Điều đúng nằm ngoài top-$k$, cơ chế tạo câu trả lời không tự bổ sung được nó. Ngược lại, tăng $k$ không bảo đảm trả lời tốt hơn, vì nhiều ứng viên gần nghĩa có thể làm quá trình lựa chọn căn cứ khó hơn. Điều này cần được đánh giá bằng thí nghiệm có kiểm soát.
+
+\section{Thiết kế trả lời, trích dẫn và cơ chế từ chối}
+
+Nhánh extractive tách câu từ nội dung chunk, chấm điểm theo từ khóa, loại câu hỏi, tiêu đề và điểm ưu tiên của chunk. Các câu lặp do chồng lấn được loại bớt. Câu hỏi liệt kê được xử lý riêng để giữ các điểm ngắn nằm sau câu dẫn nhập. Đầu ra được gom theo Điều, mỗi nhóm có một marker nguồn. Thiết kế này giữ mối liên hệ trực tiếp với câu gốc, nhưng vẫn có thể chọn sai câu hoặc thiếu điều kiện nếu căn cứ truy hồi không phù hợp.
+
+Đối tượng citation gồm chỉ số hiển thị, định danh chunk/văn bản, tên và số hiệu văn bản, số Điều, tiêu đề, đoạn trích và URL. Danh sách này cho phép giao diện hiển thị nguồn ngay bên cạnh câu trả lời. Việc hiển thị đủ trường không chứng minh URL vẫn truy cập được hoặc Điều chưa bị sửa đổi; hệ thống chưa có tầng quản lý phiên bản hiệu lực pháp lý.
+
+Trong nhánh LLM, các chunk được đóng gói thành ngữ cảnh có marker \code{[S1]}, \code{[S2]} và prompt yêu cầu chỉ sử dụng bằng chứng được cung cấp. Hậu xử lý ánh xạ marker hợp lệ về danh sách citation theo thứ tự xuất hiện và bỏ marker trỏ đến nguồn không tồn tại. Đây là kiểm tra định danh nguồn, chưa phải kiểm tra từng phát biểu có được nguồn đó suy ra hay không.
+
+Cơ chế từ chối cũng khác nhau giữa hai nhánh. Với extractive, nếu điểm dưới 0,60 hoặc không có citation thì nội dung được thay bằng thông báo thiếu căn cứ và danh sách trích dẫn bị xóa. Với LLM, mã nguồn tính cờ \code{evidence_sufficient} nhưng vẫn trả lại văn bản mô hình ngay cả khi cờ sai do điểm thấp. Vì vậy, không thể dùng một phát biểu chung rằng mọi chế độ luôn chặn toàn bộ câu trả lời dưới ngưỡng. Sự khác biệt này được đưa vào phần hạn chế và hướng kiểm thử của báo cáo.
+
+Lựa chọn extractive phù hợp mục tiêu cục bộ và dễ truy nguyên; LLM có thể cải thiện diễn đạt nhưng thêm phụ thuộc dịch vụ, độ trễ và rủi ro nội dung. Cả hai đều cần đánh giá trên câu hỏi mới. Thiết kế hiện tại là một nền tảng tra cứu có bằng chứng, chưa cung cấp cơ chế suy luận pháp lý nhiều bước hoặc bảo đảm tự động về tính đúng của mọi kết luận.
