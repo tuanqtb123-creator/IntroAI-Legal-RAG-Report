@@ -104,7 +104,7 @@ Những chênh lệch này hỗ trợ lựa chọn Hybrid cho đường chính, 
 Trên bộ cơ sở, extractive có citation F1 0,933 và joint strict 0,880; LLM có fallback lần lượt 0,907 và 0,840 (Bảng~\ref{tab:generation}). LLM không cải thiện mọi bộ. Trên diễn đạt khó, citation F1 tăng từ 0,630 lên 0,731 và joint từ 0,389 lên 0,500. Trên bộ minh họa, F1 tăng nhưng joint giảm. Từng metric phản ánh một điều kiện khác nhau: thêm hoặc sửa citation có thể làm F1 tốt hơn mà câu trả lời vẫn thiếu đủ cụm bắt buộc hoặc không qua ngưỡng claim support.
 
 \begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/generation-comparison.pdf}
-\caption{Chất lượng trên 25 câu có đáp án và độ trễ tổng trên 30 câu cơ sở. Ô độ trễ dùng trục logarit theo giây; LLM bao gồm guard và fallback.}\label{fig:generation}\end{figure}
+\caption{So sánh chất lượng trả lời và độ trễ tổng của extractive và LLM có kiểm tra phát biểu và fallback. Chất lượng được tính trên 25 câu có đáp án, độ trễ trên toàn bộ 30 câu cơ sở; trục độ trễ dùng thang logarit (giây).}\label{fig:generation}\end{figure}
 
 Hình~\ref{fig:generation} tách điểm chất lượng khỏi độ trễ; trục logarit giúp đọc được cả hai chế độ. p50 tổng của extractive là 162,60 ms, p95 193,27 ms. Với LLM, hai giá trị là 6.086,74 ms và 36.697,62 ms, tương ứng khoảng 37 và 190 lần. Chênh lệch phản ánh cả sinh, kiểm tra và fallback trong cấu hình đã đo. Không cộng p95 truy hồi với p95 sinh để suy ra p95 tổng, vì các percentile có thể xuất phát từ những câu khác nhau.
 
@@ -125,7 +125,7 @@ Tỷ lệ thực sự trả lời trên 25 câu có đáp án của bộ cơ s�
 
 \begin{table}[htbp]\centering\small
 \caption{Kết quả hành vi theo nhãn kỳ vọng; LLM là cấu hình có fallback}\label{tab:behavior}
-\input{tables/behavior}\groupsource
+\input{tables/behavior}
 \end{table}
 
 Bảng~\ref{tab:behavior} và Hình~\ref{fig:behavior} cho thấy khoảng cách lớn giữa câu ngoài miền rõ và ngoài miền gần. Cả hai cấu hình không khẳng định trên năm câu ngoài miền của bộ cơ sở. Khi câu hỏi vẫn có nhiều từ pháp luật nhưng đòi thông tin ngoài corpus, extractive chỉ từ chối đúng 6/27, còn LLM đạt 21/27. Do đó, năm câu dễ chưa đủ kiểm tra năng lực nhận biết phạm vi.

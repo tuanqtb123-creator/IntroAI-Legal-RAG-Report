@@ -95,7 +95,7 @@ Giao diện web cung cấp ô câu hỏi, bộ lọc văn bản, lựa chọn tr
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=.98\textwidth]{figures/ui-q05.png}
-\caption{Hai vùng chụp giao diện thật cho q05, BM25--extractive, top-$k=6$, chế độ offline. Đã lược vùng câu hỏi gợi ý. Marker [1] trong ảnh là nguồn pháp luật của ứng dụng, tương ứng [S1] trong ví dụ văn bản.}\label{fig:ui}
+\caption{Giao diện hỏi đáp về thời gian nghỉ thai sản với cấu hình BM25--extractive (offline, top-$k=6$). Ảnh ghép phần câu hỏi và kết quả; ký hiệu [1] dùng để dẫn nguồn pháp luật, tương ứng với [S1] trong báo cáo.}\label{fig:ui}
 \end{figure}
 
 Kết quả hỏi đáp được tổ chức thành nội dung, nguồn citation và cảnh báo. Người dùng có thể mở đoạn truy hồi để đối chiếu với câu trả lời. Nhãn chế độ phân biệt trích xuất, LLM và fallback; đây là thông tin cần thiết vì hai câu trông giống nhau có thể được tạo bằng đường khác. Chế độ offline bỏ bước LLM mà vẫn dùng pipeline truy hồi, nếu tài nguyên cần thiết đã sẵn trên máy.
