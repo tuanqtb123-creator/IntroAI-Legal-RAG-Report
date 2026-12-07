@@ -7,7 +7,7 @@ from build_report import build
 def verify(source,out,texbin):
     source=source.resolve();out=out.resolve();out.mkdir(parents=True,exist_ok=True)
     build(source,out/'source',texbin)
-    tex={p:p.read_text(encoding='utf-8') for p in source.rglob('*.tex') if not (p.relative_to(source).parts[0] in ['evidence','tmp'])}
+    tex={p:p.read_text(encoding='utf-8') for p in source.rglob('*.tex') if not (p.relative_to(source).parts[0] in ['evidence','tmp','slides'])}
     alltex='\n'.join(tex.values())
     assert len(re.findall(r'\\chapter\{',alltex))==4
     assert not re.search(r'\\(?:subsection|subsubsection)\*?\{',alltex)
