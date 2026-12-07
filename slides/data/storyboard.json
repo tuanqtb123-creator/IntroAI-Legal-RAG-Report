@@ -1,5 +1,5 @@
 {
-  "slide_count": 20,
+  "slide_count": 21,
   "budget_seconds": 1200,
   "slides": [
     {
@@ -179,11 +179,20 @@
     },
     {
       "slide": 20,
-      "title": "Kết luận và cảm ơn",
+      "title": "Kết luận và hướng phát triển",
       "format": "Ba kết luận và hướng phát triển",
-      "seconds": 45,
+      "seconds": 40,
       "previous_slides": [
         25
+      ]
+    },
+    {
+      "slide": 21,
+      "title": "Cảm ơn",
+      "format": "Lời cảm ơn và Q&A riêng",
+      "seconds": 5,
+      "previous_slides": [
+        20
       ]
     }
   ]

@@ -1,13 +1,13 @@
-# Legal-RAG — 20 slide Beamer nhóm 16
+# Legal-RAG — 21 slide Beamer nhóm 16
 
 Nguồn **XeLaTeX Beamer**, tỷ lệ **4:3**, theo phong cách PDF mẫu: thanh tiêu đề
-xanh tím, nền trắng, block bo góc có bóng nhẹ và footer ba vùng `n / 20`.
+xanh tím, nền trắng, block bo góc có bóng nhẹ và footer ba vùng `n / 21`.
 Nội dung khoảng **20 phút** (linh hoạt 19–21). Demo 5–7 phút do người trình
 bày tự bố trí ngoài bộ slide; không có slide hoặc tài liệu kịch bản demo.
 
 ## Sản phẩm
 
-- `Legal_RAG_Presentation.pdf`: 20 slide chính.
+- `Legal_RAG_Presentation.pdf`: 20 slide nội dung và một trang cảm ơn riêng.
 - `Legal_RAG_Slides_Overleaf.zip`: mã nguồn có thể biên dịch độc lập.
 - `SPEAKER_NOTES.md`: lời trình bày từng slide, ngân sách 19/20/21 phút.
 - `Q_AND_A.md`: 10 câu phản biện và gợi ý trả lời.
@@ -35,7 +35,7 @@ dữ liệu thực nghiệm và các giới hạn được giữ nguyên.
 Các mục lớn được đánh số **1–4** tại slide bắt đầu mỗi mục (trang 2, 7, 11,
 13). Không đánh số tiểu mục 1.1, 1.2; các tiêu đề còn lại và nội dung giữ
 nguyên. `data/heading-numbering.json` lưu ánh xạ, đồng thời PDF có bốn dấu
-trang tương ứng. Số trang `n / 20` ở footer giữ nguyên.
+trang tương ứng. Số trang ở footer tự cập nhật thành `n / 21`.
 
 Trong thư mục chứa `main.tex`, chạy:
 
@@ -48,8 +48,8 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 Hoặc `latexmk -xelatex main.tex`. Dùng package Beamer, PGFPlots/TikZ, fontspec,
 polyglossia, Latin Modern và TeX Gyre trong TeX Live. Font TeX Gyre Heros hỗ
 trợ tiếng Việt, không cần font riêng của Windows. Không cần Python, corpus,
-model, API hoặc mạng khi biên dịch. Các citation tác giả–năm nằm ở chân nội
-dung, tài liệu đầy đủ ở nguồn/ghi chú; không sinh trang tham khảo thứ 21.
+model, API hoặc mạng khi biên dịch. Nguồn học thuật và điều kiện thực nghiệm nằm trong mã nguồn/ghi chú,
+không hiển thị chú thích xám hoặc sinh thêm trang tham khảo.
 
 Script tùy chọn cho bộ TeX portable:
 

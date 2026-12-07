@@ -1,4 +1,4 @@
-# Storyboard rút gọn — 20 slide
+# Storyboard — 21 slide (20 slide nội dung và một trang cảm ơn)
 
 Giữ mạch bài toán → RAG/truy hồi → dữ liệu/thiết kế → triển khai → thực
 nghiệm → kết luận. Mục tiêu phần slide **20 phút**, linh hoạt 19–21 phút.
@@ -26,10 +26,11 @@ không có slide hoặc kịch bản demo.
 | 17 | Đánh đổi độ trễ | Biểu đồ p50/p95, trục log, giây | 50 |
 | 18 | Ngoài miền và mơ hồ | Biểu đồ tỷ lệ không khẳng định | 55 |
 | 19 | Bốn lỗi và giới hạn | q25, r05, o08, a01 và ưu tiên cải thiện | 65 |
-| 20 | Kết luận và cảm ơn | Ba kết luận và hướng phát triển | 45 |
+| 20 | Kết luận và hướng phát triển | Kết quả, giới hạn và ưu tiên tiếp theo | 40 |
+| 21 | Cảm ơn | Lời cảm ơn và Q&A riêng | 5 |
 | | **Tổng** | | **1.200 = 20:00** |
 
-## Cách rút từ 25 xuống 20 slide
+## Cách tổ chức nội dung
 
 - Bỏ mục lục riêng; giới thiệu mạch trình bày bằng lời ở đầu bài.
 - Gộp bối cảnh và mục tiêu/phạm vi.
@@ -42,4 +43,4 @@ Giữ riêng toàn bộ các slide kết quả để không thu nhỏ biểu đ�
 thực nghiệm, thay số liệu, bỏ mẫu số hoặc lược các giới hạn. Bìa giữ tên đề
 tài, nhóm, thành viên/MSSV, giảng viên và địa điểm/tháng; không còn tên trường,
 lớp, môn học/học phần hoặc học kỳ, kể cả footer của trang đầu. Footer các
-trang sau giữ diện mạo cũ; số trang cập nhật thành `n / 20`.
+trang sau giữ diện mạo cũ; số trang cập nhật thành `n / 21`. Trang cảm ơn được tách riêng theo yêu cầu mới; không thêm nội dung thực nghiệm.

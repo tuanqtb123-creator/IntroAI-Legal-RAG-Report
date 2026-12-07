@@ -10,7 +10,7 @@ def main():
     storyboard=json.loads((ROOT/'data/storyboard.json').read_text(encoding='utf-8'));expected=storyboard['slide_count']
     inputs={ROOT/'main.tex',ROOT/'.latexmkrc',ROOT/'README.md',ROOT/'REFERENCES.md',ROOT/'SPEAKER_NOTES.md',ROOT/'STORYBOARD.md',ROOT/'Q_AND_A.md',ROOT/'SLIDE_QA.md',ROOT/'data/academic-sources.bib'}
     tex=list(ROOT.rglob('*.tex'));alltex='\n'.join(x.read_text(encoding='utf-8') for x in tex)
-    assert len(re.findall(r'\\begin\{frame\}',alltex))==expected==20
+    assert len(re.findall(r'\\begin\{frame\}',alltex))==expected==21
     for f in tex:
         inputs.add(f)
         for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',f.read_text(encoding='utf-8')):inputs.add(ROOT/name)

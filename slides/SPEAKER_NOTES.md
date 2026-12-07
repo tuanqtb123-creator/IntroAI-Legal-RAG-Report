@@ -1,4 +1,4 @@
-# Speaker notes — 20 slide
+# Speaker notes — 21 slide
 
 Mục tiêu **20 phút** phần trình bày, linh hoạt 19–21 phút. Phần trình diễn
 trực tiếp do người thuyết trình tự bố trí ngoài bộ slide; không có kịch bản
@@ -10,7 +10,7 @@ hoặc thao tác demo ở đây. Ngân sách này chưa phải thời lượng d
 | --- | --- | --- | ---: |
 | **Người 1 — Thuyết trình** | Slide **1–6** | Bài toán, mục tiêu, RAG, BM25, Dense, Hybrid và RRF | **6:10** |
 | **Người 2 — Thuyết trình** | Slide **7–12** | Dữ liệu, chunking/parent, kiến trúc, xử lý câu hỏi, hai chế độ trả lời và giao diện | **6:15** |
-| **Người 3 — Thuyết trình** | Slide **13–20** | Thiết lập, kết quả thực nghiệm, phân tích lỗi, hạn chế và kết luận | **7:35** |
+| **Người 3 — Thuyết trình** | Slide **13–21** | Thiết lập, kết quả thực nghiệm, phân tích lỗi, hạn chế và kết luận | **7:35** |
 | **Người 4 — Demo** | Ngoài slide, **sau slide 12** | Chuẩn bị và vận hành ứng dụng, trình diễn chức năng và giải thích căn cứ/giới hạn | **Khoảng 6:00** |
 
 **Thứ tự lên trình bày: Người 1 → Người 2 → Người 4 → Người 3.**
@@ -22,11 +22,11 @@ theo thứ tự danh sách trên bìa.
 | 0:00–6:10 | Người 1, slide 1–6 |
 | 6:10–12:25 | Người 2, slide 7–12 |
 | 12:25–18:25 | Người 4, demo ngoài slide |
-| 18:25–26:00 | Người 3, slide 13–20 |
+| 18:25–26:00 | Người 3, slide 13–21 |
 
 Tổng khoảng **26 phút**, chưa tính phản biện. Các mốc trong tiêu đề từng
 slide bên dưới vẫn là đồng hồ **20 phút phần slide**, không cộng thời gian
-demo; mốc toàn buổi của slide 13–20 cộng thêm thời lượng demo thực tế.
+demo; mốc toàn buổi của slide 13–21 cộng thêm thời lượng demo thực tế.
 
 Chuẩn bị và phản biện theo phần: Người 1 nắm công thức/nguyên lý truy hồi;
 Người 2 nắm thiết kế và luồng xử lý; Người 3 nắm metric, mẫu số và giới hạn
@@ -42,7 +42,7 @@ không bổ sung kịch bản thao tác demo.
 | Dữ liệu và thiết kế | 7–10 | 4:30 | 10:40 |
 | Triển khai | 11–12 | 1:45 | 12:25 |
 | Thực nghiệm | 13–19 | 6:50 | 19:15 |
-| Kết luận | 20 | 0:45 | 20:00 |
+| Kết luận và cảm ơn | 20–21 | 0:45 | 20:00 |
 
 ## 1. Tên đề tài, nhóm 16 và thành viên — 0:25 (0:00–0:25)
 
@@ -370,7 +370,7 @@ chỉ có giá trị trong phạm vi các câu đã đo.
 
 **Chuyển:** Từ đó nhóm tổng kết đóng góp và ưu tiên tiếp theo.
 
-## 20. Kết luận và cảm ơn — 0:45 (19:15–20:00)
+## 20. Kết luận và hướng phát triển — 0:40 (19:15–19:55)
 
 **Người trình bày:** Người 3.
 
@@ -381,7 +381,19 @@ Hybrid cải thiện thứ hạng căn cứ trên bộ cơ sở trong cấu hìn
 thống còn yếu ở câu ngoài miền, mơ hồ và cần nhiều căn cứ. Hướng tiếp theo
 là kiểm tra phiên bản, chọn đúng Khoản/Điểm, bổ sung hỏi lại và tập test độc
 lập. Kết luận quan trọng là tìm đúng nguồn cần đi cùng chọn đúng thông tin
-và nhận biết phạm vi. Nhóm xin cảm ơn thầy cô và các bạn đã lắng nghe.
+và nhận biết phạm vi.
+
+**Chuyển:** chuyển sang trang cảm ơn sau khi chốt hướng phát triển.
+
+## 21. Cảm ơn — 0:05 (19:55–20:00)
+
+**Người trình bày:** Người 3.
+
+**Mục tiêu:** kết thúc phần trình bày và mời trao đổi.
+
+**Lời nói:** Nhóm xin cảm ơn thầy cô và các bạn đã lắng nghe. Nhóm xin nhận câu hỏi và góp ý.
+
+**Lưu ý:** thời gian hỏi đáp nằm ngoài ngân sách 20 phút phần slide.
 
 ## Điều chỉnh thời lượng
 
@@ -395,7 +407,7 @@ và nhận biết phạm vi. Nhóm xin cảm ơn thầy cô và các bạn đã 
 | Kết luận | 0:45 | 0:45 | 0:50 |
 | **Tổng** | **19:00** | **20:00** | **21:00** |
 
-Giữ đủ 20 slide. Bản ngắn giảm diễn giải từng biến, dừng ở một phép tính RRF
+Giữ đủ 21 slide, trong đó trang 21 chỉ dành cho cảm ơn. Bản ngắn giảm diễn giải từng biến, dừng ở một phép tính RRF
 và giảm câu nối; không bỏ mẫu số hay hạn chế. Bản dài dành thêm thời gian
 đọc sơ đồ, phân biệt metric và nối lỗi với tầng có vấn đề; không thêm kết
 quả. Phần trình diễn bên ngoài dài 5–7 phút: chọn 20 phút slide cho tổng

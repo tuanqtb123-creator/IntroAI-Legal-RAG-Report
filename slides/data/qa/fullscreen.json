@@ -160,6 +160,14 @@
         "width": 1024,
         "height": 768
       }
+    },
+    {
+      "slide": 21,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
     }
   ]
 }

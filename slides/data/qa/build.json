@@ -1,5 +1,5 @@
 {
-  "pages": 20,
+  "pages": 21,
   "aspect": "4:3",
   "cover_school_class_course_removed": true,
   "overfull": 0,
@@ -37,6 +37,7 @@
     "README.md",
     "REFERENCES.md",
     "scripts/build.py",
+    "scripts/closing_audit.py",
     "scripts/final_audit.py",
     "scripts/fullscreen_qa.py",
     "scripts/package.py",
@@ -57,8 +58,8 @@
   "compiler": "XeLaTeX, TeX Live 2026 workspace portable",
   "fonts_embedded": true,
   "direct_overleaf_test": false,
-  "pdf_sha256": "ca2c6509f185974f592e80a369b8ee502c92157ca6d22b685be834cadaacece6",
-  "zip_sha256": "0519b8ab728cdeefc4664b1cec560e32d28e99f2645bc81d02c40edd8338e9f9",
+  "pdf_sha256": "f8c4c8303d41f69ae6046481537695482a733b7f362561454766f7c42338843d",
+  "zip_sha256": "f64d7d21b4fa5ba2659734c9889f60c3f37d123c68b1793e640b33891d370fbc",
   "major_sections": 4,
   "numbered_section_start_slides": [
     2,
@@ -67,21 +68,5 @@
     13
   ],
   "subsection_numbering": false,
-  "gray_source_notes_removed": 17,
-  "speaker_assignment": {
-    "speaker_1": [
-      1,
-      6
-    ],
-    "speaker_2": [
-      7,
-      12
-    ],
-    "speaker_3": [
-      13,
-      20
-    ],
-    "speaker_4": "external presentation after slide 12",
-    "external_presentation_target_seconds": 360
-  }
+  "gray_source_notes_removed": 17
 }

@@ -1,4 +1,7 @@
-"""Read-only source preservation checks and final delivered-slide audit."""
+"""Historical audit for the 20-slide gray-note-removal revision.
+
+For the current separate-closing-slide revision, use closing_audit.py.
+"""
 import argparse
 import hashlib
 import json

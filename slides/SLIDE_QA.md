@@ -1,4 +1,41 @@
-# Kiểm tra slide Legal-RAG — bản rút gọn 20 trang
+# Kiểm tra slide Legal-RAG — 21 trang
+
+## Kiểm tra hiện hành: tách trang cảm ơn
+
+- Slide 20: **Kết luận và hướng phát triển**, gồm kết quả đạt được, giới hạn
+  và hướng phát triển. Giữ điều kiện so sánh Hybrid trên bộ cơ sở trong cấu
+  hình đo; không thêm kết quả thực nghiệm hoặc khẳng định mới.
+- Slide 21: **Cảm ơn**, lời cảm ơn và Q&A riêng. Bộ slide có 21 trang,
+  tỷ lệ 4:3, footer 1/21 đến 21/21, giữ bốn mục lớn 1–4.
+- Đồng bộ README, storyboard, speaker notes và kiểm tra đóng gói. Người 3
+  trình bày slide 13–21. Kết luận 40 giây, cảm ơn 5 giây; tổng ngân sách
+  phần slide vẫn 20 phút (linh hoạt 19–21), chưa diễn tập bấm giờ.
+- Slide 1–19 giữ nguyên nội dung và bố cục; chỉ mẫu số footer đổi sang 21.
+  Đối chiếu phần trang phía trên footer với PDF trước chỉnh sửa từng pixel.
+  CSV, biểu đồ, hình, bảng và tài nguyên khoa học được đối chiếu byte với
+  bản trước. Không chạy lại benchmark hoặc chỉnh sửa kết quả.
+- XeLaTeX ba lượt từ nguồn và ba lượt từ ZIP giải nén. Hai PDF có text và
+  render giống nhau. Log cuối không overfull, underfull, missing glyph,
+  undefined reference hoặc font warning; font được nhúng đầy đủ.
+- Render đủ 21 trang bằng Poppler, mở bằng Chromium Fullscreen API ở
+  1024×768; rà toàn bộ qua ảnh tổng hợp và kiểm tra riêng hai trang cuối
+  ở 1024×768. Không phát hiện tràn/chồng/cắt chữ hoặc lỗi bố cục mới.
+- ZIP có main.tex ở gốc, đủ tài nguyên và đường dẫn tương đối; không có
+  PDF đầu ra, corpus, trọng số, video hoặc log thô. Không cần Python để
+  biên dịch. Chưa kiểm tra trực tiếp trên Overleaf hoặc máy chiếu.
+- Báo cáo PDF/ZIP và nguồn báo cáo không thay đổi, ngoại trừ README gốc
+  cập nhật số trang slide. Không chỉnh sửa repository hệ thống.
+
+Hồ sơ hiện hành: `data/qa/build.json`, `data/qa/fullscreen.json`,
+`data/qa/final.json`. Script `scripts/closing_audit.py` kiểm tra lượt này;
+`scripts/final_audit.py` lưu quy trình lịch sử bản 20 trang.
+
+## Hồ sơ các lượt trước — bản 20 trang
+
+Các mục bên dưới ghi nhận kiểm tra trước khi tách trang cảm ơn; số trang,
+phạm vi thay đổi và trạng thái xuất bản trong đó là thông tin lịch sử.
+Kết quả hiện hành dùng mục trên và ba tệp JSON vừa nêu.
+
 
 ## Bổ sung đánh số bốn mục lớn
 
