@@ -1,0 +1,71 @@
+\begin{frame}{Retrieval-Augmented Generation}
+\centering
+\begin{tikzpicture}
+\node[box,text width=1.7cm] (q) at (0,0) {Câu hỏi};
+\node[box,text width=2.0cm] (r) at (2.7,0) {Truy hồi\\Retriever};
+\node[box,text width=1.8cm] (c) at (5.5,0) {Ngữ cảnh\\có nguồn};
+\node[box,text width=2cm] (a) at (8.4,0) {Tạo câu\\trả lời};
+\draw[flow](q)--(r);\draw[flow](r)--(c);\draw[flow](c)--(a);
+\node[box,text width=2.2cm] (d) at (2.7,-1.7) {Kho văn bản};\draw[flow](d)--(r);
+\end{tikzpicture}
+\begin{block}{Cách nhóm vận dụng}
+Tìm bằng chứng trước, trả lời sau: chọn câu từ nguồn hoặc dùng LLM với ngữ cảnh truy hồi.
+\end{block}
+\small RAG gốc kết hợp retriever--generator có huấn luyện. Nhóm không huấn luyện chung hai thành phần này.
+\source{Lý thuyết: Lewis và cộng sự (2020). Pipeline của nhóm khác thiết lập nghiên cứu gốc.}
+\end{frame}
+
+\begin{frame}{Truy hồi từ khóa bằng BM25}
+\begin{block}{Điểm liên quan theo token}
+\[
+s(q,d)=\sum_{t\in U(q)}w_q(t)\,\mathrm{IDF}(t)
+\frac{f(t,d)(k_1+1)}{f(t,d)+k_1(1-b+b|d|/\overline L)}
+\]
+\end{block}
+\begin{itemize}\setlength\itemsep{2mm}
+\item \textbf{TF}: tần suất token; \textbf{IDF}: ưu tiên token hiếm.
+\item Chuẩn hóa độ dài, tránh ưu tiên Điều dài chỉ vì lặp từ.
+\item Mạnh khi hỏi đúng thuật ngữ, tên luật hoặc số Điều.
+\item Hạn chế: khác cách diễn đạt có thể không khớp từ.
+\end{itemize}
+\small $q$: câu hỏi; $d$: chunk; $f(t,d)$: tần suất token; $\overline L$: độ dài trung bình. Cấu hình: $k_1=1{,}5$, $b=0{,}75$.
+\source{Manning và cộng sự (2008), Mục 11.4.3. Công thức thể hiện biến thể cài đặt của nhóm.}
+\end{frame}
+
+\begin{frame}{Dense Retrieval}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\begin{itemize}\setlength\itemsep{3mm}
+\item Văn bản $\rightarrow$ vector embedding.
+\item Câu hỏi và chunk được mã hóa độc lập.
+\item MiniLM đa ngữ: \textbf{384 chiều}.
+\end{itemize}
+\column{.47\textwidth}
+\centering\begin{tikzpicture}[scale=.88]
+\draw[->,gray](0,0)--(4,0);\draw[->,gray](0,0)--(0,3.4);
+\fill[Primary](1.2,2.2)circle(3pt) node[above left,font=\small]{Câu hỏi};
+\fill[Navy](1.9,2.45)circle(3pt)node[right,font=\small]{Chunk A};
+\fill[Navy](1.6,1.65)circle(3pt)node[right,font=\small]{Chunk B};
+\fill[Gray](3.3,.65)circle(3pt)node[above,font=\small]{Chunk C};
+\draw[dashed,Primary](1.2,2.2)--(1.9,2.45);
+\end{tikzpicture}
+\par\scriptsize Sơ đồ khái niệm, không phải phép chiếu dữ liệu thật.
+\end{columns}
+\begin{block}{Cosine similarity}
+\[\operatorname{sim}(\mathbf q,\mathbf d)=\frac{\mathbf q^\top\mathbf d}{\|\mathbf q\|_2\|\mathbf d\|_2}\]
+\end{block}
+\small Gần nhau về vector không bảo đảm cùng điều kiện pháp lý.
+\source{Reimers và Gurevych (2019); mô hình dùng sẵn, không fine-tune trên corpus của nhóm.}
+\end{frame}
+
+\begin{frame}{Hybrid Retrieval, RRF và heuristic}
+\small BM25 (từ khóa) và dense (ngữ nghĩa) tạo hai danh sách; RRF hợp nhất theo \textbf{thứ hạng}, không cộng trực tiếp điểm gốc.
+\[s(d)=\sum_{r\in\mathcal R}\frac{1}{60+\operatorname{rank}_r(d)}\]
+\centering
+{\small\tagline{Minh họa: BM25 A--B--C; dense B--C--A}\par}
+\smallskip\input{tables/rrf-example}
+\begin{block}{Sau RRF: heuristic chấm lại}
+\small Xét độ phủ, tiêu đề, cụm từ và loại câu hỏi; có thể đổi thứ hạng. Đây không phải reranker đã huấn luyện.
+\end{block}
+\source{Cormack và cộng sự (2009). Hạng bắt đầu từ 1; chỉ cộng từ danh sách chứa $d$. Bảng là ví dụ toán học, không phải benchmark hay ablation heuristic.}
+\end{frame}

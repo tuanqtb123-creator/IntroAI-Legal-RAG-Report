@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\node[box,text width=1.6cm] (a) at (0,1) {c0 -- Điều 139};
+\node[box,text width=1.6cm] (b) at (0,-.3) {c1 -- Điều 139};
+\node[box,text width=1.6cm] (c) at (0,-1.6) {c2 -- Điều 139};
+\node[box,text width=2.5cm] (g) at (3.8,-.3) {\textbf{Nhóm Điều 139}\\Điểm chunk +\\tín hiệu tiêu đề};
+\node[box,text width=2.5cm] (p) at (8,-.3) {\textbf{Parent Điều 139}\\Giữ điều kiện và\\ngữ cảnh đầy đủ hơn};
+\foreach \n in {a,b,c}{\draw[flow](\n.east)--(g.west);}
+\draw[flow](g)--node[above,font=\small]{Mở rộng}(p);
+\end{tikzpicture}

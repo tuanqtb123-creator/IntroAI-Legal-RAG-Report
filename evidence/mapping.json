@@ -1,0 +1,16 @@
+{
+  "figures/retrieval-comparison.pdf": "plot-data.json: bm25,dense,hybrid/questions/retrieval",
+  "figures/generation-comparison.pdf": "plot-data.json: hybrid,llm/questions/{citations,joint,latency_ms}",
+  "figures/behavior-comparison.pdf": "plot-data.json: hybrid,llm/{questions,ood_hard,ambiguous}/behavior",
+  "tables/retrieval.tex": "metric-display-data.json: full-precision recalculation from original per-question retrieved/gold lists",
+  "tables/generation.tex": "metric-display-data.json: full-precision recomputation from frozen citations/gold; 3 decimals once; LLM robustness F1 0.731481... -> 0.731",
+  "tables/llm-usage.tex": "generation.llm_tokens.n_calls, llm_used, llm_fallback; skipped = n - calls",
+  "tables/behavior.tex": "behavior.*.{correct,n}, rescore criteria",
+  "tables/corpus.tex": "original/data/eval/results.json:index.docs counts; 1216 article keys from baseline chunks; article 139 excerpt in chunk-example.json",
+  "figures/ui-home.png": "Existing real UI image; screenshot provenance in provenance.json",
+  "figures/chunk-parent.tex": "chunk-example.json, actual baseline article 139; abbreviated",
+  "error_cases": "cases.json, four cases q25,r05,o08,a01, hybrid baseline",
+  "worked_example": "cases.json q05; [1] displayed as [S1] in prose only; raw output unchanged",
+  "figures/ui-q05.png": "ui-q05/response.json and capture.json; actual app, BM25/extractive k=6; two screenshot regions, source marker unchanged",
+  "bootstrap": "original results ci95; metrics.py bootstrap_ci(n_resamples=1000, alpha=.05, seed=13); omitted from PDF because not used in analysis"
+}

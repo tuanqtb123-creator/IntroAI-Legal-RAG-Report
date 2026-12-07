@@ -1,0 +1,80 @@
+\section{4. Thực nghiệm và kết luận}
+\begin{frame}{4.\quad Thiết lập thực nghiệm}
+\tagline{99 câu hỏi tự xây dựng, chia thành năm bộ}
+\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.43\textwidth}
+\small\begin{tabular}{lr}\toprule Bộ & Số câu\\\midrule
+Questions & 30\\
+Robustness & 18\\
+OOD Hard & 27\\
+Ambiguous & 10\\
+Demo Questions & 14\\\bottomrule
+\end{tabular}
+\medskip\par
+\textbf{54} có đáp án\\
+\textbf{34} cần từ chối\\
+\textbf{11} cần làm rõ
+\column{.54\textwidth}
+\small
+\textbf{Recall@10}: có ít nhất một Điều đúng.\\[2mm]
+\textbf{MRR@10}: ưu tiên căn cứ đúng ở đầu.\\[2mm]
+\textbf{Hit@1}: Điều đầu tiên đúng.\\[2mm]
+\textbf{Citation F1}: cân bằng trích dẫn đúng/đủ.\\[2mm]
+\textbf{Joint strict}: đồng thời đủ các điều kiện chấm.
+\end{columns}
+\takeaway{Cùng chỉ mục; evaluator $k=10$; chưa có test độc lập.}
+\source{Truy hồi/citation/joint: chỉ các câu có đáp án. Điểm là proxy, không thay thẩm định pháp lý.}
+\end{frame}
+
+\begin{frame}{So sánh BM25 -- Dense -- Hybrid}
+\centering{\small\tagline{Recall@10 nhị phân: cả ba cấu hình đều đạt 1,000.}\par}
+\centering\input{charts/retrieval}
+\takeaway{Hybrid cải thiện vị trí căn cứ trên 25 câu cơ sở.}
+\source{Nguồn: kết quả nhóm, cùng baseline/heuristic/xếp hạng Điều/parent. Recall@10 là hit rate nhị phân; 1,000 không phải độ chính xác pháp lý 100\%.}
+\end{frame}
+
+\begin{frame}{Kết quả trên bộ diễn đạt khó}
+\tagline{18 câu robustness, đều có đáp án}
+\medskip\centering
+\input{tables/robustness}
+\medskip
+\begin{itemize}\setlength\itemsep{3mm}
+\item Dense có Recall@10 thấp hơn rõ rệt so với bộ cơ sở.
+\item Hybrid và BM25 cùng hit rate 0,944; Hybrid có MRR và Hit@1 cao hơn trong bộ này.
+\end{itemize}
+\source{Nguồn: artifact robustness gốc; cùng baseline, heuristic, mức Điều và parent. Có câu không dấu/diễn đạt khác/cần nhiều căn cứ; chưa cô lập tác động từng loại.}
+\end{frame}
+
+\begin{frame}{Extractive so với LLM}
+\centering\input{charts/quality}
+\takeaway{LLM + fallback không cải thiện mọi chỉ số.}
+\source{Nguồn: macro trên 25 câu có đáp án của bộ cơ sở; cùng truy hồi. Qwen2.5 14B/Ollama; gồm guard và fallback.}
+\end{frame}
+
+\begin{frame}{Đánh đổi về độ trễ}
+\centering\input{charts/latency}
+\takeaway{p50 tăng khoảng 37 lần; p95 tăng khoảng 190 lần.}
+\source{Nguồn: toàn bộ 30 câu cơ sở, Linux/Tesla T4; một lượt tuần tự sau 3 warmup. Độ trễ quanh hàm hỏi đáp; không gồm tải model ban đầu hoặc mạng trình duyệt.}
+\end{frame}
+
+\begin{frame}{Câu hỏi ngoài miền và mơ hồ}
+\centering\input{charts/behavior}
+\takeaway{Không khẳng định chưa đồng nghĩa với hỏi lại thành công.}
+\source{Nguồn: tiêu chí hành vi trên 27 câu ngoài miền khó và 10 câu mơ hồ. Cấu hình LLM có fallback; quy tắc chấm chấp nhận từ chối trên câu mơ hồ.}
+\end{frame}
+
+\begin{frame}{Phân tích lỗi và hạn chế}
+\small
+\begin{tabularx}{\textwidth}{lYY}\toprule Ca & Đầu ra quan sát & Vấn đề\\\midrule
+q25 & Điều 204, mốc 10 ngày; cần Điều 47, 90 ngày & Sai căn cứ\\[2mm]
+r05 & Đúng Điều 112 nhưng thiếu ``05 ngày'' & Thiếu thông tin\\[2mm]
+o08 & Hỏi luật 2012, trả luật 2019 & Sai phiên bản\\[2mm]
+a01 & ``Tôi có phải xin phép không?'' được gán ngữ cảnh đất đai & Không làm rõ\\\bottomrule
+\end{tabularx}
+\medskip
+\begin{block}{Ưu tiên cải thiện}
+Kiểm tra phiên bản; chọn đúng Khoản/Điểm; hỏi lại khi thiếu dữ kiện; đánh giá bằng tập test độc lập.
+\end{block}
+\source{Bốn đầu ra Hybrid--extractive trong bộ kết quả chính. Dữ liệu nhỏ, tự xây dựng; không có kết luận vượt trội thống kê hoặc độ chính xác pháp lý tuyệt đối.}
+\end{frame}

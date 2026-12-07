@@ -1,0 +1,39 @@
+\section{3. Triển khai hệ thống}
+\begin{frame}{3.\quad Hai chế độ tạo câu trả lời}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Extractive mặc định}
+\begin{itemize}\setlength\itemsep{3mm}
+\item Chọn câu từ văn bản.
+\item Không cần mô hình sinh.
+\item Độ trễ thấp trong cấu hình đo.
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{LLM + fallback}
+\begin{itemize}\setlength\itemsep{3mm}
+\item Diễn đạt theo ngữ cảnh.
+\item Kiểm tra marker và phát biểu.
+\item Không đạt: quay về extractive.
+\end{itemize}
+\end{block}
+\end{columns}
+\medskip
+Claim guard kiểm tra một số dấu hiệu bề mặt, không thay thế thẩm định pháp lý.
+\takeaway{LLM không bảo đảm chính xác hơn trong mọi trường hợp.}
+\source{Fallback có thể xảy ra sau khi đã gọi LLM và tiêu tốn token/thời gian.}
+\end{frame}
+
+\begin{frame}{Triển khai và giao diện hệ thống}
+\centering
+\includegraphics[width=.97\textwidth,height=3.6cm,keepaspectratio]{assets/ui-input.png}
+\par\smallskip{\scriptsize Giao diện thật: ô câu hỏi, bộ lọc văn bản và lựa chọn truy hồi.\par}
+\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+\textbf{Python + Sentence Transformers}\\\small Embedding MiniLM; NumPy tính điểm vector.
+\column{.45\textwidth}
+\textbf{FastAPI + HTML/CSS/JS}\\\small Nhánh LLM thực nghiệm: Ollama/Qwen2.5 14B.
+\end{columns}
+\source{Ảnh và cấu hình minh họa: BM25--extractive. Không dùng FAISS, Chroma hoặc LangChain.}
+\end{frame}

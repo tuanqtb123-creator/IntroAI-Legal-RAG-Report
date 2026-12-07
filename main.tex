@@ -4,45 +4,60 @@
 \input{preamble}
 \begin{document}
 \begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[line width=0.8pt,rounded corners=12pt]
+ ([xshift=1.3cm,yshift=-1.3cm]current page.north west)
+ rectangle ([xshift=-1.3cm,yshift=1.3cm]current page.south east);
+\end{tikzpicture}
 \centering
-{\large\bfseries [TÊN TRƯỜNG ĐẠI HỌC]\\[5pt]
-[TÊN KHOA / ĐƠN VỊ ĐÀO TẠO]\par}
-\vspace{1.8cm}
-{\Large\bfseries BÁO CÁO ĐỒ ÁN\par}
-\vspace{0.3cm}
-{\large Học phần: Nhập môn Trí tuệ Nhân tạo\par}
-\vspace{1.3cm}
-{\LARGE\bfseries XÂY DỰNG HỆ THỐNG HỎI ĐÁP\\[7pt]
-VĂN BẢN PHÁP LUẬT VIỆT NAM\\[7pt]
-BẰNG RETRIEVAL-AUGMENTED\\[7pt]
-GENERATION (RAG)\par}
+{\large\bfseries ĐẠI HỌC QUỐC GIA HÀ NỘI\\[7pt]
+TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN\par}
 \vspace{1.2cm}
-\begin{tabular}{ll}
-Giảng viên hướng dẫn: & [HỌ TÊN GIẢNG VIÊN]\\
-Nhóm thực hiện: & [TÊN / SỐ NHÓM]\\
-Lớp học phần: & [MÃ LỚP HỌC PHẦN]\\
-Học kỳ, năm học: & [HỌC KỲ, NĂM HỌC]
-\end{tabular}
-\vspace{0.7cm}
-\begin{tabularx}{\textwidth}{lXll}
+\includegraphics[height=3.6cm]{figures/hus-logo.png}
+\vspace{1cm}
+
+{\Large\bfseries BÁO CÁO MÔN HỌC\par}
+\vspace{0.4cm}
+{\large\bfseries Nhập môn Trí tuệ Nhân tạo -- MAT1206E\par}
+\vspace{1.1cm}
+{\LARGE\bfseries XÂY DỰNG HỆ THỐNG HỎI ĐÁP\\[9pt]
+VĂN BẢN PHÁP LUẬT VIỆT NAM\\[9pt]
+BẰNG RAG\par}
+\vspace{1.2cm}
+{\large Giảng viên bộ môn: Nguyễn Hải Vinh\par}
+\vfill
+{Học kỳ 1, năm học 2026--2027\\[7pt]Hà Nội, 12/2026\par}
+\end{titlepage}
+\pagenumbering{arabic}
+\chapter*{THÔNG TIN DỰ ÁN}
+\noindent\begin{tabularx}{\textwidth}{p{3.7cm}Y}
 \toprule
-STT & Họ và tên & Mã sinh viên & Phân công\\
+Học phần & Nhập môn Trí tuệ Nhân tạo\\
+Mã học phần & MAT1206E\\
+Học kỳ & Học kỳ 1, năm học 2026--2027\\
+STT nhóm & 16\\
+Tên đề tài & Xây dựng hệ thống hỏi đáp văn bản pháp luật Việt Nam bằng RAG\\
+Mã nguồn dự án & \url{https://github.com/Terivn/Ai_Project}\\
+\bottomrule
+\end{tabularx}\par
+\vspace{0.9cm}
+{\large\bfseries Thành viên thực hiện\par}
+\vspace{0.4cm}
+\noindent\begin{tabularx}{\textwidth}{cYc}
+\toprule
+STT & Họ và tên & Mã sinh viên\\
 \midrule
-1 & [HỌ TÊN THÀNH VIÊN 1] & [MSSV 1] & Hệ thống\\
-2 & [HỌ TÊN THÀNH VIÊN 2] & [MSSV 2] & Hệ thống\\
-3 & [HỌ TÊN THÀNH VIÊN 3] & [MSSV 3] & Hệ thống\\
-4 & [HỌ TÊN THÀNH VIÊN 4] & [MSSV 4] & Báo cáo, slide\\
+1 & Trương Thế Anh & 23001829\\
+2 & Phạm Dương Hoàng & 23001880\\
+3 & Lê Huy Anh Dũng & 23001846\\
+4 & Nguyễn Ngọc Tuấn & 23001948\\
 \bottomrule
 \end{tabularx}
-\vfill
-{[ĐỊA ĐIỂM], [THÁNG / NĂM NỘP BÁO CÁO]\par}
-\end{titlepage}
-\pagenumbering{roman}
-\tableofcontents
-\listoffigures
-\listoftables
 \clearpage
-\pagenumbering{arabic}
+\begingroup\small\setstretch{1.05}\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
 \input{chapters/introduction}
 \input{chapters/chapter1}
 \input{chapters/chapter2}

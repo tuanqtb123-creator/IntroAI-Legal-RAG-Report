@@ -1,0 +1,37 @@
+[
+  {
+    "doc_id": "luat-dat-dai-2024",
+    "articles": 260,
+    "chunks": 1001
+  },
+  {
+    "doc_id": "bo-luat-lao-dong-2019",
+    "articles": 220,
+    "chunks": 375
+  },
+  {
+    "doc_id": "luat-nha-o-2023",
+    "articles": 198,
+    "chunks": 629
+  },
+  {
+    "doc_id": "luat-can-cuoc-2023",
+    "articles": 46,
+    "chunks": 117
+  },
+  {
+    "doc_id": "luat-bao-hiem-xa-hoi-2024",
+    "articles": 141,
+    "chunks": 357
+  },
+  {
+    "doc_id": "luat-hon-nhan-va-gia-dinh-2014",
+    "articles": 133,
+    "chunks": 182
+  },
+  {
+    "doc_id": "luat-doanh-nghiep-2020",
+    "articles": 218,
+    "chunks": 620
+  }
+]

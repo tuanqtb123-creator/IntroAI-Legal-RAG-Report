@@ -1,33 +1,34 @@
-# Báo cáo: Hỏi đáp văn bản pháp luật Việt Nam bằng RAG
+# Báo cáo môn học Legal-RAG
 
-Báo cáo học thuật cho học phần **Nhập môn Trí tuệ Nhân tạo**, phân tích hệ thống hỏi đáp văn bản pháp luật Việt Nam theo kiến trúc Retrieval-Augmented Generation (RAG).
+**Xây dựng hệ thống hỏi đáp văn bản pháp luật Việt Nam bằng RAG** — học phần Nhập môn Trí tuệ Nhân tạo (MAT1206E), Học kỳ 1, năm học 2026–2027, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội. Giảng viên bộ môn: Nguyễn Hải Vinh.
 
-**[Xem hoặc tải báo cáo PDF](report.pdf)** · **[Tải project ZIP cho Overleaf](report-overleaf.zip)**
+[Đọc báo cáo PDF](report.pdf) · [Project ZIP cho Overleaf](report-overleaf.zip) · [Kiểm tra cuối](FINAL_QA.md) · [Ghi chú rà soát](REVIEW_NOTES.md)
 
-## Phạm vi báo cáo
+## Slide thuyết trình
 
-Báo cáo viết bằng tiếng Việt, có **4 chương**, 29 trang nội dung chính và 35 trang tổng cộng. Nội dung gồm cơ sở lý thuyết, thiết kế, triển khai và đánh giá hệ thống; có công thức, sơ đồ TikZ, bảng kết quả và tài liệu tham khảo tự động.
+[Xem slide PDF](slides/Legal_RAG_Presentation.pdf) · [Nguồn slide cho Overleaf](slides/Legal_RAG_Slides_Overleaf.zip) · [Kịch bản và phân công](slides/SPEAKER_NOTES.md) · [Câu hỏi phản biện](slides/Q_AND_A.md)
+
+Bộ slide Beamer gồm **20 trang, tỷ lệ 4:3**, chia bốn mục lớn; thời lượng
+slide mục tiêu 20 phút. Kịch bản chia ba người thuyết trình và một người demo
+ngoài slide, tổng dự kiến khoảng 26 phút. Nguồn ở `slides/main.tex`; dùng
+XeLaTeX. Xem [hướng dẫn slide](slides/README.md) và [kiểm tra slide](slides/SLIDE_QA.md).
+
+## Nội dung
+
+Báo cáo gồm 4 chương, **32 trang nội dung chính / 36 trang tổng cộng**. Trang thông tin dự án ghi đúng bốn thành viên đã xác nhận; STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
 
 | Chương | Nội dung |
 | --- | --- |
-| 1. Cơ sở lý thuyết | NLP, Information Retrieval, BM25, embedding, RAG, RRF, reranking và nghiên cứu liên quan. |
-| 2. Phân tích và thiết kế hệ thống | Yêu cầu, kiến trúc, nguồn dữ liệu, tiền xử lý, chunking theo cấu trúc pháp luật, truy hồi và trích dẫn. |
-| 3. Triển khai hệ thống | Corpus/chỉ mục, tokenizer, thuật toán, quy trình truy vấn, trả lời extractive, LLM tùy chọn, CLI, API và giao diện. |
-| 4. Thực nghiệm và đánh giá | Bộ câu hỏi phát triển, định nghĩa metric theo mã nguồn, nguồn kết quả, phân tích lỗi, hạn chế và hướng đánh giá tiếp theo. |
+| 1 | Bài toán IR/QA, BM25, embedding, RAG, RRF và nghiên cứu liên quan. |
+| 2 | Yêu cầu, kiến trúc, dữ liệu, chunk–parent, metadata, lựa chọn căn cứ và trả lời. |
+| 3 | Công nghệ, lập chỉ mục, hiện thực truy hồi, giả mã, ví dụ q05, giao diện và kiểm thử chức năng. |
+| 4 | Thiết lập thực nghiệm, metric, so sánh truy hồi/sinh, hành vi trên câu khó và bốn trường hợp lỗi. |
 
-Mở đầu, kết luận và tài liệu tham khảo không đánh số chương. Các thông tin hành chính chưa được xác nhận trên trang bìa vẫn giữ placeholder: trường/khoa, giảng viên, nhóm/lớp/học kỳ, họ tên–mã sinh viên và địa điểm–thời gian nộp.
+Hệ thống đối chiếu: [Terivn/Ai_Project](https://github.com/Terivn/Ai_Project). Báo cáo phân biệt extractive mặc định với LLM tùy chọn, không nhận đã huấn luyện hoặc kiểm thử trên tập độc lập. Thông tin nguồn, lần chạy gốc và lần chấm lại nằm trong [evidence/README.md](evidence/README.md), ngoài PDF.
 
-## Repository hệ thống RAG
+## Biên dịch
 
-Mã nguồn hệ thống của nhóm: **[Terivn/Ai_Project](https://github.com/Terivn/Ai_Project)**.
-
-Báo cáo đối chiếu với nhánh `main` tại commit [`922834e22ef45621673e3032ea49a4e52937f6f7`](https://github.com/Terivn/Ai_Project/tree/922834e22ef45621673e3032ea49a4e52937f6f7), ngày khảo sát **03/12/2026**. Repository này chỉ công bố báo cáo và tài nguyên biên dịch, được quản lý độc lập với mã nguồn hệ thống.
-
-Chế độ trả lời mặc định của hệ thống là **extractive**. LLM là tùy chọn; báo cáo không nhận đã fine-tune hoặc đánh giá thành công các chức năng neural tùy chọn khi chưa có bằng chứng.
-
-## Biên dịch bằng XeLaTeX
-
-Cần một bản TeX Live hoặc MiKTeX có các package sử dụng trong `preamble.tex`. Từ thư mục chứa `main.tex`, chạy lần lượt:
+Dùng **XeLaTeX + Natbib/BibTeX**. Tại thư mục chứa `main.tex`, chạy:
 
 ```sh
 xelatex -interaction=nonstopmode -halt-on-error main.tex
@@ -36,65 +37,45 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Project sử dụng **XeLaTeX + Natbib/BibTeX**, style `unsrtnat`; không dùng Biber. Có thể dùng `latexmk -xelatex main.tex` nếu đã cài latexmk.
+Hoặc dùng `latexmk -xelatex main.tex`. Phông TeX Gyre Termes/Heros và Latin Modern Mono có trong TeX Live; hình kỹ thuật dùng TikZ và PDF vector. Không cần Python, API key, mạng, corpus hoặc trọng số để biên dịch. `.latexmkrc` chọn XeLaTeX. Kiểm tra nghiệm thu cục bộ dùng TeX Live 2026 portable; không sửa PATH toàn cục hoặc cài TeX hệ thống.
 
-Phông chữ TeX Gyre Termes, TeX Gyre Heros và Latin Modern Mono lấy từ TeX Live. Sơ đồ vẽ bằng TikZ; không cần Python, shell escape, API key, mô hình AI hoặc dữ liệu RAG để biên dịch báo cáo.
+## Overleaf
 
-## Sử dụng trên Overleaf
+1. Tải `report-overleaf.zip`.
+2. Chọn **New Project → Upload Project** trên Overleaf và tải ZIP lên.
+3. Đặt **Main document: main.tex**, **Compiler: XeLaTeX**.
+4. Nhấn **Recompile**; BibTeX được chạy qua latexmk.
 
-1. Tải [report-overleaf.zip](report-overleaf.zip) từ repository này.
-2. Trên Overleaf, chọn **New Project → Upload Project**, rồi upload ZIP.
-3. Chọn **Main document: `main.tex`** và **Compiler: XeLaTeX**.
-4. Nhấn **Recompile**. Overleaf xử lý BibTeX để cập nhật mục lục, trích dẫn và tài liệu tham khảo.
-5. Điền thông tin bìa đã được xác nhận và biên dịch lại nếu cần.
+ZIP chỉ chứa đầu vào biên dịch, `main.tex` ở gốc. Không có PDF đầu ra, script, log, evidence, tài liệu tham khảo PDF, dữ liệu RAG hoặc trọng số. Đã giải nén và biên dịch lại cục bộ; **chưa kiểm tra trực tiếp trên Overleaf**.
 
-`main.tex` nằm ngay ở gốc ZIP và mọi tài nguyên LaTeX dùng đường dẫn tương đối. ZIP không chứa PDF đầu ra, mã nguồn RAG, corpus, bộ TeX hoặc PDF tài liệu tham khảo.
+## Tái tạo biểu đồ và bảng
 
-Đã biên dịch cục bộ bằng TeX Live 2026 và kiểm tra bản ZIP giải nén. **Chưa kiểm tra trực tiếp trên Overleaf.**
+Các hình/bảng định lượng được sinh từ `evidence/plot-data.json`, đã đối chiếu với đầu ra từng câu. Tái tạo bằng Python có Matplotlib và NumPy:
 
-## Cấu trúc tệp
-
-```text
-.
-├── main.tex
-├── preamble.tex
-├── references.bib
-├── chapters/
-│   ├── introduction.tex
-│   ├── chapter1.tex
-│   ├── chapter2.tex
-│   ├── chapter3.tex
-│   ├── chapter4.tex
-│   └── conclusion.tex
-├── figures/architecture.tex
-├── tables/
-│   ├── corpus.tex
-│   ├── results.tex
-│   └── technologies.tex
-├── report.pdf
-├── report-overleaf.zip
-├── README.md
-├── .latexmkrc
-├── .gitignore
-└── .gitattributes
+```sh
+python scripts/draw_results.py
+python scripts/make_tables.py
+python scripts/audit_final_numbers.py
 ```
 
-## Nguồn số liệu và giới hạn kết luận
+`scripts/prepare_evidence.py --project <đường-dẫn-hệ-thống>` đọc các artifact có sẵn và kiểm tra metric; không chạy mô hình hoặc benchmark. `scripts/package_verify.py` đóng gói và biên dịch bản ZIP giải nén; xem `--help` để truyền bộ TeX cục bộ. Script là công cụ rà soát, không cần trên Overleaf.
 
-- **Kết quả hybrid/MiniLM công bố** lấy từ [`docs/EVALUATION.md` tại commit khảo sát](https://github.com/Terivn/Ai_Project/blob/922834e22ef45621673e3032ea49a4e52937f6f7/docs/EVALUATION.md): Recall@10 nhị phân 0,9600 và citation F1 0,9200. Báo cáo ghi rõ lần hybrid này chưa được tái lập bằng đúng MiniLM trong đợt khảo sát.
-- **Lượt BM25 bổ sung** trên chỉ mục hiện có dùng BM25 + heuristic + extractive, top-k=10, dense tắt, không dựng lại chỉ mục: Recall@10 nhị phân 0,9600; citation F1 0,8400; contains rate 0,8400; từ chối 5/5 câu ngoài miền. Hai nguồn kết quả khác điều kiện và không tạo thành ablation kiểm soát.
-- **Corpus kiểm đếm tại commit** có 7 văn bản, 1.216 Điều, 3.281 chunk và 697 parent. Báo cáo nêu rõ sai khác với con số 3.282 chunk trong tài liệu dự án.
-- **66 kiểm thử chức năng đạt** trong lần khảo sát; fixture tích hợp sử dụng hashing. Kết quả này không thay thế kiểm chứng chất lượng neural/LLM.
-- Bộ 30 câu đã được dùng trong phát triển và tinh chỉnh: **không phải tập test độc lập**. Chưa có bằng chứng để khẳng định chất lượng tổng quát trên câu hỏi pháp luật mới.
+## Phạm vi bằng chứng
 
-PDF đã được rà soát tiếng Việt, công thức, bảng biểu và trích dẫn. Không có lỗi biên dịch nghiêm trọng, tràn lề hoặc tham chiếu chưa xác định; còn hai cảnh báo `Underfull hbox` nhẹ về giãn khoảng trắng.
+Thực nghiệm chính có 99 câu trong năm bộ, 54 câu có đáp án. So sánh BM25–Dense–Hybrid giữ cùng chỉ mục baseline, heuristic, parent và các bộ câu hỏi. Nhánh sinh đo Qwen2.5 14B qua Ollama, gồm guard và fallback. Ngày/commit/checksum và mã chấm được giữ trong `evidence/`; chúng không nằm trong nội dung PDF. B2 dựng lại không đồng nhất với artifact B2 gốc nên không đưa vào bảng định lượng chính.
 
-Các ví dụ pháp luật phản ánh corpus được khảo sát, không xác nhận tình trạng hiệu lực hiện hành hoặc thay thế tư vấn pháp lý.
+Recall@10 của hệ thống là hit rate nhị phân; citation recall tính tỷ lệ Điều vàng được trích; các điểm là macro theo câu có đáp án. Joint strict là proxy nhiều điều kiện, chưa thay thế đánh giá ngữ nghĩa pháp lý. Tiêu chí hành vi clarify hiện chấp nhận từ chối, chưa chứng minh hỏi lại hữu ích. Các giới hạn này được phân tích trong Chương 4.
 
-## Ba tài liệu khoa học chính
+Hình 3.1 chụp câu q05 từ ứng dụng thật trong bản sao chạy riêng: BM25, extractive, offline, top-k=6; không là phép đo Hybrid/Qwen chính. Hai vùng câu hỏi và kết quả được ghép từ cùng trạng thái trình duyệt, bỏ vùng gợi ý. `evidence/ui-q05/` lưu phản hồi và cấu hình; `scripts/capture_ui.py` tái tạo ảnh với Playwright và trình duyệt Chromium. Không cần các công cụ này để biên dịch LaTeX.
 
-1. Patrick Lewis và cộng sự. **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks**. *Advances in Neural Information Processing Systems*, 33, 9459–9474, 2020. [arXiv:2005.11401v4](https://arxiv.org/abs/2005.11401v4).
-2. Pham Tien Son, Nguyen Doan Hieu, Nguyen Dai An và Dinh Viet Sang. **Improving Vietnamese Legal Document Retrieval using Synthetic Data**. arXiv:2412.00657v1, 2024. [Bài nghiên cứu](https://arxiv.org/abs/2412.00657v1).
-3. Christopher D. Manning, Prabhakar Raghavan và Hinrich Schütze. **Introduction to Information Retrieval**. Cambridge University Press, 2008. [Trang sách của tác giả](https://nlp.stanford.edu/IR-book/).
+Ví dụ văn bản dùng [S1] cho nguồn pháp luật, tách khỏi citation học thuật [1]; ảnh giữ marker gốc của ứng dụng. Hình độ trễ dùng trục logarit theo giây, tách khỏi trục điểm chất lượng. Bảng được làm tròn một lần từ `evidence/metric-display-data.json`, tính độc lập từ kết quả từng câu; xem `evidence/final-review.md` về hiệu chỉnh F1 do làm tròn hai lần.
 
-Thông tin BibTeX đầy đủ và các nguồn bổ sung được lưu trong [`references.bib`](references.bib). PDF các tài liệu tham khảo không được phân phối trong repository này.
+## Tài liệu chính
+
+1. Lewis et al. (2020), *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*, NeurIPS 33, 9459–9474. [Bản arXiv v4](https://arxiv.org/abs/2005.11401v4).
+2. Pham Tien Son, Nguyen Doan Hieu, Nguyen Dai An và Dinh Viet Sang (2024), *Improving Vietnamese Legal Document Retrieval using Synthetic Data*. [arXiv v1](https://arxiv.org/abs/2412.00657v1).
+3. Manning, Raghavan và Schütze (2008), *Introduction to Information Retrieval*, Cambridge University Press. [Trang sách](https://nlp.stanford.edu/IR-book/).
+
+RRF sử dụng bài gốc Cormack, Clarke và Büttcher (2009); thông tin đầy đủ trong `references.bib`. Báo cáo MCTS chỉ dùng tham khảo hình thức, không phải nguồn khoa học RAG và không được phân phối kèm.
+
+Sentence-BERT được dẫn tại phần biểu diễn câu: Reimers và Gurevych (2019), [bài gốc và metadata ACL](https://aclanthology.org/D19-1410/). Không gán kết quả của bài này cho mô hình pháp luật của nhóm.

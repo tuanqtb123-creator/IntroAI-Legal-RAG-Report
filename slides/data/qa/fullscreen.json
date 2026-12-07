@@ -1,0 +1,165 @@
+{
+  "method": "Chromium Fullscreen API, 1024x768, device scale 1, entire slide fit; no zoom",
+  "slides": [
+    {
+      "slide": 1,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 2,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 3,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 4,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 5,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 6,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 7,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 8,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 9,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 10,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 11,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 12,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 13,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 14,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 15,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 16,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 17,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 18,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 19,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 20,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    }
+  ]
+}

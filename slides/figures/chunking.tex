@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\node[box,text width=10cm] (p) at (0,0) {\textbf{Parent: Điều 139 -- Nghỉ thai sản}\\Bộ luật Lao động 2019; toàn bộ Khoản 1--5};
+\node[box,text width=2.9cm,minimum height=2.4cm] (c0) at (-3.6,-2.0) {\textbf{c0: Khoản 1--3}\\Nghỉ 06 tháng; trước sinh không quá 02 tháng; chế độ và nghỉ thêm.};
+\node[box,text width=2.9cm,minimum height=2.4cm] (c1) at (0,-2.0) {\textbf{c1: Khoản 3--4}\\Nghỉ thêm không lương; điều kiện trở lại làm việc sớm.};
+\node[box,text width=2.9cm,minimum height=2.4cm] (c2) at (3.6,-2.0) {\textbf{c2: Khoản 4--5}\\Trở lại làm việc sớm; chế độ tại Khoản 5.};
+\foreach \c in {c0,c1,c2}{\draw[flow](p.south)--(\c.north);}
+\node[font=\small] at (0,-3.6) {Chồng lấn Khoản 3 giữa c0--c1; Khoản 4 giữa c1--c2.};
+\node[box,text width=10cm] at (0,-4.45) {\textbf{Metadata:} văn bản, số Điều, nhãn Khoản, URL;\\mỗi chunk có ID riêng và cùng liên kết \texttt{parent\_id}.};
+\end{tikzpicture}

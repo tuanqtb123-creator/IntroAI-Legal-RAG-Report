@@ -1,0 +1,50 @@
+\section{2. Dữ liệu và thiết kế hệ thống}
+\begin{frame}{2.\quad Tập dữ liệu pháp luật}
+\begin{columns}[onlytextwidth]
+\column{.30\textwidth}\begin{block}{Văn bản}\centering\Huge 7\end{block}
+\column{.30\textwidth}\begin{block}{Điều luật}\centering\Huge 1.216\end{block}
+\column{.30\textwidth}\begin{block}{Chunk}\centering\Huge 3.281\end{block}
+\end{columns}
+\medskip
+\begin{itemize}\setlength\itemsep{3mm}
+\item Đất đai, lao động, nhà ở, căn cước.
+\item Bảo hiểm xã hội, hôn nhân và gia đình, doanh nghiệp.
+\item \textbf{697 parent} lưu toàn Điều để bổ sung ngữ cảnh.
+\end{itemize}
+\takeaway{Chỉ mục cơ sở cố định cho các phép so sánh chính.}
+\source{Nguồn: thống kê corpus và chỉ mục baseline của nhóm; không bao quát toàn bộ pháp luật hiện hành.}
+\end{frame}
+
+\begin{frame}{Chunking, xếp hạng Điều và parent}
+\centering\input{figures/chunking}\par
+\smallskip
+{\small\raggedright
+\textbf{Xếp hạng Điều:} gom điểm theo (văn bản, Điều) để xếp nhóm.\\[1mm]
+\textbf{Parent expansion:} bổ sung toàn Điều khi tạo ngữ cảnh.\par}
+\source{Dữ liệu thật: Điều 139, Bộ luật Lao động 2019 (45/2019/QH14); các ô lược trích nội dung. Hai thao tác độc lập; cấu hình chính bật cả hai.}
+\end{frame}
+
+\begin{frame}{Kiến trúc tổng thể hệ thống}
+\centering\input{figures/architecture}
+\source{Thiết kế thực tế: NumPy cho vector; extractive mặc định, LLM tùy chọn. Không huấn luyện đầu cuối.}
+\end{frame}
+
+\begin{frame}{Xử lý câu hỏi và lựa chọn căn cứ}
+\begin{block}{q05: Nghỉ thai sản trước và sau sinh bao lâu?}
+\small Nhu cầu: thời gian; đối tượng: lao động nữ.
+\end{block}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\step{1}{Phân tích, mở rộng truy vấn}
+\step{2}{BM25/dense; RRF, heuristic}
+\step{3}{Xếp hạng Điều, mở rộng parent}
+\column{.48\textwidth}
+\step{4}{Chọn ngữ cảnh có giới hạn}
+\step{5}{Chọn thông tin trả lời}
+\step{6}{Gắn nguồn pháp luật [S1]}
+\end{columns}
+\begin{block}{Căn cứ và giới hạn ngữ cảnh}
+\small Điều 139, Bộ luật Lao động 2019: \textbf{06 tháng}; trước sinh không quá \textbf{02 tháng}. Tối đa 2 nhóm Điều, 3 đoạn/nhóm, 9.000 ký tự.
+\end{block}
+\source{Ví dụ Hybrid--extractive đã lưu; [S1] là quy ước nguồn pháp luật. Có lọc mềm/tra Điều khi đủ định danh; chưa kiểm soát đầy đủ phiên bản và hiệu lực.}
+\end{frame}

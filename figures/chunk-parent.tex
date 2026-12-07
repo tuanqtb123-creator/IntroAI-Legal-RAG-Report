@@ -1,0 +1,10 @@
+\begin{tikzpicture}[b/.style={draw,rounded corners=2pt,align=left,font=\small\setstretch{1.05},text width=3.55cm,inner sep=7pt},a/.style={-{Stealth[length=2mm]},semithick}]
+\node[b,text width=11.5cm,fill=black!4] (p) at (0,0) {\textbf{Parent: Điều 139. Nghỉ thai sản -- Bộ luật Lao động 2019}\\Toàn bộ Khoản 1--5; định danh kết thúc bằng \texttt{a139::full}.};
+\node[b,anchor=north,minimum height=3.1cm] (c0) at (-4.25,-1.6) {\textbf{Chunk c0: Khoản 1--3}\\Nghỉ 06 tháng, trước sinh không quá 02 tháng; sinh nhiều con; chế độ thai sản; nghỉ thêm không hưởng lương.};
+\node[b,anchor=north,minimum height=3.1cm] (c1) at (0,-1.6) {\textbf{Chunk c1: Khoản 3--4}\\Nghỉ thêm không hưởng lương; điều kiện trở lại làm việc sau khi đã nghỉ ít nhất 04 tháng.};
+\node[b,anchor=north,minimum height=3.1cm] (c2) at (4.25,-1.6) {\textbf{Chunk c2: Khoản 4--5}\\Điều kiện trở lại làm việc; chế độ khi vợ sinh con, nhận con nuôi hoặc mang thai hộ.};
+\foreach \c in {c0,c1,c2} {\draw[a] (p.south)--(\c.north);}
+\coordinate (childbottom) at (0,0 |- c0.south);
+\node[font=\small,align=center,anchor=north] (overlap) at ([yshift=-3mm]childbottom) {Chồng lấn Khoản 3 giữa c0--c1; Khoản 4 giữa c1--c2.};
+\node[b,text width=11.5cm,fill=black!4,anchor=north] (meta) at ([yshift=-3mm]overlap.south) {\textbf{Metadata chung và liên kết parent--child}\\Văn bản: 45/2019/QH14; Điều 139; tiêu đề: Nghỉ thai sản; URL nguồn.\\Mỗi chunk có \texttt{chunk\_id} riêng, cùng \texttt{parent\_id}; nhãn Khoản khác nhau.\\\textbf{Truy hồi chunk nhỏ} $\longrightarrow$ \textbf{mở rộng parent khi bật}.\\\textbf{Văn bản + số Điều + URL} $\longrightarrow$ \textbf{định danh nguồn trích dẫn}.};
+\end{tikzpicture}

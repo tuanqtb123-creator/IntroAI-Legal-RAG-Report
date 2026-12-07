@@ -1,0 +1,31 @@
+{
+  "parts": [
+    {
+      "slide": 2,
+      "part": 1,
+      "part_name": "Tổng quan và cơ sở lý thuyết",
+      "original_title": "Bài toán, mục tiêu và phạm vi"
+    },
+    {
+      "slide": 7,
+      "part": 2,
+      "part_name": "Dữ liệu và thiết kế hệ thống",
+      "original_title": "Tập dữ liệu pháp luật"
+    },
+    {
+      "slide": 11,
+      "part": 3,
+      "part_name": "Triển khai hệ thống",
+      "original_title": "Hai chế độ tạo câu trả lời"
+    },
+    {
+      "slide": 13,
+      "part": 4,
+      "part_name": "Thực nghiệm và kết luận",
+      "original_title": "Thiết lập thực nghiệm"
+    }
+  ],
+  "major_titles_only": true,
+  "subsection_numbering": false,
+  "frame_bodies_unchanged": true
+}

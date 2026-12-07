@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[result,ybar,bar width=21pt,xtick={0,1},xticklabels={\shortstack{Ngoài miền khó\\$n=27$},\shortstack{Mơ hồ\\$n=10$}},ylabel={Tỷ lệ không khẳng định},enlarge x limits=.5,nodes near coords={\pgfplotspointmeta},point meta=explicit symbolic]
+\addplot[fill=Primary,draw=Primary] table[x expr=\coordindex,y=extractive,meta=ext_label,col sep=comma]{data/behavior.csv};
+\addplot[fill=Gray,draw=Gray] table[x expr=\coordindex,y=llm,meta=llm_label,col sep=comma]{data/behavior.csv};
+\legend{Extractive,LLM + fallback}
+\end{axis}
+\end{tikzpicture}

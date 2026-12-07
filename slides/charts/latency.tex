@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[result,ybar/.style={},ymode=log,log basis y=10,ymin=.09,ymax=100,ytick={.1,1,10,100},yticklabels={$0{,}1$,1,10,100},xtick={0,1},xticklabels={p50,p95},ylabel={Độ trễ tổng (giây, trục logarit)},enlarge x limits=.4]
+\addplot[Primary,thick,mark=*,point meta=explicit,nodes near coords align={above}] table[x expr=\coordindex,y=extractive,meta=extractive,col sep=comma]{data/latency.csv};
+\addplot[Gray,thick,dashed,mark=square*,point meta=explicit,nodes near coords align={above}] table[x expr=\coordindex,y=llm,meta=llm,col sep=comma]{data/latency.csv};
+\legend{Extractive,LLM + fallback}
+\end{axis}
+\end{tikzpicture}

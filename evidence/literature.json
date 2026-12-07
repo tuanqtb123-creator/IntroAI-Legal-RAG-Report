@@ -1,0 +1,18 @@
+{
+  "2005.11401v4.pdf": {
+    "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+    "role": "scientific reference"
+  },
+  "2412.00657v1.pdf": {
+    "sha256": "0c2af66d6f31f29364709995a96809f8dc73b6703f234f271d4c906d626ea3c6",
+    "role": "scientific reference"
+  },
+  "Manning_introduction_to_information_retrieval.pdf": {
+    "sha256": "ad003d38fe838cda6e3b4678dd5991b1f59c1276c5af5af64f247d493a36bf10",
+    "role": "scientific reference"
+  },
+  "[not reference] AI_bao_cao Copy.pdf": {
+    "sha256": "6281a115403f2a85f8fb872f33b30ac6ecaed8379f623ca925c9a92c66280a28",
+    "role": "layout sample only"
+  }
+}

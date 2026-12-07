@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\node[group,anchor=west] at (-.9,.7) {Chuẩn bị dữ liệu};
+\node[box,text width=1.45cm] (d) at (0,-.2) {Văn bản};
+\node[box,text width=1.7cm] (pre) at (2.55,-.2) {Làm sạch,\\phân Điều};
+\node[box,text width=2cm] (chunk) at (5.45,-.2) {Chunk +\\metadata};
+\node[box,text width=2cm] (idx) at (8.55,-.2) {Chỉ mục BM25\\Chỉ mục dense};
+\draw[flow](d)--(pre);\draw[flow](pre)--(chunk);\draw[flow](chunk)--(idx);
+\draw[dashed,gray](-1.1,-1.3)--(9.8,-1.3);
+\node[group,anchor=west] at (-.9,-1.7) {Hỏi đáp};
+\node[box,text width=1.45cm] (q) at (0,-2.6) {Câu hỏi};
+\node[box,text width=1.7cm] (ana) at (2.55,-2.6) {Phân tích};
+\node[box,text width=2cm] (ret) at (5.45,-2.6) {BM25 / dense};
+\node[box,text width=2cm] (rrf) at (8.55,-2.6) {RRF +\\heuristic};
+\draw[flow](q)--(ana);\draw[flow](ana)--(ret);\draw[flow](ret)--(rrf);
+\draw[flow,gray](idx.south)--++(0,-.65)-|(ret.north);
+\node[box,text width=2cm] (art) at (8.55,-4.4) {Xếp hạng Điều\\Mở rộng parent};
+\node[box,text width=2cm] (ctx) at (5.45,-4.4) {Chọn ngữ cảnh};
+\node[box,text width=1.7cm] (gen) at (2.55,-4.4) {Extractive\\hoặc LLM};
+\node[box,text width=1.45cm] (out) at (0,-4.4) {Trả lời +\\trích dẫn};
+\draw[flow](rrf)--(art);\draw[flow](art)--(ctx);\draw[flow](ctx)--(gen);\draw[flow](gen)--(out);
+\end{tikzpicture}

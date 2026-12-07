@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[result,ybar,bar width=21pt,xtick={0,1},xticklabels={MRR@10,Hit@1},ylabel={Điểm (0--1)},enlarge x limits=.45]
+\addplot[fill=gray!35,draw=gray] table[x expr=\coordindex,y=bm25,col sep=comma]{data/retrieval-rank.csv};
+\addplot[fill=Gray,draw=Gray] table[x expr=\coordindex,y=dense,col sep=comma]{data/retrieval-rank.csv};
+\addplot[fill=Primary,draw=Primary] table[x expr=\coordindex,y=hybrid,col sep=comma]{data/retrieval-rank.csv};
+\legend{BM25,Dense,Hybrid}
+\end{axis}
+\end{tikzpicture}

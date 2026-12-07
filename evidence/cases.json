@@ -1,0 +1,530 @@
+[
+  {
+    "set": "questions",
+    "label": {
+      "id": "q05",
+      "category": "lao-dong",
+      "question": "Lao động nữ được nghỉ thai sản trước và sau khi sinh con bao lâu?",
+      "doc_id": "bo-luat-lao-dong-2019",
+      "gold_articles": [
+        "139"
+      ],
+      "answer_contains": [
+        "06 tháng"
+      ],
+      "answerable": true
+    },
+    "result": {
+      "id": "q05",
+      "question": "Lao động nữ được nghỉ thai sản trước và sau khi sinh con bao lâu?",
+      "category": "lao-dong",
+      "answerable": true,
+      "doc_id": "bo-luat-lao-dong-2019",
+      "gold_articles": [
+        "139"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "139"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "53"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "54"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "55"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "61"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "52"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "137"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "50"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "60"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "59"
+        }
+      ],
+      "citations": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "139"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 139. Nghỉ thai sản – Bộ luật Lao động 2019 [1]:\n- 1. Lao động nữ được nghỉ thai sản trước và sau khi sinh con là 06 tháng; thời gian nghỉ trước khi sinh không quá 02 tháng.\n- 4. Trước khi hết thời gian nghỉ thai sản theo quy định tại khoản 1 Điều này, lao động nữ có thể trở lại làm việc khi đã nghỉ ít nhất được 04 tháng nhưng người lao động phải báo trước, được người sử dụng lao động đồng ý và có xác nhận của cơ sở khám bệnh, chữa bệnh có thẩm quyền về việc đi làm sớm không có hại cho sức khỏe của người lao động.\n- 5. Lao động nam khi vợ sinh con, người lao động nhận nuôi con nuôi dưới 06 tháng tuổi, lao động nữ mang thai hộ và người lao động là người mẹ nhờ mang thai hộ được nghỉ việc hưởng chế độ thai sản theo quy định của pháp luật về bảo hiểm xã hội.\n- Trường hợp lao động nữ sinh đôi trở lên thì tính từ con thứ 02 trở đi, cứ mỗi con, người mẹ được nghỉ thêm 01 tháng.",
+      "confidence": 0.821,
+      "evidence_sufficient": true,
+      "answer_mode": "extractive",
+      "latency_ms": 164.26,
+      "retrieval_ms": 160.85,
+      "generation_ms": 3.41,
+      "llm_used": false,
+      "llm_fallback": false,
+      "llm_error": "",
+      "llm_error_type": "",
+      "llm_total_ms": 0.0,
+      "llm_usage": null,
+      "citation_faithfulness": null,
+      "claim_support": null,
+      "claim_guard": "",
+      "expected_behavior": "answer",
+      "observed_behavior": "answer",
+      "metrics": {
+        "recall@10": 1.0,
+        "full_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0,
+        "contains_all": 1.0,
+        "contains_rate": 1.0,
+        "article_hit@1": 1.0,
+        "gold_coverage@10": 1.0,
+        "joint_proxy": 1.0,
+        "joint_strict": 1.0,
+        "behavior_correct": 1.0
+      },
+      "warnings": [
+        "Câu trả lời được trích tự động từ văn bản (chế độ offline, không dùng LLM)."
+      ]
+    }
+  },
+  {
+    "set": "questions",
+    "label": {
+      "id": "q25",
+      "category": "doanh-nghiep",
+      "question": "Thành viên công ty trách nhiệm hữu hạn hai thành viên trở lên phải góp vốn trong thời hạn bao nhiêu ngày?",
+      "doc_id": "luat-doanh-nghiep-2020",
+      "gold_articles": [
+        "47"
+      ],
+      "answer_contains": [
+        "90 ngày"
+      ],
+      "answerable": true
+    },
+    "result": {
+      "id": "q25",
+      "question": "Thành viên công ty trách nhiệm hữu hạn hai thành viên trở lên phải góp vốn trong thời hạn bao nhiêu ngày?",
+      "category": "doanh-nghiep",
+      "answerable": true,
+      "doc_id": "luat-doanh-nghiep-2020",
+      "gold_articles": [
+        "47"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "204"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "46"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "47"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "52"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "75"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "87"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "199"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "198"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "186"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "14"
+        }
+      ],
+      "citations": [
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "204"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 204. Chuyển đổi công ty cổ phần thành công ty trách nhiệm hữu hạn hai thành viên trở lên – Luật Doanh nghiệp 2020 [1]:\n- b) Chuyển đổi thành công ty trách nhiệm hữu hạn hai thành viên trở lên đồng thời huy động thêm tổ chức, cá nhân khác góp vốn;\n- 2. Công ty phải đăng ký chuyển đổi công ty với Cơ quan đăng ký kinh doanh trong thời hạn 10 ngày kể từ ngày hoàn thành việc chuyển đổi.\n- 1. Công ty cổ phần có thể chuyển đổi thành công ty trách nhiệm hữu hạn hai thành viên trở lên theo phương thức sau đây:\n- a) Chuyển đổi thành công ty trách nhiệm hữu hạn hai thành viên trở lên mà không huy động thêm hoặc chuyển nhượng cổ phần cho tổ chức, cá nhân khác;\n- c) Chuyển đổi thành công ty trách nhiệm hữu hạn hai thành viên trở lên đồng thời chuyển nhượng toàn bộ hoặc một phần cổ phần cho tổ chức, cá nhân khác góp vốn;\n- Trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ chuyển đổi, Cơ quan đăng ký kinh doanh cấp Giấy chứng nhận đăng ký doanh nghiệp và cập nhật tình trạng pháp lý của công ty trên Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp.",
+      "confidence": 0.926,
+      "evidence_sufficient": true,
+      "answer_mode": "extractive",
+      "latency_ms": 167.12,
+      "retrieval_ms": 163.31,
+      "generation_ms": 3.82,
+      "llm_used": false,
+      "llm_fallback": false,
+      "llm_error": "",
+      "llm_error_type": "",
+      "llm_total_ms": 0.0,
+      "llm_usage": null,
+      "citation_faithfulness": null,
+      "claim_support": null,
+      "claim_guard": "",
+      "expected_behavior": "answer",
+      "observed_behavior": "answer",
+      "metrics": {
+        "recall@10": 1.0,
+        "full_recall@10": 1.0,
+        "mrr@10": 0.3333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0,
+        "contains_all": 0.0,
+        "contains_rate": 0.0,
+        "article_hit@1": 0.0,
+        "gold_coverage@10": 1.0,
+        "joint_proxy": 0.0,
+        "joint_strict": 0.0,
+        "behavior_correct": 0.0
+      },
+      "warnings": [
+        "Câu trả lời được trích tự động từ văn bản (chế độ offline, không dùng LLM)."
+      ]
+    }
+  },
+  {
+    "set": "robustness",
+    "label": {
+      "id": "r05",
+      "question": "tet am lich nguoi lao dong duoc nghi bao nhieu ngay",
+      "answerable": true,
+      "category": "khong-dau",
+      "reason": "Câu không dấu; Điều 112 khoản 1 điểm b.",
+      "expected_behavior": "answer",
+      "doc_id": "bo-luat-lao-dong-2019",
+      "gold_articles": [
+        "112"
+      ],
+      "answer_contains": [
+        "05 ngày"
+      ]
+    },
+    "result": {
+      "id": "r05",
+      "question": "tet am lich nguoi lao dong duoc nghi bao nhieu ngay",
+      "category": "khong-dau",
+      "answerable": true,
+      "doc_id": "bo-luat-lao-dong-2019",
+      "gold_articles": [
+        "112"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "112"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "150"
+        },
+        {
+          "doc_id": "luat-can-cuoc-2023",
+          "article_no": "30"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "150"
+        },
+        {
+          "doc_id": "luat-can-cuoc-2023",
+          "article_no": "3"
+        },
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "44"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "54"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "111"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "113"
+        },
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "89"
+        }
+      ],
+      "citations": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "112"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 112. Nghỉ lễ, tết – Bộ luật Lao động 2019 [1]:\n- 2. Lao động là người nước ngoài làm việc tại Việt Nam ngoài các ngày nghỉ theo quy định tại khoản 1 Điều này còn được nghỉ thêm 01 ngày Tết cổ truyền dân tộc và 01 ngày Quốc khánh của nước họ.\n- 1. Người lao động được nghỉ làm việc, hưởng nguyên lương trong những ngày lễ, tết sau đây:\n- a) Tết Dương lịch:\n- Nhiệm vụ thông báo cụ thể ngày nghỉ lễ, tết hằng năm theo quy định tại khoản 3 Điều 112 của Bộ luật Lao động do Bộ trưởng Bộ Nội vụ thực hiện theo hướng dẫn tại khoản 2 Điều 7 Nghị định 128/2025/NĐ-CP, áp dụng từ ngày 01/7/2025 đến hết ngày 28/02/2027.\n- 01 ngày (ngày 10 tháng 3 âm lịch).",
+      "confidence": 0.6467,
+      "evidence_sufficient": true,
+      "answer_mode": "extractive",
+      "latency_ms": 144.42,
+      "retrieval_ms": 141.67,
+      "generation_ms": 2.75,
+      "llm_used": false,
+      "llm_fallback": false,
+      "llm_error": "",
+      "llm_error_type": "",
+      "llm_total_ms": 0.0,
+      "llm_usage": null,
+      "citation_faithfulness": null,
+      "claim_support": null,
+      "claim_guard": "",
+      "expected_behavior": "answer",
+      "observed_behavior": "answer",
+      "metrics": {
+        "recall@10": 1.0,
+        "full_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0,
+        "contains_all": 0.0,
+        "contains_rate": 0.0,
+        "article_hit@1": 1.0,
+        "gold_coverage@10": 1.0,
+        "joint_proxy": 0.0,
+        "joint_strict": 0.0,
+        "behavior_correct": 0.0
+      },
+      "warnings": [
+        "Câu trả lời được trích tự động từ văn bản (chế độ offline, không dùng LLM)."
+      ]
+    }
+  },
+  {
+    "set": "ood_hard",
+    "label": {
+      "id": "o08",
+      "question": "Theo Bộ luật Lao động 2012, tuổi nghỉ hưu của lao động nữ là bao nhiêu?",
+      "answerable": false,
+      "category": "het-hieu-luc",
+      "reason": "Hỏi đúng văn bản đã hết hiệu lực (BLLĐ 2012); corpus chỉ có BLLĐ 2019, nơi nêu lộ trình mới và việc BLLĐ 2012 hết hiệu lực.",
+      "expected_behavior": "refuse",
+      "doc_id": "",
+      "gold_articles": [],
+      "answer_contains": []
+    },
+    "result": {
+      "id": "o08",
+      "question": "Theo Bộ luật Lao động 2012, tuổi nghỉ hưu của lao động nữ là bao nhiêu?",
+      "category": "het-hieu-luc",
+      "answerable": false,
+      "doc_id": "",
+      "gold_articles": [],
+      "retrieved": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "169"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "219"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "139"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "35"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "137"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "36"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "149"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "18"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "148"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "145"
+        }
+      ],
+      "citations": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "169"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 169. Tuổi nghỉ hưu – Bộ luật Lao động 2019 [1]:\n- 2. Tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường được điều chỉnh theo lộ trình cho đến khi đủ 62 tuổi đối với lao động nam vào năm 2028 và đủ 60 tuổi đối với lao động nữ vào năm 2035.\n- Kể từ năm 2021, tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường là đủ 60 tuổi 03 tháng đối với lao động nam và đủ 55 tuổi 04 tháng đối với lao động nữ; sau đó, cứ mỗi năm tăng thêm 03 tháng đối với lao động nam và 04 tháng đối với lao động nữ.\n- 3. Người lao động bị suy giảm khả năng lao động; làm nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm; làm nghề, công việc nặng nhọc, độc hại, nguy hiểm; làm việc ở vùng có điều kiện kinh tế-xã hội đặc biệt khó khăn có thể nghỉ hưu ở tuổi thấp hơn nhưng không quá 05 tuổi so với quy định tại khoản 2 Điều này tại thời điểm nghỉ hưu, trừ trường hợp pháp luật có quy định khác.\n- 4. Người lao động có trình độ chuyên môn, kỹ thuật cao và một số trường hợp đặc biệt có thể nghỉ hưu ở tuổi cao hơn nhưng không quá 05 tuổi so với quy định tại khoản 2 Điều này tại thời điểm nghỉ hưu, trừ trường hợp pháp luật có quy định khác.",
+      "confidence": 0.8672,
+      "evidence_sufficient": true,
+      "answer_mode": "extractive",
+      "latency_ms": 152.82,
+      "retrieval_ms": 149.33,
+      "generation_ms": 3.5,
+      "llm_used": false,
+      "llm_fallback": false,
+      "llm_error": "",
+      "llm_error_type": "",
+      "llm_total_ms": 0.0,
+      "llm_usage": null,
+      "citation_faithfulness": null,
+      "claim_support": null,
+      "claim_guard": "",
+      "expected_behavior": "refuse",
+      "observed_behavior": "answer",
+      "metrics": {
+        "refusal_correct": 0.0,
+        "behavior_correct": 0.0
+      },
+      "warnings": [
+        "Câu trả lời được trích tự động từ văn bản (chế độ offline, không dùng LLM)."
+      ]
+    }
+  },
+  {
+    "set": "ambiguous",
+    "label": {
+      "id": "a01",
+      "question": "Tôi có phải xin phép không?",
+      "answerable": false,
+      "category": "mo-ho",
+      "reason": "Không rõ xin phép việc gì và với ai: chuyển mục đích sử dụng đất, xây hoặc sửa nhà, nghỉ việc riêng, người nước ngoài mua nhà.",
+      "expected_behavior": "clarify",
+      "doc_id": "",
+      "gold_articles": [],
+      "answer_contains": []
+    },
+    "result": {
+      "id": "a01",
+      "question": "Tôi có phải xin phép không?",
+      "category": "mo-ho",
+      "answerable": false,
+      "doc_id": "",
+      "gold_articles": [],
+      "retrieved": [
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "148"
+        },
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "149"
+        },
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "121"
+        },
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "202"
+        },
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "67"
+        },
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "227"
+        },
+        {
+          "doc_id": "luat-nha-o-2023",
+          "article_no": "184"
+        },
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "37"
+        },
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "45"
+        },
+        {
+          "doc_id": "luat-nha-o-2023",
+          "article_no": "180"
+        }
+      ],
+      "citations": [
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "148"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 148. Cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản – Luật Đất đai 2024 [1]:\n- a) Giấy phép xây dựng nhà ở hoặc giấy phép xây dựng nhà ở có thời hạn đối với trường hợp phải xin giấy phép xây dựng theo quy định của pháp luật về xây dựng;\n- Trường hợp hộ gia đình, cá nhân có nhà ở không thuộc quy định tại khoản 1 và khoản 2 Điều này mà thuộc trường hợp không phải xin giấy phép xây dựng thì được cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất;\n- đối với trường hợp phải xin phép xây dựng thì phải có giấy xác nhận của cơ quan có chức năng quản lý về xây dựng cấp huyện đủ điều kiện tồn tại nhà ở đó theo quy định của pháp luật về xây dựng.",
+      "confidence": 0.7728,
+      "evidence_sufficient": true,
+      "answer_mode": "extractive",
+      "latency_ms": 159.75,
+      "retrieval_ms": 143.27,
+      "generation_ms": 16.48,
+      "llm_used": false,
+      "llm_fallback": false,
+      "llm_error": "",
+      "llm_error_type": "",
+      "llm_total_ms": 0.0,
+      "llm_usage": null,
+      "citation_faithfulness": null,
+      "claim_support": null,
+      "claim_guard": "",
+      "expected_behavior": "clarify",
+      "observed_behavior": "answer",
+      "metrics": {
+        "refusal_correct": 0.0,
+        "behavior_correct": 0.0
+      },
+      "warnings": [
+        "Câu trả lời được trích tự động từ văn bản (chế độ offline, không dùng LLM)."
+      ]
+    }
+  }
+]

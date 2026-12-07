@@ -1,0 +1,14 @@
+{
+  "asset": "assets/ui-input.png",
+  "kind": "real application screenshot crop",
+  "method": "bm25",
+  "generation": "extractive",
+  "ui_viewport": [
+    610,
+    900
+  ],
+  "device_scale_factor": 2,
+  "source_code": "92c170ac859d060109e2f183c7263b7edd9daac3",
+  "sha256": "667a4d785ebd35805ef3231bfcee45c49621e9b1db233f85a46742c9269d1ac2",
+  "purpose": "Describe implemented interface, not an operation guide."
+}

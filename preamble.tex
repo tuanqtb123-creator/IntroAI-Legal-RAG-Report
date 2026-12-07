@@ -11,10 +11,11 @@
 \setotherlanguage{english}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx,float,booktabs,array,tabularx,longtable}
+\usepackage{flafter,placeins}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc}
 \usepackage{setspace}
-\setstretch{1.25}
+\setstretch{1.27}
 \setlength{\parindent}{1cm}
 \setlength{\parskip}{3pt}
 \usepackage{enumitem}
@@ -41,7 +42,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xurl}
 \usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Hỏi đáp văn bản pháp luật Việt Nam bằng RAG},
+\hypersetup{pdftitle={Xây dựng hệ thống hỏi đáp văn bản pháp luật Việt Nam bằng RAG},
  pdfauthor={Nhóm đồ án Nhập môn Trí tuệ Nhân tạo}}
 \renewcommand{\contentsname}{MỤC LỤC}
 \renewcommand{\listfigurename}{DANH MỤC HÌNH}
@@ -57,7 +58,10 @@
 \raggedbottom
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
-\newcommand{\repo}{\url{https://github.com/Terivn/Ai_Project}}
-\newcommand{\snapshot}{\code{922834e22ef45621673e3032ea49a4e52937f6f7}}
-\newcommand{\sourcefile}[1]{\emph{Nguồn mã:} \code{#1}, tại commit khảo sát.}
 \newcommand{\unnumchapter}[1]{\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+
+\AtBeginDocument{\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}}
+\newcommand{\groupsource}{\par\vspace{3pt}{\footnotesize Nguồn: kết quả thực nghiệm của nhóm.}}
+\newenvironment{examplebox}{\begin{quote}\small\setstretch{1.15}}{\end{quote}}

@@ -1,0 +1,45 @@
+{\renewcommand{\footercenter}{Nhóm 16}
+\begin{frame}{Legal-RAG -- Nhóm 16}
+\centering
+\begin{beamercolorbox}[rounded=true,shadow=true,sep=10pt,center]{title}
+\fontsize{18}{23}\selectfont Xây dựng hệ thống hỏi đáp\\văn bản pháp luật Việt Nam bằng RAG
+\end{beamercolorbox}
+\vspace{6mm}
+{\small\begin{tabular}{lr}
+Trương Thế Anh & 23001829\\[1mm]
+Phạm Dương Hoàng & 23001880\\[1mm]
+Lê Huy Anh Dũng & 23001846\\[1mm]
+Nguyễn Ngọc Tuấn & 23001948
+\end{tabular}\par}
+\vspace{5mm}
+{\small Giảng viên: Nguyễn Hải Vinh\par}
+\vspace{3mm}{\small Hà Nội, tháng 12/2026}
+\end{frame}}
+
+\section{1. Tổng quan và cơ sở lý thuyết}
+\begin{frame}{1.\quad Bài toán, mục tiêu và phạm vi}
+\begin{block}{Một câu hỏi tự nhiên}
+Lao động nữ được nghỉ thai sản trước và sau khi sinh con bao lâu?
+\end{block}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Khó khăn}
+\begin{itemize}\setlength\itemsep{2mm}
+\item Chưa biết tên luật, số Điều.
+\item Diễn đạt khác văn bản.
+\item Dễ thiếu điều kiện hoặc sai căn cứ.
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Mục tiêu}
+\begin{itemize}\setlength\itemsep{2mm}
+\item Hỏi đáp tiếng Việt có nguồn.
+\item Kết hợp BM25 và dense.
+\item Extractive mặc định; LLM tùy chọn.
+\end{itemize}
+\end{block}
+\end{columns}
+\medskip
+\small Corpus hữu hạn gồm \textbf{bảy văn bản}; hỗ trợ tra cứu, không thay thế tư vấn pháp lý hoặc xác minh hiệu lực cho từng tình huống.
+\takeaway{Tìm đúng nguồn, rồi chọn đúng thông tin.}
+\end{frame}

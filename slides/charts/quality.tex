@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[result,ybar,bar width=23pt,xtick={0,1},xticklabels={Citation F1,Joint strict},ylabel={Điểm (0--1)},enlarge x limits=.5]
+\addplot[fill=Primary,draw=Primary] table[x expr=\coordindex,y=extractive,col sep=comma]{data/quality.csv};
+\addplot[fill=Gray,draw=Gray] table[x expr=\coordindex,y=llm,col sep=comma]{data/quality.csv};
+\legend{Extractive,LLM + fallback}
+\end{axis}
+\end{tikzpicture}

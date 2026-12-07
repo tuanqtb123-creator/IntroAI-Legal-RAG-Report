@@ -21,8 +21,11 @@ texput.*
 # Only the reviewed publication PDF and Overleaf ZIP belong in Git
 *.pdf
 !report.pdf
+!figures/*.pdf
+!slides/Legal_RAG_Presentation.pdf
 *.zip
 !report-overleaf.zip
+!slides/Legal_RAG_Slides_Overleaf.zip
 
 # Local data, tooling, credentials and caches
 project/
@@ -44,3 +47,9 @@ TinyTeX*/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Local verification snapshots and raw compiler logs
+evidence/original/
+evidence/build/*.log.txt
+evidence/build/*.blg.txt
+slides/data/qa/build.log.txt

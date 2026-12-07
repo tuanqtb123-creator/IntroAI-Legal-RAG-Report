@@ -1,0 +1,198 @@
+{
+  "method": "Independent standard-library formula implementation; no legal_rag imports; frozen per-question outputs and original labels.",
+  "checked_reports": [
+    {
+      "variant": "hybrid",
+      "set": "questions",
+      "n": 30,
+      "answerable": 25,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "bm25",
+      "set": "questions",
+      "n": 30,
+      "answerable": 25,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "dense",
+      "set": "questions",
+      "n": 30,
+      "answerable": 25,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "hybrid_no_article",
+      "set": "questions",
+      "n": 30,
+      "answerable": 25,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "llm",
+      "set": "questions",
+      "n": 30,
+      "answerable": 25,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "hybrid",
+      "set": "robustness",
+      "n": 18,
+      "answerable": 18,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "bm25",
+      "set": "robustness",
+      "n": 18,
+      "answerable": 18,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "dense",
+      "set": "robustness",
+      "n": 18,
+      "answerable": 18,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "hybrid_no_article",
+      "set": "robustness",
+      "n": 18,
+      "answerable": 18,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "llm",
+      "set": "robustness",
+      "n": 18,
+      "answerable": 18,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "hybrid",
+      "set": "ood_hard",
+      "n": 27,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "bm25",
+      "set": "ood_hard",
+      "n": 27,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "dense",
+      "set": "ood_hard",
+      "n": 27,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "hybrid_no_article",
+      "set": "ood_hard",
+      "n": 27,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "llm",
+      "set": "ood_hard",
+      "n": 27,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "hybrid",
+      "set": "ambiguous",
+      "n": 10,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "bm25",
+      "set": "ambiguous",
+      "n": 10,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "dense",
+      "set": "ambiguous",
+      "n": 10,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "hybrid_no_article",
+      "set": "ambiguous",
+      "n": 10,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "llm",
+      "set": "ambiguous",
+      "n": 10,
+      "answerable": 0,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "hybrid",
+      "set": "demo_questions",
+      "n": 14,
+      "answerable": 11,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "bm25",
+      "set": "demo_questions",
+      "n": 14,
+      "answerable": 11,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "dense",
+      "set": "demo_questions",
+      "n": 14,
+      "answerable": 11,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "hybrid_no_article",
+      "set": "demo_questions",
+      "n": 14,
+      "answerable": 11,
+      "per_row_and_aggregate": "pass"
+    },
+    {
+      "variant": "llm",
+      "set": "demo_questions",
+      "n": 14,
+      "answerable": 11,
+      "per_row_and_aggregate": "pass"
+    }
+  ],
+  "table_checks": [
+    "4.1 configuration checked against run_log/settings (manual)",
+    "4.2 labels/counts 99/54/34/11",
+    "4.3 all 8 retrieval rows",
+    "4.4 all 6 generation rows",
+    "4.5 all 5 usage rows",
+    "4.6 all 5 behavior rows",
+    "4.7 q25/r05/o08/a01 citations and gold"
+  ],
+  "latency_ratio_llm_over_extractive": {
+    "p50": 37.433825338253385,
+    "p95": 189.87747710456875
+  },
+  "raw_inference_rerun": false,
+  "semantic_legal_validation": false,
+  "bootstrap_in_artifacts": true,
+  "bootstrap_in_pdf": false,
+  "result": "passed"
+}

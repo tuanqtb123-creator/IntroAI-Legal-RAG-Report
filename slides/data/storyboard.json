@@ -1,0 +1,190 @@
+{
+  "slide_count": 20,
+  "budget_seconds": 1200,
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Tên đề tài, nhóm 16 và thành viên",
+      "format": "Bìa; bỏ trường, lớp, môn học và học kỳ",
+      "seconds": 25,
+      "previous_slides": [
+        1
+      ]
+    },
+    {
+      "slide": 2,
+      "title": "Bài toán, mục tiêu và phạm vi",
+      "format": "Ví dụ câu hỏi, vấn đề và mục tiêu",
+      "seconds": 75,
+      "previous_slides": [
+        3,
+        4
+      ]
+    },
+    {
+      "slide": 3,
+      "title": "RAG và cách nhóm vận dụng",
+      "format": "Sơ đồ; phân biệt với RAG gốc",
+      "seconds": 55,
+      "previous_slides": [
+        5
+      ]
+    },
+    {
+      "slide": 4,
+      "title": "BM25",
+      "format": "Công thức và diễn giải",
+      "seconds": 65,
+      "previous_slides": [
+        6
+      ]
+    },
+    {
+      "slide": 5,
+      "title": "Dense Retrieval",
+      "format": "Embedding, cosine và sơ đồ khái niệm",
+      "seconds": 65,
+      "previous_slides": [
+        7
+      ]
+    },
+    {
+      "slide": 6,
+      "title": "Hybrid, RRF và heuristic",
+      "format": "Công thức và bảng thứ hạng minh họa",
+      "seconds": 85,
+      "previous_slides": [
+        8,
+        17
+      ]
+    },
+    {
+      "slide": 7,
+      "title": "Quy mô corpus",
+      "format": "7 văn bản, 1.216 Điều, 3.281 chunk, 697 parent",
+      "seconds": 40,
+      "previous_slides": [
+        9
+      ]
+    },
+    {
+      "slide": 8,
+      "title": "Chunking, xếp hạng Điều và parent",
+      "format": "Ba chunk thật của Điều 139; metadata và hai thao tác",
+      "seconds": 80,
+      "previous_slides": [
+        10,
+        13
+      ]
+    },
+    {
+      "slide": 9,
+      "title": "Kiến trúc tổng thể",
+      "format": "Sơ đồ chuẩn bị dữ liệu và hỏi đáp",
+      "seconds": 80,
+      "previous_slides": [
+        11
+      ]
+    },
+    {
+      "slide": 10,
+      "title": "Xử lý câu hỏi và chọn căn cứ",
+      "format": "q05, lọc/tra Điều, ngữ cảnh và nguồn [S1]",
+      "seconds": 70,
+      "previous_slides": [
+        12,
+        16
+      ]
+    },
+    {
+      "slide": 11,
+      "title": "Extractive và LLM + fallback",
+      "format": "Hai chế độ, marker, guard và giới hạn",
+      "seconds": 65,
+      "previous_slides": [
+        14
+      ]
+    },
+    {
+      "slide": 12,
+      "title": "Triển khai và giao diện",
+      "format": "Công nghệ và một ảnh thật; không hướng dẫn thao tác",
+      "seconds": 40,
+      "previous_slides": [
+        15
+      ]
+    },
+    {
+      "slide": 13,
+      "title": "Thiết lập thực nghiệm",
+      "format": "99 câu, năm bộ, mẫu số và metric",
+      "seconds": 70,
+      "previous_slides": [
+        18
+      ]
+    },
+    {
+      "slide": 14,
+      "title": "Truy hồi trên bộ cơ sở",
+      "format": "Biểu đồ MRR/Hit; Recall nhị phân",
+      "seconds": 55,
+      "previous_slides": [
+        19
+      ]
+    },
+    {
+      "slide": 15,
+      "title": "Truy hồi trên diễn đạt khó",
+      "format": "Bảng 18 câu robustness",
+      "seconds": 60,
+      "previous_slides": [
+        20
+      ]
+    },
+    {
+      "slide": 16,
+      "title": "Chất lượng extractive–LLM",
+      "format": "Biểu đồ Citation F1 và joint strict",
+      "seconds": 55,
+      "previous_slides": [
+        21
+      ]
+    },
+    {
+      "slide": 17,
+      "title": "Đánh đổi độ trễ",
+      "format": "Biểu đồ p50/p95, trục log, giây",
+      "seconds": 50,
+      "previous_slides": [
+        22
+      ]
+    },
+    {
+      "slide": 18,
+      "title": "Ngoài miền và mơ hồ",
+      "format": "Biểu đồ tỷ lệ không khẳng định",
+      "seconds": 55,
+      "previous_slides": [
+        23
+      ]
+    },
+    {
+      "slide": 19,
+      "title": "Bốn lỗi và giới hạn",
+      "format": "q25, r05, o08, a01 và ưu tiên cải thiện",
+      "seconds": 65,
+      "previous_slides": [
+        24
+      ]
+    },
+    {
+      "slide": 20,
+      "title": "Kết luận và cảm ơn",
+      "format": "Ba kết luận và hướng phát triển",
+      "seconds": 45,
+      "previous_slides": [
+        25
+      ]
+    }
+  ]
+}

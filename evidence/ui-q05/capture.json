@@ -1,0 +1,66 @@
+{
+  "question": "Lao động nữ được nghỉ thai sản trước và sau khi sinh con bao lâu?",
+  "method": "bm25",
+  "offline": true,
+  "provider": "extractive",
+  "dense_used": false,
+  "runtime_embedder": "hashing-512 (dense disabled: incompatible signature)",
+  "top_k": 6,
+  "source_commit": "92c170ac859d060109e2f183c7263b7edd9daac3",
+  "application_code": "Unmodified copy of legal_rag/; private copies of baseline corpus/index.",
+  "screenshot": "figures/ui-q05.png",
+  "sha256": "9c88180362d783e53c704d9a9b8874aca9b50f05c88fa8e057edb50b27fa6d33",
+  "viewport": [
+    820,
+    1500
+  ],
+  "device_scale_factor": 2,
+  "capture": "Two real screenshot regions from the same completed answer, vertically composed; suggestions omitted. No DOM/style/content changes. Native source marker [1] unchanged.",
+  "regions": [
+    {
+      "x": 18,
+      "y": 281.59375,
+      "width": 784,
+      "height": 190.0
+    },
+    {
+      "x": 18,
+      "y": 793.59375,
+      "width": 784,
+      "height": 645.0625
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "version": "0.1.0",
+    "git_commit": "",
+    "index_version": "8ea5b356f433",
+    "index_ready": true,
+    "index_manifest": {
+      "n_chunks": 3281,
+      "n_docs": 7,
+      "n_parents": 697,
+      "embedder": "st-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "avgdl": 506.183,
+      "vocab": 31059
+    },
+    "llm_provider": "extractive",
+    "configured_provider": "extractive",
+    "llm_base_url": "https://api.openai.com/v1",
+    "mode": "extractive",
+    "llm_status": "offline",
+    "llm_verified": false,
+    "embedder": "hashing",
+    "cache": {
+      "size": 0,
+      "max_size": 0
+    },
+    "rate_limit": {
+      "per_minute": 60
+    },
+    "documents": 7,
+    "chunks": 3281,
+    "parents": 697
+  },
+  "scope": "Functional illustration only; not the hybrid/LLM benchmark."
+}
