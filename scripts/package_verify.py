@@ -56,6 +56,10 @@ def verify(source,out,texbin):
     assert b[2].get_text().strip().endswith('2')
     assert 'BÁO CÁO MÔN HỌC' in b[0].get_text()
     assert 'Hà Nội, 12/2026' in b[0].get_text()
+    assert 'Thành viên thực hiện' in b[0].get_text()
+    assert 'Phân công công việc' in b[1].get_text()
+    for member in ['Trương Thế Anh','Phạm Dương Hoàng','Lê Huy Anh Dũng','Nguyễn Ngọc Tuấn','23001829','23001880','23001846','23001948']:
+        assert re.sub(r'\s+','',member) in re.sub(r'\s+','',b[0].get_text()),member
     assert 'STT nhóm' in b[1].get_text() and 'Giảng viên bộ môn' not in b[1].get_text()
     assert not re.search(r'\\listof(?:figures|tables)',(source/'main.tex').read_text(encoding='utf-8'))
     outside=[]

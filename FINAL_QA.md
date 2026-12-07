@@ -1,5 +1,22 @@
 # Kiểm tra cuối báo cáo Legal-RAG
 
+## Cập nhật thành viên và phân công
+
+Theo yêu cầu mới, danh sách bốn thành viên/MSSV chuyển lên bìa, sau thông
+tin giảng viên. Phần tương ứng tại trang Thông tin dự án đổi thành bảng
+Phân công công việc cập nhật theo ảnh người giám sát cung cấp: Trương Thế Anh
+phụ trách dữ liệu, chunking token, chỉ mục vector và kiểm tra chéo; Phạm
+Dương Hoàng phụ trách LLM, citation/fallback, bộ câu hỏi và thực nghiệm;
+Lê Huy Anh Dũng phụ trách kiến trúc, truy hồi/xếp hạng Điều, ablation,
+API/giao diện và hiệu năng. Nguyễn Ngọc Tuấn giữ phần tổng hợp thực nghiệm,
+biên soạn báo cáo và slide. Không thay đổi thông tin định danh, thứ tự thành
+viên hoặc nội dung học thuật.
+
+Đã biên dịch nguồn và ZIP giải nén bằng XeLaTeX/BibTeX, rà trực quan bìa và
+trang thông tin; giữ 36 trang tổng, 32 trang nội dung. Từ trang PDF 3 đến hết
+giữ nguyên văn bản và render so với bản trước cập nhật thành viên. Không
+phát sinh overfull, thiếu dấu tiếng Việt hoặc tham chiếu không xác định.
+
 **Kết quả:** đã sửa ba lỗi float được xác nhận, biên dịch và rà toàn bộ PDF.
 Bản bàn giao giữ **36 trang PDF, 32 trang nội dung chính**, đúng bốn chương.
 Không viết lại nội dung hoặc thay số liệu thực nghiệm trong lượt này.
