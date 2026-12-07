@@ -29,13 +29,13 @@
   "conclusion_slide": 20,
   "separate_thanks_slide": 21,
   "report_and_scientific_resources_preserved": 74,
-  "baseline_commit": "e787bdfc62b5336e201c361e8d1c7139f496aa4d",
+  "baseline_commit": "84e430d68a26645ba0df9c43ff317e8db4dc4833",
   "fullscreen_pages": 21,
   "delivery_matches_visually_reviewed_pdf_all_pages": true,
   "source_and_extracted_zip_compiled": true,
   "direct_overleaf_test": false,
   "live_projector_test": false,
   "timed_group_rehearsal": false,
-  "pdf_sha256": "f8c4c8303d41f69ae6046481537695482a733b7f362561454766f7c42338843d",
-  "zip_sha256": "f64d7d21b4fa5ba2659734c9889f60c3f37d123c68b1793e640b33891d370fbc"
+  "pdf_sha256": "b02ac2573aa45c54a00bdbb860a5d8b5d859c707f1820a59c2ead7e2685dcb40",
+  "zip_sha256": "1af33d869e62c8e25d7e4fc57e325668304f1f332b3e32d7e41fda7d51b4c915"
 }

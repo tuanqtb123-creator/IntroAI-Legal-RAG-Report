@@ -39,7 +39,7 @@ def main():
                for a, b in zip(new, reviewed))
     assert 'Kết luận và hướng phát triển' in new[19].get_text()
     assert 'Xin cảm ơn' not in new[19].get_text()
-    assert 'Xin cảm ơn' in new[20].get_text() and 'Q&A' in new[20].get_text()
+    assert 'Xin cảm ơn' in new[20].get_text() and 'Q&A' not in new[20].get_text()
     compact = lambda text: re.sub(r'\s+', '', text)
     for phrase in ['Kết quả đạt được', 'Giới hạn', 'Hướng phát triển', 'test độc lập']:
         assert compact(phrase) in compact(new[19].get_text()), phrase

@@ -5,7 +5,7 @@
 - Slide 20: **Kết luận và hướng phát triển**, gồm kết quả đạt được, giới hạn
   và hướng phát triển. Giữ điều kiện so sánh Hybrid trên bộ cơ sở trong cấu
   hình đo; không thêm kết quả thực nghiệm hoặc khẳng định mới.
-- Slide 21: **Cảm ơn**, lời cảm ơn và Q&A riêng. Bộ slide có 21 trang,
+- Slide 21: **Cảm ơn**, chỉ hiển thị lời cảm ơn; đã bỏ chữ Q&A theo yêu cầu. Bộ slide có 21 trang,
   tỷ lệ 4:3, footer 1/21 đến 21/21, giữ bốn mục lớn 1–4.
 - Đồng bộ README, storyboard, speaker notes và kiểm tra đóng gói. Người 3
   trình bày slide 13–21. Kết luận 40 giây, cảm ơn 5 giây; tổng ngân sách

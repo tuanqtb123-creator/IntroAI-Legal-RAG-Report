@@ -27,7 +27,7 @@ không có slide hoặc kịch bản demo.
 | 18 | Ngoài miền và mơ hồ | Biểu đồ tỷ lệ không khẳng định | 55 |
 | 19 | Bốn lỗi và giới hạn | q25, r05, o08, a01 và ưu tiên cải thiện | 65 |
 | 20 | Kết luận và hướng phát triển | Kết quả, giới hạn và ưu tiên tiếp theo | 40 |
-| 21 | Cảm ơn | Lời cảm ơn và Q&A riêng | 5 |
+| 21 | Cảm ơn | Lời cảm ơn riêng | 5 |
 | | **Tổng** | | **1.200 = 20:00** |
 
 ## Cách tổ chức nội dung
