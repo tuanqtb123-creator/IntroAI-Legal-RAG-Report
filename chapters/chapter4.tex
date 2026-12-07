@@ -78,7 +78,7 @@ Chấm hành vi đọc chế độ và nội dung thực trả: rỗng hoặc nh
 
 \begin{table}[htbp]\centering\small
 \caption{So sánh truy hồi trên cùng baseline; R@10 là hit rate nhị phân}\label{tab:retrieval}
-\input{tables/retrieval}\groupsource
+\input{tables/retrieval}
 \end{table}
 
 Bảng~\ref{tab:retrieval} cho thấy trên 25 câu cơ sở có đáp án, ba cấu hình đều tìm được ít nhất một Điều đúng trong top-10. Hybrid có MRR 0,973 và Hit@1 0,960, cao hơn BM25 tương ứng 0,921 và 0,880, Dense tương ứng 0,893 và 0,800. Khác biệt quan sát được chủ yếu ở vị trí căn cứ, không phải có hay không căn cứ trong top-10. Hình~\ref{fig:retrieval} làm rõ sự khác nhau giữa ba metric này.
@@ -98,7 +98,7 @@ Những chênh lệch này hỗ trợ lựa chọn Hybrid cho đường chính, 
 
 \begin{table}[htbp]\centering\small
 \caption{Chất lượng trả lời; macro trên 25, 18 và 11 câu có đáp án theo từng bộ}\label{tab:generation}
-\input{tables/generation}\groupsource
+\input{tables/generation}
 \end{table}
 
 Trên bộ cơ sở, extractive có citation F1 0,933 và joint strict 0,880; LLM có fallback lần lượt 0,907 và 0,840 (Bảng~\ref{tab:generation}). LLM không cải thiện mọi bộ. Trên diễn đạt khó, citation F1 tăng từ 0,630 lên 0,731 và joint từ 0,389 lên 0,500. Trên bộ minh họa, F1 tăng nhưng joint giảm. Từng metric phản ánh một điều kiện khác nhau: thêm hoặc sửa citation có thể làm F1 tốt hơn mà câu trả lời vẫn thiếu đủ cụm bắt buộc hoặc không qua ngưỡng claim support.
@@ -112,7 +112,7 @@ Thời gian LLM phân tán hơn và phụ thuộc độ dài ngữ cảnh, đầ
 
 \begin{table}[htbp]\centering\small
 \caption{Lượt gọi, đầu ra dùng LLM và fallback: các cột có ý nghĩa khác nhau}\label{tab:llmusage}
-\input{tables/llm-usage}\groupsource
+\input{tables/llm-usage}
 \end{table}
 
 Trên tổng 99 câu, có 93 lượt gọi LLM, 81 đầu ra cuối ở chế độ LLM và 12 fallback. Sáu câu không gọi thuộc tuyến tra cứu Điều trực tiếp, không phải mặc nhiên bị từ chối trước khi gọi. Trong 30 câu cơ sở, mọi câu đã gọi LLM nhưng năm đầu ra bị claim guard loại và quay về extractive. Vì vậy, ``fallback'' là kết quả sau một lượt gọi và có thể đã tiêu tốn token; không được xem mọi cột ở Bảng~\ref{tab:llmusage} là các nhóm loại trừ nhau.

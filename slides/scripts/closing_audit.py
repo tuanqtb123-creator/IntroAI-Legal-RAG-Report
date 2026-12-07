@@ -1,6 +1,7 @@
-"""Validate the separate closing slides against a preserved 20-page PDF.
+"""Historical audit: validate 21 closing slides against a 20-page PDF.
 
 Run after package.py and fullscreen_qa.py. No benchmark or inference is run.
+For the current 25-slide revision, use chapter_layout_audit.py.
 """
 import argparse
 import hashlib

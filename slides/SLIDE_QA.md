@@ -1,3 +1,41 @@
+# Kiểm tra slide Legal-RAG — 25 trang
+
+## Kiểm tra hiện hành: bốn trang giới thiệu chương
+
+- Bỏ dòng tiêu đề “Legal-RAG – Nhóm 16” ở bìa. Giữ tên đề tài, thành viên,
+  giảng viên và thời gian; giữ footer ở bìa.
+- Thêm bốn trang giới thiệu chương tại 2, 8, 13, 16, dùng nền trắng, chữ
+  xanh đậm căn giữa theo ảnh mẫu; không có thanh tiêu đề/footer. Các chương:
+  Tổng quan và cơ sở lý thuyết; Dữ liệu và thiết kế hệ thống; Triển khai hệ
+  thống; Thực nghiệm và kết luận.
+- Bỏ tiền tố số 1–4 khỏi tiêu đề slide nội dung. Không dùng số 1.1/1.2.
+  Các trang nội dung giữ theme và footer n / 25; cảm ơn riêng, không có Q&A.
+- Giữ nguyên phần thân của 20 slide nội dung sau bìa, đối chiếu từng pixel
+  sau khi loại vùng tiêu đề/footer và ánh xạ số trang. Không thay số liệu,
+  biểu đồ, công thức, hình hoặc cấu hình hệ thống.
+- Speaker notes và storyboard có đủ 25 trang. Bốn trang giới thiệu mỗi
+  trang 5 giây, giảm tương ứng phần mở đầu của mỗi chương; ngân sách vẫn
+  20 phút, chưa diễn tập bấm giờ. Phân công ba người nói/một người demo giữ
+  nguyên; phạm vi mới: 1–7, 8–15, 16–25; demo ngoài slide sau trang 15.
+- XeLaTeX ba lượt từ nguồn và ba lượt từ ZIP giải nén độc lập. PDF nguồn và
+  ZIP có text/render giống nhau. Không overfull, underfull, missing glyph,
+  undefined reference hoặc font warning; tất cả font được nhúng.
+- Render đủ 25 trang và kiểm tra toàn khung 1024×768 qua Chromium Fullscreen
+  API. Rà toàn bộ qua ảnh tổng hợp; kiểm tra riêng bìa và bốn trang chương.
+  Không phát hiện chồng/cắt chữ, ảnh méo hoặc lỗi bố cục mới.
+- ZIP có main.tex ở gốc và đủ tài nguyên tương đối. Không có PDF đầu ra,
+  corpus, trọng số hay log thô; không cần Python để biên dịch. Chưa kiểm tra
+  trực tiếp trên Overleaf hoặc máy chiếu.
+
+Hồ sơ hiện hành: data/qa/build.json, fullscreen.json, final.json.
+Script kiểm tra hiện hành: scripts/chapter_layout_audit.py. Hai script
+closing_audit.py và final_audit.py ghi lại quy trình các phiên bản trước.
+
+## Hồ sơ các lượt trước (21 và 20 trang)
+
+Các mục dưới đây là thông tin lịch sử, không dùng làm số trang/ánh xạ của
+bản hiện hành. Đối chiếu mục trên và các tệp JSON cho kết quả mới nhất.
+
 # Kiểm tra slide Legal-RAG — 21 trang
 
 ## Kiểm tra hiện hành: tách trang cảm ơn

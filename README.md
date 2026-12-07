@@ -8,7 +8,7 @@
 
 [Xem slide PDF](slides/Legal_RAG_Presentation.pdf) · [Nguồn slide cho Overleaf](slides/Legal_RAG_Slides_Overleaf.zip) · [Kịch bản và phân công](slides/SPEAKER_NOTES.md) · [Câu hỏi phản biện](slides/Q_AND_A.md)
 
-Bộ slide Beamer gồm **21 trang (gồm một trang cảm ơn riêng), tỷ lệ 4:3**, chia bốn mục lớn; thời lượng
+Bộ slide Beamer gồm **25 trang (gồm bốn trang giới thiệu chương và một trang cảm ơn riêng), tỷ lệ 4:3**, chia bốn mục lớn; thời lượng
 slide mục tiêu 20 phút. Kịch bản chia ba người thuyết trình và một người demo
 ngoài slide, tổng dự kiến khoảng 26 phút. Nguồn ở `slides/main.tex`; dùng
 XeLaTeX. Xem [hướng dẫn slide](slides/README.md) và [kiểm tra slide](slides/SLIDE_QA.md).

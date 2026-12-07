@@ -1,3 +1,22 @@
+# Kiểm tra hiện hành: bìa hai dòng và bỏ nguồn bốn bảng
+
+- Tiêu đề bìa được dàn đúng hai dòng, căn giữa, cỡ 19 pt; không thu nhỏ
+  font toàn báo cáo. Dòng 2 là “VĂN BẢN PHÁP LUẬT VIỆT NAM BẰNG RAG”.
+- Bỏ dòng “Nguồn: …” dưới các Bảng 2.2, 4.3, 4.4, 4.5; số liệu, caption,
+  nội dung phân tích và nguồn truy nguyên ngoài PDF giữ nguyên.
+- PDF vẫn 36 trang, 32 trang nội dung chính, đúng bốn chương. Chỉ các trang
+  PDF 1, 13, 27, 28, 29 thay đổi; 31 trang còn lại có render giống bản trước.
+- Đã render toàn bộ; xem riêng năm trang thay đổi, không có chữ tràn/cắt,
+  bảng bị tách hoặc lỗi căn giữa. Vị trí Hình 4.3 và các float khác không đổi.
+- XeLaTeX/BibTeX từ nguồn và ZIP giải nén đều thành công. Không overfull,
+  missing glyph hoặc undefined reference/citation; hai cảnh báo underfull
+  nhẹ ở tài liệu tham khảo giữ nguyên. Không có [?] hoặc ??.
+- GitHub mã nguồn chỉ có một liên kết tại Thông tin dự án; thông tin thành
+  viên, học phần, nhóm 16 và các số liệu thực nghiệm giữ nguyên.
+- Chưa kiểm tra trực tiếp trên Overleaf. Không chỉnh sửa repository hệ thống.
+
+## Hồ sơ các lượt trước
+
 # Kiểm tra cuối báo cáo Legal-RAG
 
 ## Cập nhật thành viên và phân công

@@ -168,6 +168,38 @@
         "width": 1024,
         "height": 768
       }
+    },
+    {
+      "slide": 22,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 23,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 24,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "slide": 25,
+      "fullscreen": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
     }
   ]
 }

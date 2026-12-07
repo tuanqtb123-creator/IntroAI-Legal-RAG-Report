@@ -1,13 +1,13 @@
-# Legal-RAG — 21 slide Beamer nhóm 16
+# Legal-RAG — 25 slide Beamer nhóm 16
 
 Nguồn **XeLaTeX Beamer**, tỷ lệ **4:3**, theo phong cách PDF mẫu: thanh tiêu đề
-xanh tím, nền trắng, block bo góc có bóng nhẹ và footer ba vùng `n / 21`.
+xanh tím, nền trắng, block bo góc có bóng nhẹ và footer ba vùng `n / 25`.
 Nội dung khoảng **20 phút** (linh hoạt 19–21). Demo 5–7 phút do người trình
 bày tự bố trí ngoài bộ slide; không có slide hoặc tài liệu kịch bản demo.
 
 ## Sản phẩm
 
-- `Legal_RAG_Presentation.pdf`: 20 slide nội dung và một trang cảm ơn riêng.
+- `Legal_RAG_Presentation.pdf`: 21 slide đã có và bốn trang giới thiệu chương riêng.
 - `Legal_RAG_Slides_Overleaf.zip`: mã nguồn có thể biên dịch độc lập.
 - `SPEAKER_NOTES.md`: lời trình bày từng slide, ngân sách 19/20/21 phút.
 - `Q_AND_A.md`: 10 câu phản biện và gợi ý trả lời.
@@ -32,10 +32,7 @@ dữ liệu thực nghiệm và các giới hạn được giữ nguyên.
 
 ## Biên dịch
 
-Các mục lớn được đánh số **1–4** tại slide bắt đầu mỗi mục (trang 2, 7, 11,
-13). Không đánh số tiểu mục 1.1, 1.2; các tiêu đề còn lại và nội dung giữ
-nguyên. `data/heading-numbering.json` lưu ánh xạ, đồng thời PDF có bốn dấu
-trang tương ứng. Số trang ở footer tự cập nhật thành `n / 21`.
+Bốn chương có trang giới thiệu riêng tại slide **2, 8, 13, 16**, nền trắng, chữ xanh đậm căn giữa theo mẫu. Không có thanh tiêu đề/footer ở các trang này. Các slide nội dung bỏ tiền tố 1–4, không đánh số 1.1/1.2. Bìa bỏ dòng “Legal-RAG – Nhóm 16”. Các trang còn lại giữ theme và footer n / 25.
 
 Trong thư mục chứa `main.tex`, chạy:
 
@@ -91,4 +88,4 @@ gốc. Các giới hạn dữ liệu tự xây dựng và thiếu test độc l�
 Không hiển thị các dòng nguồn/chú thích xám nhỏ cuối trang. Nội dung này
 được giữ trong `SPEAKER_NOTES.md` và các đối số `\source{...}` trong nguồn
 để tra cứu; không sinh chữ ẩn trong PDF. Nội dung chính, ảnh, nhãn biểu đồ
-và số mục 1–4 được giữ nguyên.
+được giữ nguyên; bốn chương có trang giới thiệu riêng thay cho số mục trên tiêu đề.

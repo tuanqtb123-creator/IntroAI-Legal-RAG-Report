@@ -1,5 +1,5 @@
 {
-  "pages": 21,
+  "pages": 25,
   "aspect": "4:3",
   "cover_school_class_course_removed": true,
   "overfull": 0,
@@ -37,6 +37,7 @@
     "README.md",
     "REFERENCES.md",
     "scripts/build.py",
+    "scripts/chapter_layout_audit.py",
     "scripts/closing_audit.py",
     "scripts/final_audit.py",
     "scripts/fullscreen_qa.py",
@@ -58,15 +59,16 @@
   "compiler": "XeLaTeX, TeX Live 2026 workspace portable",
   "fonts_embedded": true,
   "direct_overleaf_test": false,
-  "pdf_sha256": "b02ac2573aa45c54a00bdbb860a5d8b5d859c707f1820a59c2ead7e2685dcb40",
-  "zip_sha256": "1af33d869e62c8e25d7e4fc57e325668304f1f332b3e32d7e41fda7d51b4c915",
+  "pdf_sha256": "f87ba3936aca53f0e48441e123c50c9329078f78b805327d40f1e9c1704f855f",
+  "zip_sha256": "3a4ef1a7085ba4afeaaae192a06b7aec3bb2660ce83af9a1fb4689b393e28b30",
   "major_sections": 4,
-  "numbered_section_start_slides": [
+  "chapter_divider_slides": [
     2,
-    7,
-    11,
-    13
+    8,
+    13,
+    16
   ],
+  "numbered_content_titles": false,
   "subsection_numbering": false,
   "gray_source_notes_removed": 17
 }
