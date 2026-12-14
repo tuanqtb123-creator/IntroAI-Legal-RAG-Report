@@ -21,18 +21,31 @@ def save(fig,name):
         fig.savefig(ROOT/'figures'/name,bbox_inches='tight')
     plt.close(fig)
 
-fig,axs=plt.subplots(1,3,figsize=(9.2,3.1),sharey=True); x=np.arange(3); w=.25
-for ax,(s,label) in zip(axs,[('questions','Dev (25)'),('robustness','Robustness (18)'),('demo_questions','Demo (11)')]):
-    for j,v in enumerate(['bm25','dense','hybrid']):
-        r=display[v][s]; vals=[r['hit@1'],r['mrr@10'],r['full_recall@10']]
-        b=ax.bar(x+(j-1)*w,vals,w,label=['BM25','Dense','Hybrid'][j],color=colors[j],hatch=['','//','..'][j])
-        for rect,val in zip(b,vals):
-            ax.text(rect.get_x()+rect.get_width()/2,max(.04,val-.07),f'{val:.3f}'.replace('.',','),ha='center',va='center',rotation=90,fontsize=6,color='white' if j!=1 else 'black')
-    ax.set_xticks(x,['Hit@1','MRR','Full\nRecall@10']); ax.set_ylim(0,1); ax.set_title(label,fontsize=10)
-axs[0].set_ylabel('Điểm (0–1)'); axs[0].set_yticks(np.arange(0,1.01,.2)); axs[0].yaxis.set_major_formatter(FuncFormatter(lambda value,_:f'{value:.1f}'.replace('.',',')))
-fig.legend(['BM25','Dense','Hybrid'],ncol=3,loc='upper center',bbox_to_anchor=(.5,1.09),frameon=False)
-fig.tight_layout(w_pad=.8)
-save(fig,'retrieval-comparison.pdf')
+# R04: preserve all 27 values and the data source; lay out the panels vertically.
+fig, axs = plt.subplots(3, 1, figsize=(6.15, 7.15), sharey=True)
+x = np.arange(3)
+w = .25
+for ax, (s, label) in zip(axs, [('questions','Dev (25)'), ('robustness','Robustness (18)'), ('demo_questions','Demo (11)')]):
+    for j, v in enumerate(['bm25','dense','hybrid']):
+        r = display[v][s]
+        vals = [r['hit@1'], r['mrr@10'], r['full_recall@10']]
+        bars = ax.bar(x+(j-1)*w, vals, w*.94, label=['BM25','Dense','Hybrid'][j], color=colors[j], hatch=['','//','..'][j], edgecolor='white', linewidth=.4)
+        for bar, val in zip(bars, vals):
+            ax.annotate(f'{val:.3f}'.replace('.',','), (bar.get_x()+bar.get_width()/2, val), xytext=(0,3), textcoords='offset points', ha='center', va='bottom', fontsize=9, clip_on=False)
+    ax.set_xticks(x, ['Hit@1','MRR','Full Recall@10'])
+    ax.set_ylim(0, 1.13)
+    ax.set_yticks([0,.2,.4,.6,.8,1])
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda a,_: f'{a:.1f}'.replace('.',',')))
+    ax.set_title(label, loc='left', fontsize=11, fontweight='semibold', pad=5)
+    ax.grid(axis='y', alpha=.17)
+    ax.set_axisbelow(True)
+    ax.set_ylabel('Điểm (0–1)', fontsize=9)
+handles, labels = axs[0].get_legend_handles_labels()
+fig.legend(handles, labels, ncol=3, loc='upper center', bbox_to_anchor=(.5,.995), frameon=False, fontsize=10)
+fig.subplots_adjust(left=.12, right=.98, bottom=.055, top=.92, hspace=.65)
+if not args.generation_only:
+    fig.savefig(ROOT/'figures'/'retrieval-comparison.pdf', bbox_inches='tight', pad_inches=.04)
+plt.close(fig)
 
 fig,axs=plt.subplots(1,2,figsize=(7,3.0),gridspec_kw={'width_ratios':[1.1,1]})
 x=np.arange(2)

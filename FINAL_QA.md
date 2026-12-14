@@ -1,3 +1,28 @@
+# Kiểm tra hiện hành — R09
+
+- Source HEAD `4a86cc256ba3e20a45a39053caddf190a19053d3` trên `main`; so với R08 chỉ README, `chapters/chapter2.tex` và đoạn mở đầu `chapters/chapter4.tex` thay đổi trước build. Không sửa thêm source học thuật.
+- `python scripts/package_verify.py --out build-r09-final` exit 0. Nguồn và ZIP giải nén độc lập đều biên dịch XeLaTeX/BibTeX với mã thoát `[0, 0, 0, 0]`; text PDF nguồn/ZIP giống nhau.
+- PDF 53 trang (48 trang nội dung chính), 4 chương, không phụ lục, 7 hình, 21 bảng. Số trang in 1–52 liên tục từ trang vật lý 2–53. TeX Gyre Termes, TeX Gyre Heros và Latin Modern Mono nhúng.
+- Render toàn bộ 53 trang ở 150 dpi, xem contact sheet và kiểm tra riêng trang vật lý 14–17, 35–37. Bảng 2.1 ở trang vật lý 15 có đúng ba cột, tám hàng nội dung, caption mới; không cắt chữ hoặc tràn lề. Mục 2.1–2.2, Hình 2.1–2.2 và tham chiếu Bảng 2.1 tại Mục 4.1 hiển thị đúng.
+- Đối chiếu text và ảnh render với PDF R08: chỉ các trang vật lý 4, 14–21, 35–37 thay đổi; trang 4 là mục lục, trang 37 chịu dàn trang kế tiếp của Mục 4.1. Các trang còn lại trùng ảnh render. Diff nguồn R08→R09 chỉ ở phạm vi đã giao.
+- PDF có 34 bookmark, 87 liên kết nội bộ hợp lệ và 24 liên kết HTTPS; không có overfull/underfull box, missing glyph hoặc undefined citation/reference. Cảnh báo Python `fitz` deprecated, không ảnh hưởng build.
+- PDF SHA256 `6383dc27182835e7b083380c91f0a8efd46d1cee581e246ee8d75e4264783342`; ZIP SHA256 `4c56b68f6d015c0e99ddc6f5397c431bf8c3c2318ec83590398e359054e10439`.
+- Không chạy benchmark, generator dữ liệu hay kiểm tra Overleaf trực tuyến. Commit và xác minh remote được báo bằng SHA sau phát hành.
+
+## Hồ sơ QA R08 và trước đó (lịch sử, giữ nguyên)
+
+# Kiểm tra hiện hành — R08
+
+- Base bàn giao `71fda1e0e5cc1f78f2591a238aa4ef8945c65299` trên `main`; source học thuật R08 giữ nguyên. Trạng thái: `BUILT_LOCAL_NOT_PUSHED`.
+- `python scripts/package_verify.py --out build-r08-final` exit 0. Nguồn và ZIP giải nén độc lập đều qua XeLaTeX/BibTeX với mã thoát `[0, 0, 0, 0]`; text PDF nguồn/ZIP giống nhau.
+- PDF 53 trang (48 trang nội dung chính), 4 chương, không phụ lục, 7 hình, 21 bảng, 9 tài liệu tham khảo. Số trang in 1–52 liên tục từ trang vật lý 2–53.
+- `pdfinfo`, `pdffonts`, `pdftoppm -r 150 -png report.pdf build-r08-final/page` exit 0. TeX Gyre Termes, TeX Gyre Heros và Latin Modern Mono nhúng; các font toán và font sẵn trong hình vector cũng nhúng. Đã xem contact sheet toàn bộ 53 trang và các trang vật lý 8, 16, 27, 32, 38, 41, 44, 47, 53 ở kích thước đầy đủ: công thức, sơ đồ, bảng, ảnh giao diện, kết luận và tài liệu tham khảo không bị cắt.
+- PDF có 34 bookmark, 85 liên kết nội bộ có đích hợp lệ và 24 liên kết HTTPS. Không có overfull/underfull box, missing glyph hoặc undefined citation/reference. Cảnh báo duy nhất từ Python: API `fitz` đã deprecated; không ảnh hưởng build.
+- PDF SHA256 `0f358aee290595c8dc67418263693db78e6dbf8dc942f69814727e65a3e5f044`; ZIP SHA256 `c37150f19dc3c07972cde05226d50b1421fe7b41a78474dce431598ec9db975b`.
+- Chưa kiểm tra Overleaf trực tuyến. Không chạy benchmark, generator hoặc audit số liệu trong lượt build R08; không sửa LaTeX, slide hay hệ thống Legal-RAG.
+
+## Hồ sơ QA R06 và trước đó (lịch sử, giữ nguyên)
+
 # Kiểm tra hiện hành — R06
 
 - Parent local và main repo đích: `73e4988c08e0ae4ee212e21648603b5e8db7db63`. Patch gốc R06 SHA256 `166068bab2efad8338a3d47726baac56a3749b478d2773d260493f23fae6555b`; `git apply --check`, áp dụng và reverse check đã đạt trước lượt sửa bổ sung. Patch sửa lệnh của reviewer SHA256 `5188a8a921e8f695d9ad04dcef02dc2561726fcd294ed3175fba85d57e49f0d3`; `git apply --check`, áp dụng và reverse check đều exit 0. Không chạy lại `prepare_evidence.py`, không sửa repository hệ thống hoặc slides.

@@ -98,7 +98,7 @@ for s, label in [('questions', 'Dev'), ('robustness', 'Robustness'), ('demo_ques
              (f(b['citation_f1']), c['display']['citation_f1']), (f(b['joint_strict']), c['display']['joint_strict']),
              (round(d['hybrid'][s]['latency_ms']['p50']), c['display']['p50_ms'])]
     rows.append([label, *[f'{left}$\\to${right}' for left, right in pairs]])
-table('candidate.tex', 'lYYYYY', 'Bộ & Hit@10 B$\\to$C & MRR B$\\to$C & F1 B$\\to$C & Joint strict B$\\to$C & p50 ms B$\\to$C', rows)
+table('candidate.tex', r'@{}l*{5}{>{\raggedleft\arraybackslash}X}@{}', 'Bộ & Hit@10 B$\\to$C & MRR B$\\to$C & F1 B$\\to$C & Joint strict B$\\to$C & p50 ms B$\\to$C', rows)
 
 rows = []
 for s, label in [('questions', 'Dev'), ('robustness', 'Robustness'), ('demo_questions', 'Demo')]:
@@ -122,7 +122,7 @@ for s, label, v, name in [('questions', 'Dev (25)', 'hybrid', 'Extractive'), ('r
 table('ci.tex', 'Ylrr', 'Bộ & Cấu hình & Joint strict & CI 95\\%', ci_rows)
 
 rows = []
-for s, label, beh in [('questions', 'Dev', 'refuse'), ('ood_hard', 'Ngoài miền khó', 'refuse'), ('robustness', 'Robustness', 'answer'), ('ambiguous', 'Mơ hồ', 'clarify'), ('demo_questions', 'Demo', 'answer'), ('demo_questions', 'Demo', 'refuse'), ('demo_questions', 'Demo', 'clarify')]:
+for s, label, beh in [('questions', 'Dev', 'refuse'), ('ood_hard', 'Ngoài miền khó', 'refuse'), ('robustness', 'Robustness', 'answer'), ('ambiguous', 'Mơ hồ', 'clarify'), ('demo_questions', 'Demo (answer)', 'answer'), ('demo_questions', 'Demo (refuse)', 'refuse'), ('demo_questions', 'Demo (clarify)', 'clarify')]:
     cells = [d[v][s]['behavior'][beh] for v in ('hybrid', 'llm')]
     title = 'Trả lời + đủ cụm' if beh == 'answer' else 'Không khẳng định'
     rows.append([label, title, *[f'{a["correct"]}/{a["n"]}' for a in cells]])

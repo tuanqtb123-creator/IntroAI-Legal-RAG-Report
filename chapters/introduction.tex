@@ -1,13 +1,21 @@
 \unnumchapter{MỞ ĐẦU}
 
-Người tra cứu pháp luật có thể không biết số Điều hoặc thuật ngữ chính xác. Một Điều thường gồm nhiều Khoản, điều kiện và ngoại lệ; nhiều Điều dùng cùng thuật ngữ nhưng điều chỉnh chủ thể, hành vi khác nhau. Chẳng hạn, quy định về góp vốn và chuyển đổi công ty có thể cùng nhắc đến thời hạn nhưng không thay thế nhau. Tìm được văn bản gần chủ đề chưa đủ để trả lời đúng.
+Tra cứu pháp luật đòi hỏi xác định đúng văn bản, số Điều và thuật ngữ chuyên ngành. Câu hỏi tự nhiên có thể khác cách diễn đạt trong luật; các quy định cùng chủ đề có thể khác chủ thể, hành vi và điều kiện. Vì vậy, tìm đúng Điều chưa bảo đảm trả lời đúng nội dung được hỏi.
 
-Tìm kiếm từ khóa yêu cầu người dùng tự tổng hợp kết quả; mô hình ngôn ngữ lớn có thể sinh câu trả lời nhưng không mặc nhiên có căn cứ đúng hoặc cập nhật. RAG kết hợp truy hồi tài liệu bên ngoài với quá trình tạo câu trả lời~\cite{lewis2020rag}. Đồ án dùng chung truy hồi cho đường extractive mặc định (không cần LLM) và nhánh LLM tùy chọn.
+Tìm kiếm từ khóa đòi hỏi người dùng tự đọc và tổng hợp kết quả. Mô hình ngôn ngữ lớn (LLM) tạo câu trả lời tự nhiên nhưng kiến thức trong tham số không mặc nhiên đầy đủ, cập nhật hay có căn cứ kiểm chứng. Retrieval-Augmented Generation (RAG) kết hợp truy hồi tài liệu ngoài với quá trình sinh câu trả lời~\cite{lewis2020rag}, tạo cơ sở cung cấp căn cứ đối chiếu.
 
-\textbf{Phạm vi.} Corpus gồm bảy văn bản về đất đai, lao động, nhà ở, căn cước, bảo hiểm xã hội, hôn nhân và gia đình, doanh nghiệp, với 1.216 Điều; baseline có 3.281 chunk. Đây là bản chụp hữu hạn, chưa bao quát sửa đổi, bản hợp nhất hoặc hiệu lực theo thời điểm; không thay thế tư vấn pháp lý. Nhận biết văn bản ngoài corpus và làm rõ chủ thể/hành vi còn thiếu là yêu cầu thiết kế chưa được đáp ứng đầy đủ.
+Nhóm lựa chọn đề tài “Xây dựng hệ thống hỏi đáp văn bản pháp luật Việt Nam bằng RAG” để vận dụng xử lý ngôn ngữ tự nhiên, truy hồi thông tin và mô hình ngôn ngữ. Hệ thống tiếp nhận câu hỏi tiếng Việt, tìm quy định, lựa chọn nội dung trả lời và cung cấp căn cứ; ngoài nhánh LLM còn có nhánh trích xuất không phụ thuộc mô hình sinh.
 
-\textbf{Mục tiêu và câu hỏi nghiên cứu.} RQ1: trên cùng corpus và các bước hậu xử lý, việc kết hợp BM25 và truy hồi vector có cải thiện khả năng tìm đúng căn cứ và vị trí căn cứ hay không? RQ2: với danh sách truy hồi giống nhau, cấu hình LLM có kiểm tra phát biểu và fallback thay đổi điểm trả lời, hành vi và độ trễ so với trích xuất như thế nào? RQ3: khi câu hỏi diễn đạt khó, nằm ngoài phạm vi hoặc thiếu dữ kiện, pipeline có tìm được căn cứ đầy đủ và hạn chế khẳng định thiếu căn cứ hay không? Dùng Hit, Full Recall, MRR, citation, joint strict lịch sử, hành vi và độ trễ; không đặt ngưỡng đạt sau khi thấy dữ liệu.
+Phạm vi đồ án gồm bảy văn bản về đất đai, lao động, nhà ở, căn cước, bảo hiểm xã hội, hôn nhân và gia đình, doanh nghiệp. Ngữ liệu gồm 1.216 Điều; chỉ mục cơ sở có 3.281 đoạn truy hồi. Hệ thống phục vụ tra cứu trong phạm vi ngữ liệu đã xây dựng, chưa quản lý đầy đủ hiệu lực, sửa đổi và bản hợp nhất; không thay thế tư vấn pháp lý.
 
-\textbf{Đóng góp trong phạm vi học phần.} Nhóm tích hợp pipeline chuẩn hóa dữ liệu, giữ cấu trúc Điều/Khoản và metadata, xây chỉ mục BM25/vector, xếp hạng theo Điều, mở rộng parent, trả lời kèm căn cứ và giao diện API/web. Nhóm vận dụng thuật toán có sẵn, xây heuristic và cơ chế kiểm tra nguồn, so sánh cấu hình trên cùng artifact và phân tích lỗi; không huấn luyện mô hình pháp luật mới hoặc chứng minh một phương pháp thắng mọi baseline.
+Báo cáo tập trung làm rõ ba câu hỏi nghiên cứu:
 
-Thực nghiệm sử dụng 99 câu tự xây dựng, trong đó 54 có đáp án, 34 cần từ chối và 11 cần làm rõ. Tập cơ sở đã tham gia phát triển, các bộ khó là kiểm tra nội bộ; không suy rộng thành chất lượng trên tập test độc lập. Bốn chương lần lượt trình bày lý thuyết, thiết kế, triển khai và thực nghiệm. Kết luận đối chiếu yêu cầu đạt/chưa đạt và hướng phát triển.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item RQ1: Việc kết hợp truy hồi từ khóa và ngữ nghĩa, xếp hạng theo Điều và thay đổi chỉ mục theo cách chia đoạn ảnh hưởng như thế nào đến khả năng tìm căn cứ và chất lượng hỏi đáp?
+\item RQ2: Trong cùng điều kiện chỉ mục và cấu hình truy hồi, cấu hình LLM có kiểm tra phát biểu và cơ chế fallback ảnh hưởng như thế nào đến chất lượng trả lời, hành vi và độ trễ?
+\item RQ3: Hệ thống xử lý như thế nào đối với câu hỏi có cách diễn đạt phức tạp, câu hỏi ngoài phạm vi ngữ liệu hoặc thiếu dữ kiện?
+\end{itemize}
+
+Nhóm thực hiện chuẩn hóa và lập chỉ mục theo Điều/Khoản, tích hợp truy hồi lai, xếp hạng theo Điều, mở rộng ngữ cảnh và hai đường trả lời qua CLI, API, web. Thực nghiệm trên 99 câu hỏi nội bộ nhằm so sánh các cấu hình và phân tích lỗi từng tầng. Đóng góp của đồ án là tích hợp, cải tiến và đánh giá pipeline hỏi đáp, không phải huấn luyện mô hình pháp luật mới.
+
+Bốn chương lần lượt trình bày lý thuyết và nghiên cứu liên quan, phân tích và thiết kế, triển khai thuật toán, thực nghiệm và hạn chế. Kết luận tổng hợp kết quả và hướng phát triển.

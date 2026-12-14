@@ -1,25 +1,38 @@
 \chapter{CƠ SỞ LÝ THUYẾT VÀ NGHIÊN CỨU LIÊN QUAN}
 \label{chap:theory}
+
 \section{Bài toán hỏi đáp và truy hồi thông tin}
+\subsection{Xử lý ngôn ngữ tự nhiên và hỏi đáp có căn cứ}
 
-Xử lý ngôn ngữ tự nhiên (Natural Language Processing, NLP) cung cấp các phương pháp biểu diễn và xử lý ngôn ngữ của con người bằng máy tính. Trong hệ thống hỏi đáp, NLP được sử dụng từ bước chuẩn hóa văn bản và phân tích câu hỏi đến biểu diễn nội dung, tìm bằng chứng và tổ chức đầu ra. Một hệ hỏi đáp thường gồm nhiều bước có thể kiểm tra riêng, chứ không nhất thiết là một mô hình duy nhất nhận câu hỏi và sinh ngay câu trả lời.
+Xử lý ngôn ngữ tự nhiên (Natural Language Processing, NLP) nghiên cứu cách máy tính xử lý và biểu diễn ngôn ngữ của con người. Trong đồ án, NLP được vận dụng ở các bước chuẩn hóa văn bản, phân tích câu hỏi, biểu diễn nội dung và lựa chọn câu trả lời. Một hệ hỏi đáp (Question Answering, QA) có thể gồm nhiều thuật toán phối hợp, không nhất thiết là một mô hình duy nhất sinh trực tiếp câu trả lời.
 
-Truy hồi thông tin (Information Retrieval, IR) giải quyết việc tìm các tài liệu đáp ứng nhu cầu thông tin từ một tập hợp lớn~\cite{manning2008ir}. Corpus được lập chỉ mục trước; khi có truy vấn, hệ thống tính mức liên quan và trả danh sách có thứ tự. Ký hiệu corpus là $\mathcal D=\{d_1,\ldots,d_N\}$, câu hỏi là $q$ và hàm liên quan là $s(q,d)$. Danh sách truy hồi được viết:
+Truy hồi thông tin (Information Retrieval, IR) giải quyết bài toán tìm và xếp hạng tài liệu theo nhu cầu thông tin~\cite{manning2008ir}. QA tiếp tục sử dụng kết quả truy hồi để trả lời một câu hỏi cụ thể. Chẳng hạn, khi hỏi thời gian nghỉ thai sản, IR cần tìm các đoạn liên quan; QA cần chọn đúng nội dung về thời gian, chủ thể và điều kiện, thay vì chỉ đưa một Điều cùng chủ đề. Truy hồi trả về danh sách xếp hạng; hỏi đáp trích xuất chọn nội dung trong ngữ cảnh, còn hỏi đáp sinh tạo văn bản mới có điều kiện trên ngữ cảnh. Ví dụ r05 ở Chương~\ref{chap:evaluation} tìm đúng Điều 112 ở vị trí đầu nhưng đường trích xuất không giữ được mốc nghỉ Tết Âm lịch. Do đó cần đánh giá riêng truy hồi, căn cứ và nội dung trả lời.
+
+\subsection{Đơn vị truy hồi và bài toán xếp hạng}
+
+Tập ngữ liệu (corpus) là tập văn bản được đưa vào hệ thống. Văn bản dài được chia thành các đoạn truy hồi (chunk); mỗi đoạn có thể liên kết với đoạn cha (parent) chứa toàn bộ Điều. Chia đoạn giúp tập trung tín hiệu liên quan và phù hợp giới hạn đầu vào mô hình. Đoạn quá ngắn có thể mất điều kiện, còn đoạn quá dài có thể bị pha loãng tín hiệu hoặc cắt bớt token. Chồng lấn giữa các đoạn (overlap) giảm mất ngữ cảnh tại ranh giới nhưng làm tăng nội dung lặp.
+
+Ký hiệu tập đoạn là $\mathcal D=\{d_1,\ldots,d_N\}$, câu hỏi là $q$, hàm điểm liên quan là $s(q,d)$. Truy hồi lựa chọn $k$ đoạn có điểm cao nhất:
 \begin{equation}
 R_k(q)=\operatorname{TopK}_{d\in\mathcal D}s(q,d).
 \label{eq:topk}
 \end{equation}
-$N$ là số chunk trong chỉ mục; $k$ là ngân sách số ứng viên. TopK trả danh sách có thứ tự theo điểm $s(q,d)$, với $d$ là chunk thuộc văn bản--Điều. Khi có điểm bằng nhau, thứ tự phụ thuộc quy tắc sắp xếp của triển khai; không giả định tie-break pháp lý. Đơn vị đánh giá là cặp văn bản--Điều sau khử trùng, không phải đơn vị chunk. Do đó mười kết quả có thể tương ứng ít hơn mười căn cứ phân biệt.
+TopK trả về danh sách có thứ tự, không phải một tập không thứ tự. Điểm liên quan là tín hiệu xếp hạng chứ không phải xác suất câu trả lời đúng. Trong đồ án, đơn vị đánh chỉ mục là chunk nhưng căn cứ vàng được xác định theo cặp (văn bản, Điều). Nhiều chunk của cùng một Điều chỉ tương ứng một căn cứ khi đánh giá. Quy ước này được sử dụng trong Chương~\ref{chap:evaluation}.
 
-Khác với tìm kiếm, hỏi đáp cần chọn thông tin từ tài liệu để đáp ứng trực tiếp câu hỏi. Đúng chủ đề chưa đủ: Điều quy định chuyển đổi doanh nghiệp có thể trùng nhiều từ với Điều quy định góp vốn, nhưng điều chỉnh hành vi khác. Câu trả lời cần giữ đúng đối tượng, điều kiện và phạm vi. Việc nối một câu với nguồn có thật giúp kiểm tra được quá trình này, nhưng không tự chứng minh câu đã trả lời đúng nhu cầu.
+\subsection{Biểu diễn văn bản tiếng Việt}
 
-Tiếng Việt cũng đặt ra yêu cầu riêng. Khoảng trắng thường phân tách âm tiết, còn thuật ngữ như ``trách nhiệm hữu hạn'' gồm nhiều âm tiết. Bỏ dấu hỗ trợ truy vấn gõ nhanh nhưng làm mất một phần thông tin phân biệt. Trong văn bản luật, các từ ``không'', ``chưa'', ``phải'' và ``được'' có ý nghĩa quy phạm. Vì vậy, chuẩn hóa để tìm kiếm cần được tách khỏi việc giữ nguyên nội dung dùng làm căn cứ.
+Token là đơn vị mà một thuật toán dùng để xử lý văn bản; token không nhất thiết là một từ hoàn chỉnh. Unigram là một đơn vị đơn lẻ, bigram là cặp đơn vị liên tiếp trên chuỗi đang xét. Với tiếng Việt, khoảng trắng thường phân tách âm tiết; cụm ``trách nhiệm hữu hạn'' có nhiều âm tiết nhưng mang một nghĩa chuyên ngành. Chuẩn hóa Unicode và bỏ dấu có thể giúp khớp truy vấn gõ nhanh, nhưng bỏ dấu cũng có thể gộp các từ như ``ma'', ``má'' và ``mã''. Các từ ``không'', ``chưa'', ``phải'', ``được'' cần được bảo toàn vì ảnh hưởng ý nghĩa quy phạm.
 
-Unigram và bigram hỗ trợ một phần tín hiệu cụm thuật ngữ, nhưng bỏ dấu có thể gộp các từ khác nghĩa như ``ma'', ``má'', ``mã''. Đây là lựa chọn biểu diễn lexical, không phải phân tích ngữ nghĩa hoàn chỉnh. Dense encoder có tokenizer subword riêng theo mô hình; không mặc định tách từ bằng underthesea hoặc pyvi sẽ khắc phục truncation. Tác động phải được kiểm tra với tokenizer và mô hình thực sự dùng. Văn bản trích dẫn cần giữ dấu, phủ định, đơn vị và điều kiện gốc.
+Hai cách biểu diễn được dùng trong đồ án: biểu diễn từ vựng bằng token và tần suất cho BM25; biểu diễn vector số thực học từ dữ liệu cho MiniLM. BM25 không phải một mô hình encoder neural. MiniLM có bộ tách token con (subword tokenizer) riêng; do đó độ dài theo token của mô hình không thể suy trực tiếp từ số ký tự hoặc số token BM25. Văn bản dùng làm căn cứ được giữ dấu và cấu trúc pháp lý, tách khỏi chuỗi dùng để tìm kiếm. Trong hiện thực, BM25 giữ một số từ phủ định và tình thái; tuy nhiên, các tập từ nội dung ở tầng xếp hạng lại và chọn câu có thể loại dạng bỏ dấu của ``không'', ``được'', ``phải''. Việc giữ token ở một tầng không bảo đảm phân biệt được mọi trường hợp đảo nghĩa.
 
 \section{Truy hồi từ khóa bằng BM25}
+\subsection{Chỉ mục đảo và cơ chế tìm ứng viên}
 
 Truy hồi từ khóa khai thác thống kê token xuất hiện trong tài liệu. Chỉ mục đảo ánh xạ mỗi token tới các tài liệu chứa token đó, kèm tần suất, để không phải đọc lại toàn bộ corpus cho mỗi câu hỏi. Phương pháp này phù hợp với các tín hiệu rõ như số Điều, tên luật hoặc thuật ngữ chuyên ngành. Hạn chế chính là khó khớp những cách diễn đạt tương đương nhưng khác từ vựng.
+
+Về cấu trúc dữ liệu, chỉ mục đảo (inverted index) lưu ánh xạ từ token đến danh sách xuất hiện (posting list). Mỗi phần tử trong triển khai của nhóm chứa định danh hoặc vị trí đoạn và tần suất token. Ví dụ minh họa, với ba đoạn $d_1,d_2,d_3$, token ``thai'' có danh sách $(d_1,2),(d_3,1)$, còn ``sản'' có $(d_1,1),(d_2,1)$. Khi truy vấn chứa hai token này, bộ truy hồi chỉ duyệt các danh sách tương ứng và cộng đóng góp điểm cho từng đoạn. Chỉ mục đảo là cách tổ chức dữ liệu; BM25 là hàm tính điểm trên dữ liệu đó.
+
+\subsection{Hàm điểm Okapi BM25}
 
 BM25 kết hợp tần suất token, mức đặc trưng của token và chuẩn hóa độ dài tài liệu. Giáo trình của Manning và cộng sự trình bày mô hình Okapi BM25 tại Mục 11.4.3~\cite{manning2008ir}. Biến thể nhóm sử dụng có dạng:
 \begin{equation}
@@ -32,46 +45,54 @@ s_B(q,d)=\sum_{t\in U(q)}w_q(t)\operatorname{IDF}(t)
 \qquad w_q(t)=1+\ln f(t,q).
 \label{eq:idf}
 \end{equation}
-$U(q)$ là tập token phân biệt của câu hỏi; $f(t,d)$ và $f(t,q)$ là tần suất trong tài liệu và câu hỏi; $n_t$ là số tài liệu chứa $t$; $|d|$ và $\overline L$ là độ dài tài liệu và độ dài trung bình theo token. Chỉ xét token xuất hiện trong câu hỏi nên $f(t,q)\geq1$. Tham số $k_1$ điều khiển mức bão hòa tần suất, $b$ điều khiển chuẩn hóa độ dài.
+$U(q)$ là tập token phân biệt của câu hỏi; $f(t,d)$ và $f(t,q)$ là tần suất trong chunk và truy vấn dùng cho BM25 (có thể đã mở rộng); $n_t$ là số chunk chứa $t$; $|d|$ và $\overline L$ là độ dài chunk và độ dài trung bình theo token BM25. Chỉ xét token xuất hiện trong câu hỏi nên $f(t,q)\geq1$. Tham số $k_1$ điều khiển mức bão hòa tần suất, $b$ điều khiển chuẩn hóa độ dài.
 
-Tần suất tăng không làm điểm tăng tuyến tính mãi: một thuật ngữ lặp nhiều lần có ích giảm dần. Chuẩn hóa độ dài hạn chế ưu thế của chunk dài do lặp token, còn IDF ưu tiên token ít phổ biến trong corpus. Việc gom điểm nhiều chunk thuộc một Điều ở tầng sau có thể đưa thiên lệch độ dài trở lại. Nhóm đặt $k_1=1{,}5$ và $b=0{,}75$. Dạng logarit cộng một làm IDF không âm kể cả khi token xuất hiện ở nhiều chunk, khác biến thể dùng log của tỷ số không có cộng một. Trọng số truy vấn $1+\ln f(t,q)$ tạo mức tăng dưới tuyến tính khi token lặp trong truy vấn. Đây là lựa chọn cài đặt cụ thể, không phải tham số đã chứng minh tối ưu trên test độc lập. Tần suất và độ dài được tính trong không gian token nhiều kênh, không phải số từ vựng độc lập.
+Khi giữ độ dài cố định, thành phần tần suất tăng nhưng tiệm cận $k_1+1$. Với $k_1=0$, mọi tần suất dương đều có hệ số bằng 1; $k_1$ lớn hơn làm sự bão hòa diễn ra chậm hơn. Khi $b=0$, độ dài không ảnh hưởng điểm; khi $b=1$, thành phần chuẩn hóa độ dài được áp dụng đầy đủ. Chuẩn hóa độ dài hạn chế ưu thế của chunk dài do lặp token, còn IDF ưu tiên token ít phổ biến trong corpus. Việc gom điểm nhiều chunk thuộc một Điều ở tầng sau có thể đưa thiên lệch độ dài trở lại. Nhóm đặt $k_1=1{,}5$ và $b=0{,}75$. Dạng logarit cộng một làm IDF không âm kể cả khi token xuất hiện ở nhiều chunk, khác biến thể dùng log của tỷ số không có cộng một. Trọng số truy vấn $1+\ln f(t,q)$ tạo mức tăng dưới tuyến tính khi token lặp trong truy vấn. Đây là lựa chọn cài đặt cụ thể, không phải tham số đã chứng minh tối ưu trên test độc lập. Tần suất và độ dài được tính trong không gian token nhiều kênh, không phải số từ vựng độc lập.
+
+\subsection{Ví dụ tính điểm và giới hạn}
+
+Xét ví dụ giả định $N=10$, một token xuất hiện trong $n_t=2$ đoạn, xuất hiện hai lần trong đoạn $d$ và một lần trong truy vấn. Giả sử $|d|=\overline L$, sử dụng $k_1=1{,}5$, $b=0{,}75$. Khi đó $w_q=1$, IDF bằng $\ln(1+8{,}5/2{,}5)\approx1{,}482$ và đóng góp điểm của token là $1{,}482\times5/3{,}5\approx2{,}117$. Nếu token xuất hiện nhiều lần hơn, điểm tăng nhưng tiệm cận do mẫu số cũng tăng. Nếu đoạn dài hơn độ dài trung bình, mẫu số tăng để hạn chế lợi thế do độ dài. Ví dụ chỉ minh họa công thức, không lấy từ kết quả thực nghiệm.
 
 Trong hệ thống, token gồm unigram giữ dấu, unigram bỏ dấu và bigram bỏ dấu. Cách biểu diễn nhiều kênh giúp câu hỏi không dấu vẫn tìm được văn bản có dấu, đồng thời giữ một phần tín hiệu cụm từ. Tuy nhiên, BM25 vẫn chấm sự liên quan từ vựng. Nếu hai Điều có cùng cụm ``hai thành viên'' và cùng nói đến thời hạn, mô hình không tự hiểu được sự khác biệt giữa góp vốn và chuyển đổi công ty.
 
 \section{Biểu diễn ngữ nghĩa và truy hồi vector}
+\subsection{Embedding và mô hình bi-encoder}
 
 Embedding ánh xạ văn bản sang vector số thực. Bi-encoder mã hóa câu hỏi và tài liệu độc lập: $\mathbf q=E_q(q)$ và $\mathbf d=E_d(d)$ trong $\mathbb R^m$. Sentence-BERT là một hướng học biểu diễn câu để so sánh bằng cosine~\cite{reimers2019sbert}. Vector tài liệu có thể tính trước, nên lúc truy vấn chỉ cần mã hóa câu hỏi rồi so sánh với ma trận đã lưu. Hai bộ mã hóa có thể dùng chung mô hình; kiến trúc này không tự hàm ý đã huấn luyện mô hình trên dữ liệu pháp luật.
+
+MiniLM thuộc họ mô hình Transformer được nghiên cứu theo hướng nén mô hình bằng truyền tri thức self-attention từ mô hình lớn sang mô hình nhỏ~\cite{wang2020minilm}. Trong một đầu self-attention, từ ma trận biểu diễn token $X$, các phép chiếu học được tạo $Q=XW_Q$, $K=XW_K$, $V=XW_V$. Cơ chế attention tích vô hướng có hệ số tỷ lệ~\cite{vaswani2017attention} được viết:
+\begin{equation}
+\operatorname{Attn}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}+M_{\rm mask}\right)V.
+\end{equation}
+Trong đó $d_k$ là chiều key, softmax áp dụng theo từng hàng, $M_{\rm mask}$ là mặt nạ cộng (giá trị 0 ở vị trí được phép, rất âm ở vị trí bị che). Query và key xác định mức liên hệ, còn value mang thông tin được tổng hợp. Nhờ đó biểu diễn một token phụ thuộc ngữ cảnh thay vì chỉ là vector cố định. Transformer còn có nhiều đầu attention, mạng feed-forward, kết nối dư và chuẩn hóa. Nhóm sử dụng encoder đã huấn luyện sẵn, không thực hiện lại quá trình truyền tri thức.
+
+Tokenizer của checkpoint tạo token con và mặt nạ padding. Sau các tầng encoder, mean pooling tổng hợp vector ngữ cảnh của những vị trí hợp lệ thành một vector duy nhất:
+\begin{equation}
+\mathbf v=\frac{\sum_{i=1}^{\ell} a_i\mathbf h_i}{\sum_{i=1}^{\ell}a_i},
+\end{equation}
+trong đó $\ell$ là số vị trí token, $\mathbf h_i$ là vector ngữ cảnh tại vị trí $i$, $a_i$ là mặt nạ hợp lệ (1 ở vị trí được giữ, 0 ở padding), không phải trọng số attention học được. Công thức áp dụng khi có ít nhất một vị trí hợp lệ; token đặc biệt có thể được tính nếu mặt nạ cho phép. Mô hình \code{paraphrase-multilingual-MiniLM-L12-v2} có đầu ra 384 chiều và giới hạn chuỗi 128 token theo model card~\cite{minilmModelCard}. Nhóm dùng mô hình có sẵn, không huấn luyện encoder trong thực nghiệm chính.
+
+\subsection{Cosine, chuẩn hóa L2 và chỉ mục vector}
 
 Độ tương đồng cosine giữa hai vector là:
 \begin{equation}
 s_D(q,d)=\frac{\mathbf q^{\mathsf T}\mathbf d}{\|\mathbf q\|_2\|\mathbf d\|_2}.
 \label{eq:cosine}
 \end{equation}
-Công thức áp dụng cho hai vector khác không; $\mathbf q$ và $\mathbf d$ là biểu diễn số, khác với chuỗi $q$ và $d$. Khi cả hai được chuẩn hóa L2, cosine bằng tích vô hướng. Mô hình \code{paraphrase-multilingual-MiniLM-L12-v2} ánh xạ chuỗi sang vector 384 chiều, dùng mean pooling trên các token hợp lệ. Model card ghi \code{max_seq_length} bằng 128~\cite{minilmModelCard}. Giới hạn này là số token của chuỗi theo cấu hình Sentence Transformers, khác số ký tự hay số từ theo khoảng trắng. Mô hình đa ngữ không mặc nhiên tối ưu cho văn bản pháp luật tiếng Việt; báo cáo chưa có đối chứng trực tiếp với bi-encoder chuyên miền pháp luật hoặc embedding tiếng Việt chuyên biệt.
+Với vector khác không $\mathbf v$, chuẩn hóa L2 là phép biến đổi $\widehat{\mathbf v}=\mathbf v/\|\mathbf v\|_2$. Khi cả hai vector đã chuẩn hóa, $s_D(q,d)=\widehat{\mathbf q}^{\mathsf T}\widehat{\mathbf d}$, nhận giá trị từ $-1$ đến $1$. Ví dụ hình học hai chiều: với $\mathbf q=(3,4)$ và $\mathbf d=(4,3)$, hai chuẩn đều bằng 5 và cosine bằng $24/25=0{,}96$. Giá trị này phản ánh hướng vector gần nhau, không có nghĩa câu trả lời đúng 96\%. Đây là ví dụ toán học, không phải embedding thực tế của MiniLM.
+
+Chỉ mục dense lưu mỗi vector tài liệu cùng định danh chunk tương ứng. Với ma trận vector chuẩn hóa $M\in\mathbb R^{N\times384}$, toàn bộ điểm được tính bằng $\mathbf s_D=M\widehat{\mathbf q}$. Sau khi áp dụng mặt nạ văn bản, NumPy chọn các ứng viên bằng \code{argpartition} rồi sắp xếp lại theo điểm. Đây là phép quét vector, không phải tìm kiếm xấp xỉ bằng HNSW. Cùng một mô hình và không gian biểu diễn phải được sử dụng ở hai phía.
 
 Với $N=3281$ và $m=384$, phép tính dot product quét toàn bộ vector có chi phí $O(Nm)$; chọn top-$k$ và mã hóa câu hỏi có chi phí riêng. Ma trận float32 khoảng 4,81 MiB, chưa gồm trọng số model, chỉ mục từ khóa và metadata. Quy mô này cho phép dùng NumPy mà chưa cần dịch vụ vector chuyên dụng.
 
+\subsection{Giới hạn đầu vào và phương án dự phòng}
+
 Embedding neural có thể liên hệ các cách diễn đạt gần nghĩa, nhưng mức tương đồng cao không chứng minh đúng điều kiện pháp lý. Những văn bản cùng chủ đề có thể nằm gần nhau dù quy định về các đối tượng khác nhau. Mô hình đa ngữ huấn luyện sẵn cũng có giới hạn độ dài đầu vào; nếu đoạn quá dài bị cắt token, phần quyết định câu trả lời có thể không được biểu diễn đầy đủ. Đây là giả thuyết cần kiểm chứng khi giải thích chất lượng dense; không thể suy nguyên nhân chỉ từ tỷ lệ chunk dài.
 
-HashingEmbedder là phương án dự phòng khác: đặc trưng từ, bigram và n-gram ký tự được đưa vào không gian cố định bằng hàm băm. Nó có thể chạy không cần tải trọng số, thích hợp với kiểm thử và vận hành nhẹ. Tuy được lưu bằng vector, đây không phải mô hình ngữ nghĩa đã học. Không thể dùng vector câu hỏi hashing để so với vector tài liệu MiniLM; chữ ký bộ mã hóa cần được kiểm tra trước khi bật nhánh dense. Lựa chọn hashing khác với fallback từ LLM sang extractive. Các số so sánh chính gắn với chỉ mục MiniLM, không suy hiệu quả từ hashing fixture.
-
-\section{Kiến trúc Retrieval-Augmented Generation}
-
-RAG kết hợp truy hồi tài liệu ngoài với quá trình tạo câu trả lời. Lewis và cộng sự xây dựng mô hình có bộ truy hồi DPR và bộ sinh BART, coi tài liệu truy hồi là biến ẩn~\cite{lewis2020rag}. Trong RAG-Sequence, một cách viết xác suất đầu ra là:
-\begin{equation}
-p(y\mid x)\approx\sum_{z\in R_k(x)}p_\eta(z\mid x)
-\prod_{i=1}^{T}p_\theta(y_i\mid x,z,y_{<i}).
-\label{eq:rag}
-\end{equation}
-$x$ là đầu vào, $y$ là chuỗi gồm $T$ token đầu ra, $z$ là đoạn tài liệu; $\eta$ và $\theta$ lần lượt là tham số truy hồi và sinh. RAG-Sequence lấy cùng một đoạn để điều kiện hóa toàn chuỗi ở mỗi hạng của tổng. RAG-Token lấy tổng theo đoạn tại từng vị trí token. Công trình gốc fine-tune bộ mã hóa câu hỏi và bộ sinh, giữ bộ mã hóa tài liệu cùng chỉ mục cố định trong thiết lập được mô tả.
-
-Trong RAG-Sequence gốc, xác suất truy hồi và xác suất sinh tham gia mô hình xác suất được huấn luyện. Pipeline của đồ án không tối ưu hàm ở \eqref{eq:rag}: BM25, cosine, RRF và heuristic tạo thứ tự ứng viên, không phải phân phối xác suất $p_\eta$. Nhánh extractive chọn câu trực tiếp từ căn cứ, còn nhánh LLM dùng ngữ cảnh ngoài mô hình làm đầu vào. Vì vậy, đồ án vận dụng nguyên lý retrieval-augmented QA, không tái hiện toàn bộ kiến trúc DPR/BART và quá trình huấn luyện của Lewis và cộng sự. Hai tuyến cần đánh giá riêng.
-
-Trong thực nghiệm, nhánh LLM gọi tag \code{qwen2.5:14b} qua Ollama~\cite{ollamaQwen25}. Đây là mô hình sinh đã có, không huấn luyện hoặc fine-tune trong phép so sánh. Prompt đưa ngữ cảnh và marker nguồn, hậu xử lý kiểm tra một số dấu hiệu hỗ trợ và có thể fallback. Cấu hình thực nghiệm giới hạn context backend 16.384 token, còn ứng dụng giới hạn chuỗi context 9.000 ký tự và đầu ra tối đa 700 token. Hai đơn vị này không tương đương. Tag không xác định duy nhất digest, lượng tử hóa và revision lịch sử nếu không có manifest ghi lại. Không suy giới hạn công bố của model thành thiết lập thực tế đã chạy.
-
-Corpus và chỉ mục là bộ nhớ ngoài có thể cập nhật mà không bắt buộc huấn luyện lại LLM. Đổi lại, mọi thay đổi văn bản cần đồng bộ chunk, vector và metadata. Một citation chứa đúng URL hoặc số Điều mới chỉ hợp lệ về định danh; để đánh giá mức hỗ trợ nội dung còn cần đọc phát biểu và nguồn cùng nhau. Nhóm vì thế đánh giá riêng truy hồi, citation và độ bao phủ thông tin, thay vì lấy tính trôi chảy làm tiêu chí duy nhất.
+HashingEmbedder là phương án dự phòng khác: đặc trưng từ, bigram và n-gram ký tự được đưa vào không gian cố định bằng hàm băm. Nó có thể chạy không cần tải trọng số, thích hợp với kiểm thử và vận hành nhẹ. Tuy được lưu bằng vector, đây không phải mô hình ngữ nghĩa đã học. Không thể dùng vector câu hỏi hashing để so với vector tài liệu MiniLM; chữ ký bộ mã hóa cần được kiểm tra trước khi bật nhánh dense. Lựa chọn hashing khác với fallback từ LLM sang extractive. Các số so sánh chính gắn với chỉ mục MiniLM, không suy hiệu quả từ bộ dữ liệu kiểm thử dùng hashing.
 
 \section{Truy hồi lai, hợp nhất thứ hạng và xếp hạng lại}
+\subsection{Hợp nhất thứ hạng RRF}
 
 BM25 và dense cung cấp hai tín hiệu bổ sung, nhưng điểm số có thang đo khác nhau. Reciprocal Rank Fusion (RRF) kết hợp theo vị trí thay vì cộng trực tiếp điểm gốc~\cite{cormack2009rrf}:
 \begin{equation}
@@ -82,13 +103,46 @@ $\mathcal R$ là tập danh sách xếp hạng, $w_r$ là trọng số, thứ h�
 
 Ví dụ minh họa tính toán: đoạn đứng thứ nhất ở BM25 và thứ ba ở dense nhận $1/61+1/63\approx0{,}0323$; đoạn chỉ đứng thứ nhất ở một nhánh nhận $1/61\approx0{,}0164$. Đây là ví dụ về công thức, không phải số đo thực nghiệm. RRF kết hợp vị trí xếp hạng mà không yêu cầu BM25 và dense cùng thang điểm; nếu một nhánh không chứa ứng viên, nhánh đó không đóng góp. Trong pipeline, RRF dùng tạo tập ứng viên chung (shortlist), sau đó heuristic tính lại thứ tự. Điểm RRF và điểm cuối là hai đại lượng khác nhau, đều không phải xác suất đúng pháp lý.
 
-Reranking là bước xếp hạng lại tập ứng viên đã thu hẹp. Hệ thống mặc định dùng heuristic, tức các quy tắc kết hợp điểm dense/BM25 đã chuẩn hóa với độ phủ từ khóa, cụm từ, tiêu đề và loại câu hỏi. Xếp hạng theo Điều tiếp tục gom các chunk cùng căn cứ để tránh chỉ nhìn một mảnh riêng lẻ. Hai bước có vai trò khác: heuristic đánh giá mức phù hợp của chunk, còn mức Điều khai thác sự hỗ trợ của nhiều chunk và tiêu đề chung.
+Khi đồng điểm RRF, hiện thực dùng điểm gốc lớn nhất để phân xử; quy tắc phụ này có thể chịu ảnh hưởng thang đo và chưa được đánh giá riêng. RRF tạo danh sách ứng viên cho bước xếp hạng lại, không phải điểm cuối. Khi chỉ dùng BM25 hoặc Dense thì không cần hợp nhất hai danh sách.
 
-Cross-encoder và late interaction là các hướng xếp hạng lại neural có thể sử dụng trong nghiên cứu tiếp theo; các phép đo chính của nhóm dùng heuristic. Báo cáo không đánh giá hiệu quả của reranker neural.
+\subsection{Xếp hạng lại và lựa chọn bằng chứng}
+
+Xếp hạng lại (reranking) sắp xếp lại tập ứng viên nhằm ưu tiên đoạn phù hợp với câu hỏi. Nhóm dùng hàm điểm heuristic kết hợp tuyến tính các đặc trưng: \mbox{\(s_h(q,d)=\sum_{j=1}^{m_h}w_j f_j(q,d)\)}. Trong đó, $q$ là truy vấn, $d$ là đoạn ứng viên, $m_h$ là số đặc trưng, $f_j(q,d)$ là giá trị đặc trưng thứ $j$ và $w_j$ là trọng số tương ứng. Các đặc trưng gồm điểm dense và BM25 chuẩn hóa trên tập ứng viên, độ phủ từ khóa, khớp cụm từ, tiêu đề, loại câu hỏi, định ngữ và số Điều. Chẳng hạn, đoạn có điểm truy hồi cao nhưng tiêu đề không phù hợp hành vi được hỏi có thể xếp sau đoạn phù hợp hơn. Trọng số do nhóm chọn thủ công; điểm tổng hợp không phải xác suất. Mục~3.3 trình bày cách chuẩn hóa, đặc trưng và hệ số cụ thể.
+
+Xếp hạng theo Điều gom các chunk theo cặp (văn bản, Điều), tổng hợp điểm và tín hiệu tiêu đề chung để đánh giá căn cứ ở mức Điều. Công thức được trình bày tại Mục~3.3. Xếp hạng theo Điều đổi thứ tự căn cứ, còn mở rộng parent bổ sung ngữ cảnh. Hai bước có thể giúp giữ đủ điều kiện của quy định nhưng cũng có thể đưa thêm nội dung không liên quan.
+
+Cross-encoder và late interaction là các hướng xếp hạng lại bằng mô hình neural; thực nghiệm chính sử dụng heuristic, không đánh giá hai phương án này.
+
+\section{Hỏi đáp theo cách tiếp cận RAG}
+\subsection{Nguyên lý và mô hình RAG gốc}
+
+RAG kết hợp truy hồi tài liệu ngoài với quá trình tạo câu trả lời. Lewis và cộng sự xây dựng mô hình có bộ truy hồi DPR và bộ sinh BART, coi tài liệu truy hồi là biến ẩn~\cite{lewis2020rag}. Trong RAG-Sequence, một cách viết xác suất đầu ra là:
+\begin{equation}
+p(y\mid x)\approx\sum_{z\in R_k(x)}p_\eta(z\mid x)
+\prod_{i=1}^{T}p_\theta(y_i\mid x,z,y_{<i}).
+\label{eq:rag}
+\end{equation}
+$x$ là đầu vào, $y$ là chuỗi gồm $T$ token đầu ra, $z$ là đoạn tài liệu; $\eta$ và $\theta$ lần lượt là tham số truy hồi và sinh. RAG-Sequence lấy cùng một đoạn để điều kiện hóa toàn chuỗi ở mỗi hạng của tổng. RAG-Token lấy tổng theo đoạn tại từng vị trí token. Công trình gốc fine-tune bộ mã hóa câu hỏi và bộ sinh, giữ bộ mã hóa tài liệu cùng chỉ mục cố định trong thiết lập được mô tả.
+
+Công thức thể hiện hai quá trình: bộ truy hồi ước lượng mức phù hợp của đoạn $z$ đối với đầu vào, còn bộ sinh dự đoán lần lượt token tiếp theo dựa trên câu hỏi, đoạn tài liệu và các token đã sinh. Tổng theo các đoạn truy hồi kết hợp đóng góp của nhiều khả năng chọn tài liệu.
+
+\subsection{Trả lời trích xuất và trả lời sinh}
+
+Trong RAG-Sequence gốc, xác suất truy hồi và xác suất sinh tham gia mô hình xác suất được huấn luyện. Pipeline của đồ án không tối ưu hàm ở \eqref{eq:rag}: BM25, cosine, RRF và heuristic tạo thứ tự ứng viên, không phải phân phối xác suất $p_\eta$. Nhánh extractive chọn câu trực tiếp từ căn cứ, còn nhánh LLM dùng ngữ cảnh ngoài mô hình làm đầu vào. Vì vậy, đồ án vận dụng nguyên lý retrieval-augmented QA, không tái hiện toàn bộ kiến trúc DPR/BART và quá trình huấn luyện của Lewis và cộng sự. Hai tuyến cần đánh giá riêng.
+
+Trả lời trích xuất (extractive QA) lựa chọn câu hoặc đoạn trực tiếp từ tài liệu. Ưu điểm là không cần mô hình sinh và dễ đối chiếu nguyên văn; nhược điểm là có thể dài, thiếu điều kiện hoặc chọn sai mảnh thông tin. Trả lời sinh (generative QA) dùng LLM tạo chuỗi đầu ra mới từ câu hỏi và ngữ cảnh đã chọn. LLM có thể kết hợp thông tin và diễn đạt tự nhiên nhưng cũng có thể đưa ra phát biểu không được nguồn hỗ trợ. Đồ án dùng Qwen2.5 14B qua Ollama trong thực nghiệm~\cite{ollamaQwen25}, không huấn luyện lại mô hình. Prompt giới hạn nguồn; kiểm tra phát biểu và cơ chế quay về trích xuất (fallback) giảm một số lỗi cấu trúc, không thay thế kiểm chứng ngữ nghĩa. Các thông số thực nghiệm nằm ở Bảng~\ref{tab:config}.
+
+Ở nhánh sinh, nếu $E$ là ngữ cảnh đã đóng gói, xác suất chuỗi đầu ra tự hồi quy có dạng:
+\begin{equation}
+p_\theta(y\mid q,E)=\prod_{i=1}^{T}p_\theta(y_i\mid q,E,y_{<i}).
+\end{equation}
+Ngữ cảnh là điều kiện dự đoán token tiếp theo, không phải ràng buộc logic bảo đảm tính đúng pháp lý.
+
+Corpus và chỉ mục là bộ nhớ ngoài có thể cập nhật mà không bắt buộc huấn luyện lại LLM. Đổi lại, mọi thay đổi văn bản cần đồng bộ chunk, vector và metadata. Một citation chứa đúng URL hoặc số Điều mới chỉ hợp lệ về định danh; để đánh giá mức hỗ trợ nội dung còn cần đọc phát biểu và nguồn cùng nhau. Nhóm vì thế đánh giá riêng truy hồi, citation và độ bao phủ thông tin, thay vì lấy tính trôi chảy làm tiêu chí duy nhất.
 
 \section{Nghiên cứu liên quan và định hướng vận dụng}
 
-Ba nguồn nền tảng cung cấp những mức kiến thức khác nhau, được tóm tắt ở Bảng~\ref{tab:related}. Giáo trình IR giúp xây dựng nguyên lý chỉ mục và quy trình đánh giá. Lewis và cộng sự cung cấp cách tổ chức bộ nhớ ngoài với trả lời. Nghiên cứu truy hồi pháp luật tiếng Việt đặt trọng tâm vào thiếu dữ liệu gán nhãn và học biểu diễn phù hợp miền.
+Bảng~\ref{tab:related} đối chiếu ba công trình nền tảng với phạm vi vận dụng của đồ án.
 
 Pham Tien Son và cộng sự sử dụng Llama 3 70B để sinh truy vấn, lọc chất lượng và thu được 507.152 câu hỏi tổng hợp. Các tác giả khai thác tiền huấn luyện theo hướng Query-as-Context, fine-tune với hard negatives và đánh giá trên các benchmark, trong đó TVPL có 10.000 câu test~\cite{pham2024synthetic}. Đó là đóng góp và quy mô thực nghiệm của bài nghiên cứu, không phải bộ dữ liệu nhóm đã tự tạo.
 
@@ -103,6 +157,6 @@ Pham Tien Son và cộng sự~\cite{pham2024synthetic} & Truy vấn tổng hợp
 \end{table}
 \FloatBarrier
 
-Trong đồ án, truy vấn tổng hợp bằng mẫu quy tắc và script fine-tune chỉ là khả năng mở rộng, không có trong cấu hình kết quả chính. Nhóm không dùng số liệu benchmark của nghiên cứu để so trực tiếp với bộ tự xây dựng, bởi khác câu hỏi, corpus và quy trình đánh giá. Cách tiếp cận phù hợp phạm vi học phần là xây pipeline có thể quan sát, đo từng tầng và thảo luận trung thực điều kiện mà hệ thống còn trả lời sai.
+Truy vấn tổng hợp và tinh chỉnh mô hình là hướng mở rộng, chưa dùng trong cấu hình đánh giá chính. Không so trực tiếp số liệu benchmark của công trình với bộ nội bộ do khác dữ liệu và quy trình đánh giá.
 
-Các tài liệu trên giải quyết những tầng khác nhau: IR đưa thước đo xếp hạng, RAG kết hợp nguồn ngoài mô hình, nghiên cứu truy hồi pháp luật tiếng Việt tập trung vào biểu diễn và dữ liệu huấn luyện. Đồ án không sử dụng benchmark hoặc 507.152 truy vấn tổng hợp của công trình pháp luật như dữ liệu tự xây dựng. Corpus nhỏ và yêu cầu tra cứu theo văn bản--Điều, phiên bản, điều kiện và ngoại lệ đặt ra vấn đề khác với chỉ tìm tài liệu gần nghĩa. Vì vậy, báo cáo đo truy hồi, câu trả lời và hành vi riêng. Việc kiểm thử phiên bản, nhãn mệnh đề và làm rõ thiếu dữ kiện còn là khoảng trống của hệ thống hiện tại; không nhận đây là đóng góp thuật toán mới đã được xác nhận.
+Nhóm chọn truy hồi lai, giữ cấu trúc Điều/Khoản và so sánh hai đường trả lời về chất lượng, chi phí. Những lựa chọn này tạo cơ sở cho Chương~\ref{chap:design}.

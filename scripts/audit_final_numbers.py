@@ -76,7 +76,7 @@ for name,label in [('questions','Dev'),('robustness','Robustness'),('demo_questi
         a=calculated[v,name]['averages'];table_row('generation.tex',[label,title,*[fmt(a[k]) for k in ['citation_precision','citation_recall','citation_f1','joint_strict']]])
 for name,label in zip(sets,['Dev','Robustness','Ngoài miền khó','Mơ hồ','Demo']):
     a=calculated['llm',name];table_row('llm-usage.tex',[label,a['n'],a['calls'],a['used'],a['fallback'],a['n']-a['calls']])
-for name,label,beh,title in [('questions','Dev','refuse','Không khẳng định'),('ood_hard','Ngoài miền khó','refuse','Không khẳng định'),('robustness','Robustness','answer','Trả lời + đủ cụm'),('ambiguous','Mơ hồ','clarify','Không khẳng định'),('demo_questions','Demo','answer','Trả lời + đủ cụm'),('demo_questions','Demo','refuse','Không khẳng định'),('demo_questions','Demo','clarify','Không khẳng định')]:
+for name,label,beh,title in [('questions','Dev','refuse','Không khẳng định'),('ood_hard','Ngoài miền khó','refuse','Không khẳng định'),('robustness','Robustness','answer','Trả lời + đủ cụm'),('ambiguous','Mơ hồ','clarify','Không khẳng định'),('demo_questions','Demo (answer)','answer','Trả lời + đủ cụm'),('demo_questions','Demo (refuse)','refuse','Không khẳng định'),('demo_questions','Demo (clarify)','clarify','Không khẳng định')]:
     cells=[calculated[v,name]['behaviors'][beh] for v in ['hybrid','llm']]
     table_row('behavior.tex',[label,title,*[f'{sum(a)}/{len(a)}' for a in cells]])
 candidate=read(E/'candidate-rebuilt.json')

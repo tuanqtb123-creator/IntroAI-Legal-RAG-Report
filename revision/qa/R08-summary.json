@@ -1,0 +1,54 @@
+{
+  "package": "R08",
+  "status": "BUILT_LOCAL_NOT_PUSHED",
+  "base_sha": "71fda1e0e5cc1f78f2591a238aa4ef8945c65299",
+  "commit_message": "docs(report): R08 official XeLaTeX build",
+  "commands": [
+    {"command": "python scripts/package_verify.py --out build-r08-final", "exit_code": 0},
+    {"command": "pdfinfo report.pdf", "exit_code": 0},
+    {"command": "pdffonts report.pdf", "exit_code": 0},
+    {"command": "pdftoppm -r 150 -png report.pdf build-r08-final/page", "exit_code": 0}
+  ],
+  "compile": {
+    "source_xelatex_bibtex_exit_codes": [0, 0, 0, 0],
+    "zip_xelatex_bibtex_exit_codes": [0, 0, 0, 0],
+    "release_fonts_verified": true,
+    "embedded_text_fonts": ["TeXGyreTermes", "TeXGyreHeros", "LMMono10"],
+    "source_and_zip_pdf_text_identical": true,
+    "overfull_boxes": 0,
+    "underfull_boxes": 0,
+    "undefined_citations_refs": 0,
+    "missing_glyphs": 0
+  },
+  "pdf": {
+    "total_pages": 53,
+    "main_content_pages": 48,
+    "appendix_pages": 0,
+    "chapters": 4,
+    "numbered_figures": 7,
+    "numbered_tables": 21,
+    "references": 9,
+    "printed_page_numbers": "1-52 on physical pages 2-53",
+    "sha256": "0f358aee290595c8dc67418263693db78e6dbf8dc942f69814727e65a3e5f044"
+  },
+  "zip": {
+    "independent_extraction_build": "passed",
+    "sha256": "c37150f19dc3c07972cde05226d50b1421fe7b41a78474dce431598ec9db975b"
+  },
+  "navigation": {
+    "bookmarks": 34,
+    "internal_links": 85,
+    "external_https_links": 24,
+    "page_numbering_continuous": true
+  },
+  "visual_audit": {
+    "contact_sheet_physical_pages": "1-53",
+    "full_size_physical_pages": [8, 16, 27, 32, 38, 41, 44, 47, 53],
+    "issues": []
+  },
+  "warnings": ["Python fitz API deprecation warning; build unaffected"],
+  "direct_overleaf_test": false,
+  "academic_source_changed": false,
+  "benchmark_or_generator_rerun": false,
+  "changed_files": ["report.pdf", "report-overleaf.zip", "README.md", "FINAL_QA.md", "revision/PROGRESS.md", "revision/checkpoints/R08.md", "revision/qa/R08-summary.json"]
+}

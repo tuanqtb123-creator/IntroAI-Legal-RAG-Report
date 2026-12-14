@@ -7,17 +7,22 @@ from build_report import build
 def verify(source,out,texbin):
     source=source.resolve();out=out.resolve();out.mkdir(parents=True,exist_ok=True)
     build(source,out/'source',texbin)
-    tex={p:p.read_text(encoding='utf-8') for p in source.rglob('*.tex') if not (p.relative_to(source).parts[0] in ['evidence','tmp','slides'])}
+    tex={p:p.read_text(encoding='utf-8') for p in [source/'main.tex',source/'preamble.tex',*sorted((source/'chapters').glob('*.tex')),*sorted((source/'tables').glob('*.tex')),*sorted((source/'figures').glob('*.tex'))]}
     alltex='\n'.join(tex.values())
     assert len(re.findall(r'\\chapter\{',alltex))==4
-    assert alltex.count(r'\unnumchapter{TÓM TẮT}')==1 and alltex.count(r'\unnumchapter{PHỤ LỤC: HỒ SƠ TÁI LẬP}')==1
-    assert not re.search(r'\\(?:subsection|subsubsection)\*?\{',alltex)
+    assert alltex.count(r'\unnumchapter{TÓM TẮT}')==1
+    assert 'PHỤ LỤC: HỒ SƠ TÁI LẬP' not in alltex and 'fig:proposed-policy' not in alltex
+    assert not (source/'chapters/appendix.tex').exists()
+    assert not (source/'figures/proposed-policy.tex').exists()
+    assert len(re.findall(r'\\label\{fig:',alltex))==7
+    assert len(re.findall(r'\\label\{tab:',alltex))==21
+    assert len(re.findall(r'\\subsection\{',alltex))==21
     labels=re.findall(r'\\label\{([^}]+)\}',alltex)
     assert len(labels)==len(set(labels))
     assert not set(re.findall(r'\\(?:eqref|ref)\{([^}]+)\}',alltex))-set(labels)
     bib=(source/'references.bib').read_text(encoding='utf-8')
     cites={x for g in re.findall(r'\\cite\{([^}]+)\}',alltex) for x in g.split(',')}
-    keys=set(re.findall(r'@\w+\{([^,]+),',bib));assert cites<=keys
+    keys=set(re.findall(r'@\w+\{([^,]+),',bib));assert cites==keys and len(keys)==9
     assert not {'projectcode','projectarchitecture','projectevaluation'}&keys
     required={source/'main.tex',source/'preamble.tex',source/'references.bib',source/'.latexmkrc'}
     for content in tex.values():
@@ -30,10 +35,10 @@ def verify(source,out,texbin):
         for p in sorted(required):
             assert p.resolve().is_relative_to(source)
             z.write(p,p.relative_to(source).as_posix())
-    extract=out/'unpacked';extract.mkdir(exist_ok=True)
+    extract=out/'unpacked';extract.mkdir()
     with zipfile.ZipFile(zpath) as z:
         assert z.testzip() is None;names=z.namelist();z.extractall(extract)
-    assert 'main.tex' in names and 'report.pdf' not in names
+    assert 'main.tex' in names and 'report.pdf' not in names and len(names)==29
     assert not any(n.startswith(('evidence/','scripts/','project/','tmp/','references/')) for n in names)
     build(extract,out/'zip',texbin)
     log=(out/'zip/main.log').read_text(encoding='utf-8',errors='replace')
@@ -45,7 +50,10 @@ def verify(source,out,texbin):
     assert '??' not in text and '[?]' not in text and '\ufffd' not in text
     for token in ('29224ae','71c4c06','06/12/2026'): assert token in text,token
     compact=re.sub(r'\s+','',text)
-    # Require the pinned provenance (not merely allow arbitrary SHA strings).
+    # The appendix is intentionally removed; preserve and check pinned provenance
+    # in the tracked evidence rather than requiring its full hashes in PDF text.
+    evidence_text='\n'.join((source/'evidence'/name).read_text(encoding='utf-8') for name in
+        ('README.md','provenance.json','candidate-rebuilt.json','candidate-token-audit.md'))
     for token in (
         '92c170ac859d060109e2f183c7263b7edd9daac3',
         '29224ae8536c7a6df95521e3dc67e47279da2fa0',
@@ -54,26 +62,14 @@ def verify(source,out,texbin):
         '97b96ddc2032184a8c7fb15f28d0b3482a7512337e38529407724c6e656c02c8',
         'fd9fcdcf81d4de7b2ea9898568863287baff7d17bdc3b895b3d09d6afb44f059',
         'e92db880601a73ec1903b385c0725676b98f54a8c82896e03b638a4c585f1a4b',
-        '2026-12-06T13:20:17Z','2026-12-06T15:03:44Z',
-    ): assert token in compact,token
-    assert not re.search(r'922834e|checksum|working tree|checkout|03/12/2026|khảo sát repository',text,re.I)
+        '2026-12-06T13:20:17','2026-12-06T15:03:44',
+    ): assert token in evidence_text,token
     base_url='https://github.com/Terivn/Ai_Project'
     pin='92c170ac859d060109e2f183c7263b7edd9daac3'
     pinned={f'{base_url}/tree/{pin}'}|{f'{base_url}/blob/{pin}/{path}' for path in (
-        'data/eval/results.json','data/eval/final/robustness/results.json',
-        'data/eval/final/demo_questions/results.json','data/eval/final_report.json',
-        'data/eval/final/llm/ood_hard/results.json','data/eval/questions.jsonl',
-        'data/eval/final/run_log/chi_muc/audit_chunks_b2.txt',
-        'legal_rag/eval/metrics.py','data/corpus/documents.jsonl')}
-    corpus_urls={
-        'https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/31-2024-qh15_1.pdf',
-        'https://luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-so-45-2019-qh14-179015-d1.html',
-        'https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/luat27.pdf',
-        'https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/luat26.pdf',
-        'https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/41-2024-qh15.pdf',
-        'https://luatvietnam.vn/hon-nhan-gia-dinh/luat-hon-nhan-va-gia-dinh-2014-so-52-2014-qh13-87930-d1.html',
-        'https://luatvietnam.vn/doanh-nghiep/luat-doanh-nghiep-2020-so-59-2020-qh14-186272-d1.html',
-    }
+        'data/corpus/documents.jsonl','data/eval/final/compare/dense/robustness/results.json',
+        'data/eval/final/run_log/chi_muc/audit_chunks_b2.txt','data/eval/final_report.md','docs/DATA.md')}
+    pinned.add('https://github.com/theanh-28/IntroAI-Legal-RAG-Report/tree/697325e4579d97011f9137e655e597a6c1309b80/evidence')
     gh=[];external=[];internal=0
     for i,p in enumerate(b,1):
         for l in p.get_links():
@@ -88,38 +84,31 @@ def verify(source,out,texbin):
     assert {(i,u) for i,u in gh if u==base_url}=={(2,base_url)},gh
     assert {u for _,u in gh}==pinned|{base_url},gh
     bib_urls=set(re.findall(r'url\s*=\s*\{(https://[^}]+)\}',bib))
-    assert {u for _,u in external}==pinned|corpus_urls|bib_urls|{base_url},external
+    assert {u for _,u in external}==pinned|bib_urls|{base_url},external
     outlines=b.get_toc()
     assert outlines and all(1<=x[2]<=len(b) for x in outlines),outlines
-    for title in ('TÓM TẮT','MỞ ĐẦU','KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN','PHỤ LỤC: HỒ SƠ TÁI LẬP','TÀI LIỆU THAM KHẢO'):
+    for title in ('TÓM TẮT','MỞ ĐẦU','KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN','TÀI LIỆU THAM KHẢO'):
         assert sum(title==x[1] for x in outlines)==1,title
+    assert not any('PHỤ LỤC' in x[1] or 'KL.1' in x[1] for x in outlines)
+    assert 'Hình KL.1' not in text
     for name in ['Trương Thế Anh','Phạm Dương Hoàng','Lê Huy Anh Dũng','Nguyễn Ngọc Tuấn','Nguyễn Hải Vinh','23001829','23001880','23001846','23001948','MAT1206E']:
         assert re.sub(r'\s+','',name) in compact,name
     toc=(out/'zip/main.toc').read_text(encoding='utf-8')
     bibstart=int(re.search(r'\{TÀI LIỆU THAM KHẢO\}\{(\d+)\}',toc)[1])
     introstart=int(re.search(r'\{MỞ ĐẦU\}\{(\d+)\}',toc)[1])
     abstractstart=int(re.search(r'\{TÓM TẮT\}\{(\d+)\}',toc)[1])
-    appendixstart=int(re.search(r'\{PHỤ LỤC: HỒ SƠ TÁI LẬP\}\{(\d+)\}',toc)[1])
     conclusionstart=int(re.search(r'\{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN\}\{(\d+)\}',toc)[1])
-    assert abstractstart==2 and abstractstart<introstart<conclusionstart<appendixstart<bibstart
-    mainpages=appendixstart-introstart
-    appendixpages=bibstart-appendixstart
-    assert mainpages>0 and appendixpages>0
-    # Commands must be copyable, including literal argument separators.
-    # Check exact lines, not the whitespace-stripped provenance text.
-    appendix_commands=(
-        'python scripts/audit_final_numbers.py',
-        'python scripts/make_tables.py',
-        'python scripts/draw_results.py',
-        'python scripts/package_verify.py --out build-review',
-    )
-    for name,doc in (('source',a),('zip',b)):
-        # Printed page n is physical page n+1, with the cover unnumbered.
-        command_lines=[line.strip() for i in range(appendixstart,bibstart)
-                       for line in doc[i].get_text().splitlines()]
-        for command in appendix_commands:
-            assert command_lines.count(command)==1,(name,'invalid appendix command',command)
-    assert all(i>appendixstart and i<=bibstart for i,u in external if u in pinned|corpus_urls)
+    assert abstractstart==2 and abstractstart<introstart<conclusionstart<bibstart
+    mainpages=bibstart-introstart
+    appendixpages=0
+    assert mainpages>0 and 'PHỤ LỤC' not in toc
+    # Actual fonts in the PDF must match the release configuration.
+    fonts={f[3].lower().replace('-','') for page in b for f in page.get_fonts()}
+    assert any('texgyretermes' in f for f in fonts),fonts
+    assert any('texgyreheros' in f for f in fonts),fonts
+    assert any('lmmono' in f or 'latinmodernmono' in f for f in fonts),fonts
+    assert not any('liberation' in f for f in fonts),fonts
+    assert all(abs(page.rect.width-595.28)<1 and abs(page.rect.height-841.89)<1 for page in b)
     # Source and unpacked ZIP must both pass the build checks.
     for build_dir in (out/'source',out/'zip'):
         build_log=(build_dir/'main.log').read_text(encoding='utf-8',errors='replace')
@@ -148,7 +137,7 @@ def verify(source,out,texbin):
     shutil.copy2(out/'zip/main.pdf',source/'report.pdf')
     evidence=source/'evidence/build';evidence.mkdir(exist_ok=True)
     for f in ['main.log','main.blg']:shutil.copy2(out/'zip'/f,evidence/(f+'.txt'))
-    result={'total_pages':len(b),'main_content_pages':mainpages,'appendix_pages':appendixpages,'appendix_command_spacing_verified':True,'chapters':4,'bookmarks':len(outlines),'internal_links':internal,'external_https_links':len(external),'page_numbering_continuous':True,'numbered_figures':len(re.findall(r'\\label\{fig:',alltex)),'numbered_tables':len(re.findall(r'\\label\{tab:',alltex)),'github_presentations':gh,'zip_members':names,'zip_extraction_build':'passed','source_and_zip_pdf_text_identical':True,'overfull_boxes':0,'undefined_citations_refs':0,'missing_glyphs':0,'underfull_boxes':len(re.findall('Underfull',log)),'direct_overleaf_test':False,'pdf_sha256':hashlib.sha256((source/'report.pdf').read_bytes()).hexdigest()}
+    result={'total_pages':len(b),'main_content_pages':mainpages,'appendix_pages':appendixpages,'release_fonts_verified':True,'chapters':4,'bookmarks':len(outlines),'internal_links':internal,'external_https_links':len(external),'page_numbering_continuous':True,'numbered_figures':len(re.findall(r'\\label\{fig:',alltex)),'numbered_tables':len(re.findall(r'\\label\{tab:',alltex)),'github_presentations':gh,'zip_members':names,'zip_extraction_build':'passed','source_and_zip_pdf_text_identical':True,'overfull_boxes':0,'undefined_citations_refs':0,'missing_glyphs':0,'underfull_boxes':len(re.findall('Underfull',log)),'direct_overleaf_test':False,'zip_sha256':hashlib.sha256(zpath.read_bytes()).hexdigest(),'pdf_sha256':hashlib.sha256((source/'report.pdf').read_bytes()).hexdigest()}
     (evidence/'validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':

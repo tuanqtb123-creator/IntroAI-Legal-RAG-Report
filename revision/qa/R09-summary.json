@@ -1,0 +1,49 @@
+{
+  "package": "R09",
+  "status": "BUILD_VERIFIED_RELEASE_COMMIT",
+  "source_sha": "4a86cc256ba3e20a45a39053caddf190a19053d3",
+  "previous_release_sha": "8175c0db765e81e8ab0490624f10be56f4c468dc",
+  "commit_message": "docs(report): R09 official XeLaTeX release",
+  "commands": [
+    {"command": "python scripts/package_verify.py --out build-r09-final", "exit_code": 0},
+    {"command": "pdfinfo report.pdf", "exit_code": 0},
+    {"command": "pdffonts report.pdf", "exit_code": 0},
+    {"command": "pdftoppm -r 150 -png report.pdf build-r09-final/page", "exit_code": 0}
+  ],
+  "compile": {
+    "source_xelatex_bibtex_exit_codes": [0, 0, 0, 0],
+    "zip_xelatex_bibtex_exit_codes": [0, 0, 0, 0],
+    "zip_extraction_build": "passed",
+    "source_and_zip_pdf_text_identical": true,
+    "release_fonts_verified": true,
+    "embedded_text_fonts": ["TeXGyreTermes", "TeXGyreHeros", "LMMono10"],
+    "overfull_boxes": 0,
+    "underfull_boxes": 0,
+    "undefined_citations_refs": 0,
+    "missing_glyphs": 0
+  },
+  "pdf": {
+    "total_pages": 53,
+    "main_content_pages": 48,
+    "appendix_pages": 0,
+    "chapters": 4,
+    "numbered_figures": 7,
+    "numbered_tables": 21,
+    "printed_page_numbers": "1-52 on physical pages 2-53",
+    "sha256": "6383dc27182835e7b083380c91f0a8efd46d1cee581e246ee8d75e4264783342"
+  },
+  "zip": {"sha256": "4c56b68f6d015c0e99ddc6f5397c431bf8c3c2318ec83590398e359054e10439"},
+  "navigation": {"bookmarks": 34, "internal_links": 87, "external_https_links": 24, "page_numbering_continuous": true},
+  "visual_audit": {
+    "contact_sheet_physical_pages": "1-53",
+    "full_size_physical_pages": [14, 15, 16, 17, 35, 36, 37],
+    "requirements_table": {"physical_page": 15, "columns": 3, "content_rows": 8, "caption": "Yêu cầu thiết kế và tiêu chí kiểm tra", "clipped_or_overflowing": false},
+    "r08_to_r09_changed_render_pages": [4, 14, 15, 16, 17, 18, 19, 20, 21, 35, 36, 37],
+    "issues": []
+  },
+  "warnings": ["Python fitz API deprecation warning; build unaffected"],
+  "direct_overleaf_test": false,
+  "benchmark_or_generator_rerun": false,
+  "academic_source_changed_during_build": false,
+  "changed_files": ["report.pdf", "report-overleaf.zip", "README.md", "FINAL_QA.md", "revision/PROGRESS.md", "revision/checkpoints/R09.md", "revision/qa/R09-summary.json"]
+}
