@@ -6,9 +6,9 @@
   "commands": [
     {"command": "python scripts/audit_final_numbers.py", "exit_code": 0},
     {"command": "python scripts/make_tables.py", "exit_code": 0, "unexpected_content_diff": false},
-    {"command": "python scripts/package_verify.py --out C:/Users/AnhTruong/AppData/Local/Temp/IntroAI-Legal-RAG-Report-R01-FIX-build", "exit_code": 0},
+    {"command": "python scripts/package_verify.py --out <BUILD_DIR>", "exit_code": 0},
     {"command": "pdfinfo report.pdf", "exit_code": 0},
-    {"command": "pdftoppm -r 150 -png report.pdf C:/Users/AnhTruong/AppData/Local/Temp/IntroAI-Legal-RAG-Report-R01-FIX-build/page", "exit_code": 0}
+    {"command": "pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page", "exit_code": 0}
   ],
   "pages_total": 37,
   "pages_main_content": 33,
