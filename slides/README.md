@@ -1,13 +1,13 @@
-# Legal-RAG — 25 slide Beamer nhóm 16
+# Legal-RAG — 26 slide Beamer nhóm 16
 
 Nguồn **XeLaTeX Beamer**, tỷ lệ **4:3**, theo phong cách PDF mẫu: thanh tiêu đề
-xanh tím, nền trắng, block bo góc có bóng nhẹ và footer ba vùng `n / 25`.
+xanh tím, nền trắng, block bo góc có bóng nhẹ và footer ba vùng `n / 26`.
 Nội dung khoảng **20 phút** (linh hoạt 19–21). Demo 5–7 phút do người trình
 bày tự bố trí ngoài bộ slide; không có slide hoặc tài liệu kịch bản demo.
 
 ## Sản phẩm
 
-- `Legal_RAG_Presentation.pdf`: 21 slide đã có và bốn trang giới thiệu chương riêng.
+- `Legal_RAG_Presentation.pdf`: 26 trang, có mục lục bốn chương ở slide 2 và bốn trang giới thiệu chương riêng.
 - `Legal_RAG_Slides_Overleaf.zip`: mã nguồn có thể biên dịch độc lập.
 - `SPEAKER_NOTES.md`: lời trình bày từng slide, ngân sách 19/20/21 phút.
 - `Q_AND_A.md`: 10 câu phản biện và gợi ý trả lời.
@@ -24,7 +24,7 @@ Văn bản, công thức, bảng, sơ đồ và biểu đồ đều chỉnh sử
 ## Bản rút gọn
 
 Bìa bỏ trường, lớp, môn học và học kỳ; giữ tên đề tài, nhóm/thành viên,
-giảng viên và địa điểm/tháng. Mục lục riêng được bỏ. Các phần bối cảnh–mục
+giảng viên và địa điểm/tháng. Mục lục bốn chương được bổ sung ở slide 2. Các phần bối cảnh–mục
 tiêu, RRF–ví dụ, chunking–parent và pipeline–chọn căn cứ được gộp có kiểm
 soát. Các slide kết quả giữ riêng để biểu đồ vẫn lớn và đọc được.
 `data/storyboard.json` lưu ánh xạ slide cũ/mới và thời lượng. Bốn biểu đồ,
@@ -32,7 +32,7 @@ dữ liệu thực nghiệm và các giới hạn được giữ nguyên.
 
 ## Biên dịch
 
-Bốn chương có trang giới thiệu riêng tại slide **2, 8, 13, 16**, nền trắng, chữ xanh đậm căn giữa theo mẫu. Không có thanh tiêu đề/footer ở các trang này. Các slide nội dung bỏ tiền tố 1–4, không đánh số 1.1/1.2. Bìa bỏ dòng “Legal-RAG – Nhóm 16”. Các trang còn lại giữ theme và footer n / 25.
+Bốn chương có trang giới thiệu riêng tại slide **3, 9, 14, 17**, nền trắng, chữ xanh đậm căn giữa theo mẫu. Không có thanh tiêu đề/footer ở các trang này. Các slide nội dung bỏ tiền tố 1–4, không đánh số 1.1/1.2. Bìa bỏ dòng “Legal-RAG – Nhóm 16”. Các trang còn lại giữ theme và footer n / 26.
 
 Trong thư mục chứa `main.tex`, chạy:
 

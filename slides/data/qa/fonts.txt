@@ -1,16 +1,16 @@
 name                                 type              encoding         emb sub uni object ID
 ------------------------------------ ----------------- ---------------- --- --- --- ---------
-ZMJFHO+TeXGyreHeros-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     49  0
-ESNGKW+TeXGyreHeros-Bold-Identity-H  CID Type 0C       Identity-H       yes yes yes     54  0
-YBCQSA+LMMathSymbols10-Regular       Type 1C           Custom           yes yes yes     91  0
-AGOSCU+LMMathItalic10-Regular        Type 1C           Custom           yes yes yes    118  0
-VHCSEO+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    119  0
-QPBKJC+LMMathExtension10-Regular     Type 1C           Custom           yes yes yes    120  0
-XWGUAC+LMMathItalic8-Regular         Type 1C           Custom           yes yes yes    121  0
-VPZDRQ+LMMathSymbols8-Regular        Type 1C           Custom           yes yes yes    122  0
-COQJEL+LMRoman8-Regular              Type 1C           WinAnsi          yes yes yes    123  0
-GMBWBJ+LMRoman7-Regular              Type 1C           WinAnsi          yes yes yes    124  0
-YPSHMN+LMRoman10-Bold                Type 1C           WinAnsi          yes yes yes    138  0
-LZJEKZ+LMMathItalic7-Regular         Type 1C           Custom           yes yes yes    152  0
-ABJHKD+LMMathSymbols7-Regular        Type 1C           Custom           yes yes yes    153  0
-KMGGVJ+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    193  0
+BZJOYZ+TeXGyreHeros-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     49  0
+DBLCML+TeXGyreHeros-Bold-Identity-H  CID Type 0C       Identity-H       yes yes yes     57  0
+TQWBUH+LMMathSymbols10-Regular       Type 1C           Custom           yes yes yes     94  0
+EACSOZ+LMMathItalic10-Regular        Type 1C           Custom           yes yes yes    121  0
+LNSUIL+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    122  0
+OPHBAK+LMMathExtension10-Regular     Type 1C           Custom           yes yes yes    123  0
+LQSAVG+LMMathItalic8-Regular         Type 1C           Custom           yes yes yes    124  0
+JYFKHU+LMMathSymbols8-Regular        Type 1C           Custom           yes yes yes    125  0
+QQYCUI+LMRoman8-Regular              Type 1C           WinAnsi          yes yes yes    126  0
+YVOYNZ+LMRoman7-Regular              Type 1C           WinAnsi          yes yes yes    127  0
+PLVKKD+LMRoman10-Bold                Type 1C           WinAnsi          yes yes yes    141  0
+QYHFCS+LMMathItalic7-Regular         Type 1C           Custom           yes yes yes    155  0
+VWVQRM+LMMathSymbols7-Regular        Type 1C           Custom           yes yes yes    156  0
+WLTOVP+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    196  0

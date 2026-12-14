@@ -1,5 +1,5 @@
 {
-  "pages": 25,
+  "pages": 26,
   "aspect": "4:3",
   "cover_school_class_course_removed": true,
   "overfull": 0,
@@ -59,14 +59,14 @@
   "compiler": "XeLaTeX, TeX Live 2026 workspace portable",
   "fonts_embedded": true,
   "direct_overleaf_test": false,
-  "pdf_sha256": "f87ba3936aca53f0e48441e123c50c9329078f78b805327d40f1e9c1704f855f",
-  "zip_sha256": "3a4ef1a7085ba4afeaaae192a06b7aec3bb2660ce83af9a1fb4689b393e28b30",
+  "pdf_sha256": "f6a663aec3dc602551f4e2f6cf728eb838b13be286367216021239e12d88cf02",
+  "zip_sha256": "5f167b4f9ee6beca23b12123fa1caffcb66b42ccd653de1a2db3ca5cb76250fe",
   "major_sections": 4,
   "chapter_divider_slides": [
-    2,
-    8,
-    13,
-    16
+    3,
+    9,
+    14,
+    17
   ],
   "numbered_content_titles": false,
   "subsection_numbering": false,

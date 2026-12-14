@@ -10,7 +10,7 @@ def main():
     storyboard=json.loads((ROOT/'data/storyboard.json').read_text(encoding='utf-8'));expected=storyboard['slide_count']
     inputs={ROOT/'main.tex',ROOT/'.latexmkrc',ROOT/'README.md',ROOT/'REFERENCES.md',ROOT/'SPEAKER_NOTES.md',ROOT/'STORYBOARD.md',ROOT/'Q_AND_A.md',ROOT/'SLIDE_QA.md',ROOT/'data/academic-sources.bib'}
     tex=list(ROOT.rglob('*.tex'));alltex='\n'.join(x.read_text(encoding='utf-8') for x in tex)
-    assert len(re.findall(r'\\begin\{frame\}',alltex))==expected==25
+    assert len(re.findall(r'\\begin\{frame\}',alltex))==expected==26
     for f in tex:
         inputs.add(f)
         for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',f.read_text(encoding='utf-8')):inputs.add(ROOT/name)
@@ -57,11 +57,11 @@ def main():
     assert 'Lý thuyết: Lewis' not in text and 'Nguồn: macro' not in text
     assert not any(s['color']==0x78838d and s['size']<7.4 for p in d for b in p.get_text('dict')['blocks'] for l in b.get('lines',[]) for s in l['spans'])
     # Explicit metadata is essential: labels on the log plot must be raw seconds.
-    for n in ['0,163','0,193','6,087','36,698']:assert n in compact(d[20].get_text()),n
-    for n in ['0,921','0,893','0,973','0,880','0,800','0,960','1,000']:assert n in compact(d[17].get_text()),n
-    for n in ['0,944','0,556','0,815','0,405','0,880','0,722','0,333','0,833']:assert n in compact(d[18].get_text()),n
-    for n in ['0,933','0,907','0,880','0,840']:assert n in compact(d[19].get_text()),n
-    for n in ['6/27','21/27','1/10','2/10']:assert n in compact(d[21].get_text()),n
+    for n in ['0,163','0,193','6,087','36,698']:assert n in compact(d[21].get_text()),n
+    for n in ['0,921','0,893','0,973','0,880','0,800','0,960','1,000']:assert n in compact(d[18].get_text()),n
+    for n in ['0,944','0,556','0,815','0,405','0,880','0,722','0,333','0,833']:assert n in compact(d[19].get_text()),n
+    for n in ['0,933','0,907','0,880','0,840']:assert n in compact(d[20].get_text()),n
+    for n in ['6/27','21/27','1/10','2/10']:assert n in compact(d[22].get_text()),n
     log=(out/'zip/main.log').read_text(encoding='utf-8',errors='replace')
     assert not re.search(r'Overfull|Missing character|undefined|LaTeX Error|Font Warning|Rerun to get',log)
     spans_outside=[]

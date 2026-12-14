@@ -1,3 +1,24 @@
+# Kiểm tra slide Legal-RAG — 26 trang
+
+## Kiểm tra hiện hành: slide giới thiệu các chương
+
+- Thêm slide 2 “Nội dung trình bày”, liệt kê đúng bốn chương, giữ theme
+  xanh tím, nền trắng và font hiện có. Bốn trang chương chuyển sang 3/9/14/17.
+- Không thay nội dung các slide trước. Đối chiếu phần trang trên footer
+  theo ánh xạ: bìa giữ trang 1; các trang 2–25 cũ chuyển sang 3–26 mới.
+- Storyboard/speaker notes có đủ 26 trang; thêm 20 giây giới thiệu, tổng
+  20:20, vẫn trong mục tiêu 19–21 phút. Phân công và các mốc đã cập nhật.
+- Biên dịch XeLaTeX từ nguồn và ZIP giải nén độc lập. Text/render hai PDF
+  giống nhau; không overfull, underfull, thiếu glyph hoặc tham chiếu.
+- Render đủ 26 trang, kiểm tra slide mới ở 1024×768; các trang cũ được so
+  từng pixel ngoài footer. Không có thay đổi dữ liệu, công thức hoặc ảnh.
+- Báo cáo và repository hệ thống không chỉnh sửa; README gốc chỉ đổi số
+  trang slide. Chưa kiểm tra trực tiếp trên Overleaf hoặc máy chiếu.
+
+Hồ sơ hiện hành ở data/qa/. Kiểm tra bằng scripts/chapter_layout_audit.py.
+
+## Hồ sơ các lượt trước
+
 # Kiểm tra slide Legal-RAG — 25 trang
 
 ## Kiểm tra hiện hành: bốn trang giới thiệu chương

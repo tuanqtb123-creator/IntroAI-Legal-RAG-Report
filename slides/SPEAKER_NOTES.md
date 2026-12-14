@@ -1,6 +1,6 @@
-# Speaker notes — 25 slide
+# Speaker notes — 26 slide
 
-Mục tiêu **20 phút** phần trình bày, linh hoạt 19–21 phút. Phần trình diễn
+Mục tiêu **20 phút 20 giây** phần trình bày, linh hoạt 19–21 phút. Phần trình diễn
 trực tiếp do người thuyết trình tự bố trí ngoài bộ slide; không có kịch bản
 hoặc thao tác demo ở đây. Ngân sách này chưa phải thời lượng diễn tập đã đo.
 
@@ -8,10 +8,10 @@ hoặc thao tác demo ở đây. Ngân sách này chưa phải thời lượng d
 
 | Vai trò | Phạm vi | Trách nhiệm | Thời lượng |
 | --- | --- | --- | ---: |
-| **Người 1 — Thuyết trình** | Slide **1–7** | Bài toán, mục tiêu, RAG, BM25, Dense, Hybrid và RRF | **6:10** |
-| **Người 2 — Thuyết trình** | Slide **8–15** | Dữ liệu, chunking/parent, kiến trúc, xử lý câu hỏi, hai chế độ trả lời và giao diện | **6:15** |
-| **Người 3 — Thuyết trình** | Slide **16–25** | Thiết lập, kết quả thực nghiệm, phân tích lỗi, hạn chế và kết luận | **7:35** |
-| **Người 4 — Demo** | Ngoài slide, **sau slide 15** | Chuẩn bị và vận hành ứng dụng, trình diễn chức năng và giải thích căn cứ/giới hạn | **Khoảng 6:00** |
+| **Người 1 — Thuyết trình** | Slide **1–8** | Bài toán, mục tiêu, RAG, BM25, Dense, Hybrid và RRF | **6:30** |
+| **Người 2 — Thuyết trình** | Slide **9–16** | Dữ liệu, chunking/parent, kiến trúc, xử lý câu hỏi, hai chế độ trả lời và giao diện | **6:15** |
+| **Người 3 — Thuyết trình** | Slide **17–26** | Thiết lập, kết quả thực nghiệm, phân tích lỗi, hạn chế và kết luận | **7:35** |
+| **Người 4 — Demo** | Ngoài slide, **sau slide 16** | Chuẩn bị và vận hành ứng dụng, trình diễn chức năng và giải thích căn cứ/giới hạn | **Khoảng 6:00** |
 
 **Thứ tự lên trình bày: Người 1 → Người 2 → Người 4 → Người 3.**
 Các nhãn Người 1–4 là vai trò để nhóm gán tên thành viên, không mặc định
@@ -19,14 +19,14 @@ theo thứ tự danh sách trên bìa.
 
 | Mốc toàn buổi, với demo 6 phút | Người phụ trách |
 | --- | --- |
-| 0:00–6:10 | Người 1, slide 1–7 |
-| 6:10–12:25 | Người 2, slide 8–15 |
-| 12:25–18:25 | Người 4, demo ngoài slide |
-| 18:25–26:00 | Người 3, slide 16–25 |
+| 0:00–6:30 | Người 1, slide 1–8 |
+| 6:30–12:45 | Người 2, slide 9–16 |
+| 12:45–18:45 | Người 4, demo ngoài slide |
+| 18:45–26:20 | Người 3, slide 17–26 |
 
-Tổng khoảng **26 phút**, chưa tính phản biện. Các mốc trong tiêu đề từng
-slide bên dưới vẫn là đồng hồ **20 phút phần slide**, không cộng thời gian
-demo; mốc toàn buổi của slide 16–25 cộng thêm thời lượng demo thực tế.
+Tổng khoảng **26 phút 20 giây**, chưa tính phản biện. Các mốc trong tiêu đề từng
+slide bên dưới vẫn là đồng hồ **20 phút 20 giây phần slide**, không cộng thời gian
+demo; mốc toàn buổi của slide 17–26 cộng thêm thời lượng demo thực tế.
 
 Chuẩn bị và phản biện theo phần: Người 1 nắm công thức/nguyên lý truy hồi;
 Người 2 nắm thiết kế và luồng xử lý; Người 3 nắm metric, mẫu số và giới hạn
@@ -37,12 +37,12 @@ không bổ sung kịch bản thao tác demo.
 
 | Phần | Slide | Thời lượng | Mốc kết thúc |
 | --- | --- | ---: | ---: |
-| Giới thiệu | 1–3 | 1:40 | 1:40 |
-| Lý thuyết | 4–7 | 4:30 | 6:10 |
-| Dữ liệu và thiết kế | 8–12 | 4:30 | 10:40 |
-| Triển khai | 13–15 | 1:45 | 12:25 |
-| Thực nghiệm | 16–23 | 6:50 | 19:15 |
-| Kết luận và cảm ơn | 24–25 | 0:45 | 20:00 |
+| Giới thiệu | 1–4 | 2:00 | 2:00 |
+| Lý thuyết | 5–8 | 4:30 | 6:30 |
+| Dữ liệu và thiết kế | 9–13 | 4:30 | 11:00 |
+| Triển khai | 14–16 | 1:45 | 12:45 |
+| Thực nghiệm | 17–24 | 6:50 | 19:35 |
+| Kết luận và cảm ơn | 25–26 | 0:45 | 20:20 |
 
 ## 1. Tên đề tài, nhóm 16 và thành viên — 0:25 (0:00–0:25)
 
@@ -55,9 +55,19 @@ bản pháp luật Việt Nam bằng RAG. Nhóm gồm bốn thành viên trên s
 em đi từ bài toán và phương pháp, đến thiết kế, triển khai rồi đánh giá. Điểm
 xuyên suốt là tìm đúng nguồn chưa đủ để trả lời đúng.
 
-**Chuyển:** Ta bắt đầu từ một câu hỏi pháp luật rất cụ thể.
+**Chuyển:** Sau đây là bố cục bốn chương của bài trình bày.
 
-## 2. Chương 1: Tổng quan và cơ sở lý thuyết — 0:05 (0:25–0:30)
+## 2. Nội dung trình bày — 0:20 (0:25–0:45)
+
+**Người trình bày:** Người 1.
+
+**Mục tiêu:** giới thiệu mạch bốn chương.
+
+**Lời nói:** Bài trình bày gồm bốn chương. Đầu tiên là bài toán và cơ sở lý thuyết. Tiếp theo, nhóm trình bày dữ liệu và thiết kế hệ thống, rồi cách triển khai. Cuối cùng là kết quả thực nghiệm, giới hạn và kết luận.
+
+**Chuyển:** Trước hết, nhóm bắt đầu với tổng quan và cơ sở lý thuyết.
+
+## 3. Chương 1: Tổng quan và cơ sở lý thuyết — 0:05 (0:45–0:50)
 
 **Người trình bày:** Người 1.
 
@@ -65,7 +75,7 @@ xuyên suốt là tìm đúng nguồn chưa đủ để trả lời đúng.
 
 **Lời nói:** Trước hết, nhóm trình bày bài toán và các phương pháp truy hồi làm nền tảng cho hệ thống.
 
-## 3. Bài toán, mục tiêu và phạm vi — 1:10 (0:30–1:40)
+## 4. Bài toán, mục tiêu và phạm vi — 1:10 (0:50–2:00)
 
 **Người trình bày:** Người 1.
 
@@ -84,7 +94,7 @@ thay thế tư vấn pháp lý cho một hồ sơ cá nhân.
 một câu là bằng chứng về độ chính xác chung.
 **Chuyển:** Cách tìm nguồn trước, trả lời sau dẫn đến kiến trúc RAG.
 
-## 4. RAG và cách nhóm vận dụng — 0:55 (1:40–2:35)
+## 5. RAG và cách nhóm vận dụng — 0:55 (2:00–2:55)
 
 **Người trình bày:** Người 1.
 
@@ -100,7 +110,7 @@ mà không cần mô hình sinh.
 **Nguồn:** Lewis et al. (2020), R1.
 **Chuyển:** Bước truy hồi từ khóa sử dụng BM25.
 
-## 5. BM25 — 1:05 (2:35–3:40)
+## 6. BM25 — 1:05 (2:55–4:00)
 
 **Người trình bày:** Người 1.
 
@@ -116,7 +126,7 @@ khó khớp mọi cách diễn đạt đồng nghĩa.
 **Nguồn:** Manning et al. (2008), R2; biến thể cài đặt theo báo cáo.
 **Chuyển:** Dense bổ sung biểu diễn ngữ nghĩa.
 
-## 6. Dense Retrieval — 1:05 (3:40–4:45)
+## 7. Dense Retrieval — 1:05 (4:00–5:05)
 
 **Người trình bày:** Người 1.
 
@@ -132,7 +142,7 @@ chiếu dữ liệu thật. Gần nhau về chủ đề chưa bảo đảm hai q
 **Nguồn:** Reimers & Gurevych (2019), R3.
 **Chuyển:** Hybrid kết hợp hai nguồn tín hiệu.
 
-## 7. Hybrid, RRF và heuristic — 1:25 (4:45–6:10)
+## 8. Hybrid, RRF và heuristic — 1:25 (5:05–6:30)
 
 **Người trình bày:** Người 1.
 
@@ -155,7 +165,7 @@ nhất tín hiệu không bảo đảm Điều đúng luôn đứng đầu.
 một corpus và cách tổ chức dữ liệu phù hợp. Tiếp theo, bạn phụ trách phần
 thiết kế sẽ trình bày dữ liệu và kiến trúc hệ thống của nhóm.”
 
-## 8. Chương 2: Dữ liệu và thiết kế hệ thống — 0:05 (6:10–6:15)
+## 9. Chương 2: Dữ liệu và thiết kế hệ thống — 0:05 (6:30–6:35)
 
 **Người trình bày:** Người 2.
 
@@ -163,7 +173,7 @@ thiết kế sẽ trình bày dữ liệu và kiến trúc hệ thống của nh
 
 **Lời nói:** Tiếp theo là dữ liệu pháp luật và cách nhóm thiết kế các thành phần của hệ thống.
 
-## 9. Quy mô corpus — 0:35 (6:15–6:50)
+## 10. Quy mô corpus — 0:35 (6:35–7:10)
 
 **Người trình bày:** Người 2.
 
@@ -176,7 +186,7 @@ Nhóm giữ nguyên chỉ mục cơ sở trong so sánh chính để không tr�
 
 **Chuyển:** Điều 139 cho thấy cách chia một Điều dài.
 
-## 10. Chunking, xếp hạng Điều và parent — 1:20 (6:50–8:10)
+## 11. Chunking, xếp hạng Điều và parent — 1:20 (7:10–8:30)
 
 **Người trình bày:** Người 2.
 
@@ -198,7 +208,7 @@ và đều được bật trong cấu hình chính.
 bổ sung nội dung; không coi một đoạn trích là toàn Điều.
 **Chuyển:** Ta đặt dữ liệu và các bước này vào kiến trúc chung.
 
-## 11. Kiến trúc tổng thể — 1:20 (8:10–9:30)
+## 12. Kiến trúc tổng thể — 1:20 (8:30–9:50)
 
 **Người trình bày:** Người 2.
 
@@ -215,7 +225,7 @@ huấn luyện đầu cuối hoặc dùng một LLM để tự nhớ mọi căn 
 
 **Chuyển:** Một ví dụ lưu sẵn giúp nối các bước với nội dung thực.
 
-## 12. Xử lý câu hỏi và chọn căn cứ — 1:10 (9:30–10:40)
+## 13. Xử lý câu hỏi và chọn căn cứ — 1:10 (9:50–11:00)
 
 **Người trình bày:** Người 2.
 
@@ -236,7 +246,7 @@ kiểm tra đầy đủ phiên bản và hiệu lực pháp luật.
 
 **Chuyển:** Từ ngữ cảnh đó, hệ thống có hai đường tạo câu trả lời.
 
-## 13. Chương 3: Triển khai hệ thống — 0:05 (10:40–10:45)
+## 14. Chương 3: Triển khai hệ thống — 0:05 (11:00–11:05)
 
 **Người trình bày:** Người 2.
 
@@ -244,7 +254,7 @@ kiểm tra đầy đủ phiên bản và hiệu lực pháp luật.
 
 **Lời nói:** Từ thiết kế, nhóm chuyển sang hai chế độ trả lời và giao diện đã triển khai.
 
-## 14. Extractive và LLM + fallback — 1:00 (10:45–11:45)
+## 15. Extractive và LLM + fallback — 1:00 (11:05–12:05)
 
 **Người trình bày:** Người 2.
 
@@ -259,7 +269,7 @@ LLM luôn chính xác hơn hoặc fallback là không có chi phí.
 
 **Chuyển:** Các thành phần dùng chung API và giao diện.
 
-## 15. Triển khai và giao diện — 0:40 (11:45–12:25)
+## 16. Triển khai và giao diện — 0:40 (12:05–12:45)
 
 **Người trình bày:** Người 2.
 
@@ -274,17 +284,17 @@ Ollama. Quy mô vài nghìn chunk chưa đòi hỏi một dịch vụ vector ri�
 **Bàn giao Người 2 → Người 4:** “Sau đây, bạn phụ trách demo sẽ minh họa
 cách hệ thống xử lý câu hỏi và hiển thị căn cứ trên ứng dụng thực tế.”
 
-## Người 4 — Demo ngoài slide, sau slide 15
+## Người 4 — Demo ngoài slide, sau slide 16
 
 **Thời lượng:** khoảng 6 phút, linh hoạt 5–7 phút. Người 4 trực tiếp điều
 khiển ứng dụng và giải thích kết quả; không thêm slide hoặc hướng dẫn thao
-tác vào bộ trình chiếu. Kết thúc phần này, trở lại **slide 16**.
+tác vào bộ trình chiếu. Kết thúc phần này, trở lại **slide 17**.
 
 **Bàn giao Người 4 → Người 3:** “Phần minh họa vừa rồi cho thấy cách hệ
 thống hoạt động trên những ví dụ cụ thể. Tiếp theo, bạn phụ trách thực nghiệm
 sẽ trình bày đánh giá trên các bộ câu hỏi và những giới hạn còn lại.”
 
-## 16. Chương 4: Thực nghiệm và kết luận — 0:05 (12:25–12:30)
+## 17. Chương 4: Thực nghiệm và kết luận — 0:05 (12:45–12:50)
 
 **Người trình bày:** Người 3.
 
@@ -292,7 +302,7 @@ sẽ trình bày đánh giá trên các bộ câu hỏi và những giới hạn
 
 **Lời nói:** Phần cuối trình bày kết quả thực nghiệm, các giới hạn và hướng phát triển.
 
-## 17. Thiết lập thực nghiệm — 1:05 (12:30–13:35)
+## 18. Thiết lập thực nghiệm — 1:05 (12:50–13:55)
 
 **Người trình bày:** Người 3.
 
@@ -309,7 +319,7 @@ chưa có test độc lập được xác lập.
 
 **Chuyển:** Trước hết là so sánh truy hồi trên bộ cơ sở.
 
-## 18. Truy hồi trên bộ cơ sở — 0:55 (13:35–14:30)
+## 19. Truy hồi trên bộ cơ sở — 0:55 (13:55–14:50)
 
 **Người trình bày:** Người 3.
 
@@ -324,7 +334,7 @@ lời. Nhận xét này chỉ nằm trong bộ đánh giá hiện có.
 
 **Chuyển:** Bộ diễn đạt khó kiểm tra một phạm vi câu hỏi khác.
 
-## 19. Truy hồi trên diễn đạt khó — 1:00 (14:30–15:30)
+## 20. Truy hồi trên diễn đạt khó — 1:00 (14:50–15:50)
 
 **Người trình bày:** Người 3.
 
@@ -341,7 +351,7 @@ thay thế tập test độc lập.
 
 **Chuyển:** Tìm được căn cứ còn khác với trả lời đủ thông tin.
 
-## 20. Chất lượng extractive–LLM — 0:55 (15:30–16:25)
+## 21. Chất lượng extractive–LLM — 0:55 (15:50–16:45)
 
 **Người trình bày:** Người 3.
 
@@ -357,7 +367,7 @@ mọi LLM luôn tốt hơn hoặc kém hơn extractive.
 **Nếu được hỏi:** F1 LLM/robustness chính xác 79/108, làm tròn một lần thành 0,731.
 **Chuyển:** Nhánh LLM còn có đánh đổi lớn về thời gian.
 
-## 21. Đánh đổi độ trễ — 0:50 (16:25–17:15)
+## 22. Đánh đổi độ trễ — 0:50 (16:45–17:35)
 
 **Người trình bày:** Người 3.
 
@@ -371,7 +381,7 @@ hình đo, không phải cam kết tốc độ trên máy khác hoặc tải đ�
 
 **Chuyển:** Một đánh đổi khác là hành vi khi thiếu căn cứ.
 
-## 22. Ngoài miền và mơ hồ — 0:55 (17:15–18:10)
+## 23. Ngoài miền và mơ hồ — 0:55 (17:35–18:30)
 
 **Người trình bày:** Người 3.
 
@@ -386,7 +396,7 @@ một ngữ cảnh pháp luật có vẻ liên quan.
 
 **Chuyển:** Bốn ca lỗi chỉ ra những tầng thất bại khác nhau.
 
-## 23. Bốn lỗi và giới hạn — 1:05 (18:10–19:15)
+## 24. Bốn lỗi và giới hạn — 1:05 (18:30–19:35)
 
 **Người trình bày:** Người 3.
 
@@ -402,7 +412,7 @@ chỉ có giá trị trong phạm vi các câu đã đo.
 
 **Chuyển:** Từ đó nhóm tổng kết đóng góp và ưu tiên tiếp theo.
 
-## 24. Kết luận và hướng phát triển — 0:40 (19:15–19:55)
+## 25. Kết luận và hướng phát triển — 0:40 (19:35–20:15)
 
 **Người trình bày:** Người 3.
 
@@ -417,7 +427,7 @@ và nhận biết phạm vi.
 
 **Chuyển:** chuyển sang trang cảm ơn sau khi chốt hướng phát triển.
 
-## 25. Cảm ơn — 0:05 (19:55–20:00)
+## 26. Cảm ơn — 0:05 (20:15–20:20)
 
 **Người trình bày:** Người 3.
 
@@ -425,25 +435,25 @@ và nhận biết phạm vi.
 
 **Lời nói:** Nhóm xin cảm ơn thầy cô và các bạn đã lắng nghe. Nhóm xin nhận câu hỏi và góp ý.
 
-**Lưu ý:** thời gian hỏi đáp nằm ngoài ngân sách 20 phút phần slide.
+**Lưu ý:** thời gian hỏi đáp nằm ngoài ngân sách 20 phút 20 giây phần slide.
 
 ## Điều chỉnh thời lượng
 
-| Phần | 19 phút | 20 phút | 21 phút |
+| Phần | 19 phút | 20 phút 20 giây | 21 phút |
 | --- | ---: | ---: | ---: |
-| Giới thiệu | 1:30 | 1:40 | 1:50 |
+| Giới thiệu | 1:30 | 2:00 | 1:50 |
 | Lý thuyết | 4:15 | 4:30 | 4:40 |
 | Thiết kế | 4:15 | 4:30 | 4:45 |
 | Triển khai | 1:45 | 1:45 | 1:50 |
 | Thực nghiệm | 6:30 | 6:50 | 7:05 |
 | Kết luận | 0:45 | 0:45 | 0:50 |
-| **Tổng** | **19:00** | **20:00** | **21:00** |
+| **Tổng** | **19:00** | **20:20** | **21:00** |
 
-Giữ đủ 25 slide, trong đó trang 25 chỉ dành cho cảm ơn. Bản ngắn giảm diễn giải từng biến, dừng ở một phép tính RRF
+Giữ đủ 26 slide, trong đó trang 26 chỉ dành cho cảm ơn. Bản ngắn giảm diễn giải từng biến, dừng ở một phép tính RRF
 và giảm câu nối; không bỏ mẫu số hay hạn chế. Bản dài dành thêm thời gian
 đọc sơ đồ, phân biệt metric và nối lỗi với tầng có vấn đề; không thêm kết
-quả. Phần trình diễn bên ngoài dài 5–7 phút: chọn 20 phút slide cho tổng
-25–27 phút. Dùng phân công Người 1–4 ở đầu tài liệu; nhóm tự điền tên thành
+quả. Phần trình diễn bên ngoài dài 5–7 phút: chọn 20 phút 20 giây slide cho tổng
+25 phút 20 giây–27 phút 20 giây. Dùng phân công Người 1–4 ở đầu tài liệu; nhóm tự điền tên thành
 viên tương ứng với từng vai trò.
 
 ## Ghi chú nguồn và điều kiện ngoài phần trình chiếu
@@ -451,36 +461,36 @@ viên tương ứng với từng vai trò.
 Các dòng chú thích xám cuối slide đã được bỏ khỏi PDF. Nội dung nguồn và
 điều kiện dưới đây dành cho người trình bày, không phải phần lời nói thêm.
 
-- **Slide 4:** Lý thuyết: Lewis và cộng sự (2020). Pipeline của nhóm khác thiết lập nghiên cứu gốc.
+- **Slide 5:** Lý thuyết: Lewis và cộng sự (2020). Pipeline của nhóm khác thiết lập nghiên cứu gốc.
 
-- **Slide 5:** Manning và cộng sự (2008), Mục 11.4.3. Công thức thể hiện biến thể cài đặt của nhóm.
+- **Slide 6:** Manning và cộng sự (2008), Mục 11.4.3. Công thức thể hiện biến thể cài đặt của nhóm.
 
-- **Slide 6:** Reimers và Gurevych (2019); mô hình dùng sẵn, không fine-tune trên corpus của nhóm.
+- **Slide 7:** Reimers và Gurevych (2019); mô hình dùng sẵn, không fine-tune trên corpus của nhóm.
 
-- **Slide 7:** Cormack và cộng sự (2009). Hạng bắt đầu từ 1; chỉ cộng từ danh sách chứa $d$. Bảng là ví dụ toán học, không phải benchmark hay ablation heuristic.
+- **Slide 8:** Cormack và cộng sự (2009). Hạng bắt đầu từ 1; chỉ cộng từ danh sách chứa $d$. Bảng là ví dụ toán học, không phải benchmark hay ablation heuristic.
 
-- **Slide 9:** Nguồn: thống kê corpus và chỉ mục baseline của nhóm; không bao quát toàn bộ pháp luật hiện hành.
+- **Slide 10:** Nguồn: thống kê corpus và chỉ mục baseline của nhóm; không bao quát toàn bộ pháp luật hiện hành.
 
-- **Slide 10:** Dữ liệu thật: Điều 139, Bộ luật Lao động 2019 (45/2019/QH14); các ô lược trích nội dung. Hai thao tác độc lập; cấu hình chính bật cả hai.
+- **Slide 11:** Dữ liệu thật: Điều 139, Bộ luật Lao động 2019 (45/2019/QH14); các ô lược trích nội dung. Hai thao tác độc lập; cấu hình chính bật cả hai.
 
-- **Slide 11:** Thiết kế thực tế: NumPy cho vector; extractive mặc định, LLM tùy chọn. Không huấn luyện đầu cuối.
+- **Slide 12:** Thiết kế thực tế: NumPy cho vector; extractive mặc định, LLM tùy chọn. Không huấn luyện đầu cuối.
 
-- **Slide 12:** Ví dụ Hybrid--extractive đã lưu; [S1] là quy ước nguồn pháp luật. Có lọc mềm/tra Điều khi đủ định danh; chưa kiểm soát đầy đủ phiên bản và hiệu lực.
+- **Slide 13:** Ví dụ Hybrid--extractive đã lưu; [S1] là quy ước nguồn pháp luật. Có lọc mềm/tra Điều khi đủ định danh; chưa kiểm soát đầy đủ phiên bản và hiệu lực.
 
-- **Slide 14:** Fallback có thể xảy ra sau khi đã gọi LLM và tiêu tốn token/thời gian.
+- **Slide 15:** Fallback có thể xảy ra sau khi đã gọi LLM và tiêu tốn token/thời gian.
 
-- **Slide 15:** Ảnh và cấu hình minh họa: BM25--extractive. Không dùng FAISS, Chroma hoặc LangChain.
+- **Slide 16:** Ảnh và cấu hình minh họa: BM25--extractive. Không dùng FAISS, Chroma hoặc LangChain.
 
-- **Slide 17:** Truy hồi/citation/joint: chỉ các câu có đáp án. Điểm là proxy, không thay thẩm định pháp lý.
+- **Slide 18:** Truy hồi/citation/joint: chỉ các câu có đáp án. Điểm là proxy, không thay thẩm định pháp lý.
 
-- **Slide 18:** Nguồn: kết quả nhóm, cùng baseline/heuristic/xếp hạng Điều/parent. Recall@10 là hit rate nhị phân; 1,000 không phải độ chính xác pháp lý 100%.
+- **Slide 19:** Nguồn: kết quả nhóm, cùng baseline/heuristic/xếp hạng Điều/parent. Recall@10 là hit rate nhị phân; 1,000 không phải độ chính xác pháp lý 100%.
 
-- **Slide 19:** Nguồn: artifact robustness gốc; cùng baseline, heuristic, mức Điều và parent. Có câu không dấu/diễn đạt khác/cần nhiều căn cứ; chưa cô lập tác động từng loại.
+- **Slide 20:** Nguồn: artifact robustness gốc; cùng baseline, heuristic, mức Điều và parent. Có câu không dấu/diễn đạt khác/cần nhiều căn cứ; chưa cô lập tác động từng loại.
 
-- **Slide 20:** Nguồn: macro trên 25 câu có đáp án của bộ cơ sở; cùng truy hồi. Qwen2.5 14B/Ollama; gồm guard và fallback.
+- **Slide 21:** Nguồn: macro trên 25 câu có đáp án của bộ cơ sở; cùng truy hồi. Qwen2.5 14B/Ollama; gồm guard và fallback.
 
-- **Slide 21:** Nguồn: toàn bộ 30 câu cơ sở, Linux/Tesla T4; một lượt tuần tự sau 3 warmup. Độ trễ quanh hàm hỏi đáp; không gồm tải model ban đầu hoặc mạng trình duyệt.
+- **Slide 22:** Nguồn: toàn bộ 30 câu cơ sở, Linux/Tesla T4; một lượt tuần tự sau 3 warmup. Độ trễ quanh hàm hỏi đáp; không gồm tải model ban đầu hoặc mạng trình duyệt.
 
-- **Slide 22:** Nguồn: tiêu chí hành vi trên 27 câu ngoài miền khó và 10 câu mơ hồ. Cấu hình LLM có fallback; quy tắc chấm chấp nhận từ chối trên câu mơ hồ.
+- **Slide 23:** Nguồn: tiêu chí hành vi trên 27 câu ngoài miền khó và 10 câu mơ hồ. Cấu hình LLM có fallback; quy tắc chấm chấp nhận từ chối trên câu mơ hồ.
 
-- **Slide 23:** Bốn đầu ra Hybrid--extractive trong bộ kết quả chính. Dữ liệu nhỏ, tự xây dựng; không có kết luận vượt trội thống kê hoặc độ chính xác pháp lý tuyệt đối.
+- **Slide 24:** Bốn đầu ra Hybrid--extractive trong bộ kết quả chính. Dữ liệu nhỏ, tự xây dựng; không có kết luận vượt trội thống kê hoặc độ chính xác pháp lý tuyệt đối.
