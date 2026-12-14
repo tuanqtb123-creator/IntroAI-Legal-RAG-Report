@@ -528,7 +528,10 @@
       "size": 59393
     }
   ],
-  "selection": "Baseline only. B2 rebuilt differs from original B2; excluded from quantitative tables. No inference rerun.",
+  "initial_selection": "Baseline only. B2 rebuilt differs from original B2; excluded from quantitative tables. No inference rerun.",
+  "selection": "Baseline remains the primary comparison; R02 adds a separate rebuilt-candidate comparison on Dev/Robustness/Demo and CI, distinct from original B2. R06 reconciles matching candidate token audit. No inference rerun.",
+  "current_screenshot_evidence": "ui-q05/capture.json and ui-q05/response.json; figures/ui-q05.png; real BM25/extractive offline, not Hybrid/Qwen benchmark. The screenshot field below preserves the initial home screenshot history.",
+  "candidate_token_audit_evidence": "candidate-token-audit.md; pinned audit_chunks_b2.txt and final_report.json, matching corpus SHA-256",
   "screenshot": {
     "path": "docs/demo/ui-home.png",
     "sha256": "2eab9dc0c902b88fd6ccf03fe913b68a549c0b892fdd299c6450d137fc6986cd",

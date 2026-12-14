@@ -1,0 +1,7 @@
+\begin{tikzpicture}[b/.style={draw,rounded corners=2pt,align=center,font=\small\setstretch{1.05},fill=black!3,minimum height=10mm,text width=4.6cm},a/.style={-{Stealth[length=2mm]},semithick}]
+\node[b,text width=10.7cm] (src) at (0,0) {Văn bản pháp luật và metadata nguồn};
+\node[b,text width=10.7cm] (prep) at (0,-1.4) {Chuẩn hóa văn bản; nhận diện Điều/Khoản; tạo chunk và parent};
+\node[b] (bm) at (-3.2,-3) {BM25\\Giữ dấu / bỏ dấu / bigram};
+\node[b] (dn) at (3.2,-3) {Vector MiniLM 384 chiều\\Tìm kiếm NumPy};
+\draw[a] (src)--(prep);\draw[a] (prep.south)--(bm.north);\draw[a] (prep.south)--(dn.north);
+\end{tikzpicture}

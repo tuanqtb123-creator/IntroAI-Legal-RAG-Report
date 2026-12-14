@@ -1,0 +1,26 @@
+{
+  "package": "R01",
+  "status": "PUSHED_PENDING_REVIEW",
+  "base_sha": "944965c98c12fbf41b4956371490878fad269b8d",
+  "audit": {"command": "python scripts/audit_final_numbers.py", "exit_code": 0},
+  "generators": [
+    {"command": "python scripts/make_tables.py", "exit_code": 0},
+    {"command": "python scripts/draw_results.py --retrieval-only", "exit_code": 0}
+  ],
+  "package_verify": {"command": "python scripts/package_verify.py --out <R01-build>", "exit_code": 0},
+  "pdf": {
+    "sha256": "851d6dab942835496a56f11fe97bf9399dd5577e75b593d125da3b1eab41f7e3",
+    "total_pages": 37,
+    "content_pages": 33,
+    "chapters": 4
+  },
+  "zip_sha256": "17d27e333fadf557e99c8fbfab9ed977d120456fdf88b702130af59b9e403e4c",
+  "source_zip_text_identical": true,
+  "missing_glyphs": 0,
+  "undefined_refs_or_citations": 0,
+  "overfull_boxes": 0,
+  "underfull_boxes": 2,
+  "direct_overleaf_test": false,
+  "visual_pages": "all pages via contact sheet; detailed pages 24-29",
+  "r02_run": false
+}

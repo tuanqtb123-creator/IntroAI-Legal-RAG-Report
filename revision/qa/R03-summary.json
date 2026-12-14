@@ -1,0 +1,25 @@
+{
+  "package": "R03",
+  "status": "PUSHED_PENDING_REVIEW",
+  "parent_sha": "46195909a60178456f44fecb09b923832153d676",
+  "commit_message": "docs(report): R03 apply reviewer source patch",
+  "patch": "LEGAL_RAG_REVISION/R03_SOURCE.patch",
+  "patch_exact": true,
+  "commands": [
+    {"command": "git apply --check LEGAL_RAG_REVISION/R03_SOURCE.patch", "exit_code": 0},
+    {"command": "git apply LEGAL_RAG_REVISION/R03_SOURCE.patch", "exit_code": 0},
+    {"command": "git apply --reverse --check LEGAL_RAG_REVISION/R03_SOURCE.patch", "exit_code": 0},
+    {"command": "python scripts/audit_final_numbers.py", "exit_code": 0},
+    {"command": "python scripts/package_verify.py --out <BUILD_DIR>", "exit_code": 0},
+    {"command": "pdfinfo report.pdf", "exit_code": 0},
+    {"command": "pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page", "exit_code": 0}
+  ],
+  "audit": {"baseline_reports": 25, "candidate_reports": 3, "tables": 8, "ci": "passed", "ood_split": "passed", "extra_cases": "passed", "latency_ratios": "passed"},
+  "pdf": {"total_pages": 44, "main_content_pages": 40, "chapters": 4, "figures": 8, "tables": 16, "page_numbering_continuous": true, "sha256": "d571a5ffc08df37f16a8d5d84d44857568c64955d9db5ab250c2591eed24e5ba"},
+  "zip": {"source_and_zip_pdf_text_identical": true, "sha256": "8dcff8175d3a2a0abd996cbea2509a5861585a450150a50ef9661d5a78da6686"},
+  "compile": {"source_xelatex_bibtex_exit_codes": [0, 0, 0, 0], "zip_xelatex_bibtex_exit_codes": [0, 0, 0, 0], "overfull_boxes": 0, "undefined_citations_refs": 0, "missing_glyphs": 0, "underfull_boxes": 2},
+  "visual_audit": {"contact_sheet_pages": "1-44", "full_size_changed_pages": [12, 14, 17, 20], "issues": []},
+  "changed_files": ["FINAL_QA.md", "README.md", "chapters/chapter2.tex", "figures/architecture-offline.tex", "figures/architecture.tex", "figures/chunk-parent.tex", "figures/proposed-policy.tex", "report-overleaf.zip", "report.pdf", "revision/PROGRESS.md", "revision/checkpoints/R03.md", "revision/qa/R03-summary.json"],
+  "direct_overleaf_test": false,
+  "open_issues": []
+}

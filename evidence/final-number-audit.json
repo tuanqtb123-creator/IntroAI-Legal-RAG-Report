@@ -180,11 +180,14 @@
   "table_checks": [
     "4.1 configuration checked against run_log/settings (manual)",
     "4.2 labels/counts 99/54/34/11",
-    "4.3 all 8 retrieval rows",
+    "4.3 all 12 retrieval and 12 e2e rows",
+    "candidate rebuilt 3 rows, separately from original B2",
     "4.4 all 6 generation rows",
+    "4 CI95 rows",
     "4.5 all 5 usage rows",
-    "4.6 all 5 behavior rows",
-    "4.7 q25/r05/o08/a01 citations and gold"
+    "4.6 all 7 behavior rows",
+    "OOD route split 21+6",
+    "4.7 four original cases plus o22-o27, r08, q21/q22"
   ],
   "latency_ratio_llm_over_extractive": {
     "p50": 37.433825338253385,
@@ -193,6 +196,6 @@
   "raw_inference_rerun": false,
   "semantic_legal_validation": false,
   "bootstrap_in_artifacts": true,
-  "bootstrap_in_pdf": false,
+  "bootstrap_in_pdf": true,
   "result": "passed"
 }

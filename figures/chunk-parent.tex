@@ -6,5 +6,5 @@
 \foreach \c in {c0,c1,c2} {\draw[a] (p.south)--(\c.north);}
 \coordinate (childbottom) at (0,0 |- c0.south);
 \node[font=\small,align=center,anchor=north] (overlap) at ([yshift=-3mm]childbottom) {Chồng lấn Khoản 3 giữa c0--c1; Khoản 4 giữa c1--c2.};
-\node[b,text width=11.5cm,fill=black!4,anchor=north] (meta) at ([yshift=-3mm]overlap.south) {\textbf{Metadata chung và liên kết parent--child}\\Văn bản: 45/2019/QH14; Điều 139; tiêu đề: Nghỉ thai sản; URL nguồn.\\Mỗi chunk có \texttt{chunk\_id} riêng, cùng \texttt{parent\_id}; nhãn Khoản khác nhau.\\\textbf{Truy hồi chunk nhỏ} $\longrightarrow$ \textbf{mở rộng parent khi bật}.\\\textbf{Văn bản + số Điều + URL} $\longrightarrow$ \textbf{định danh nguồn trích dẫn}.};
+\node[b,text width=11.5cm,fill=black!4,anchor=north] (meta) at ([yshift=-3mm]overlap.south) {\textbf{Metadata chung và liên kết parent--child}\\Văn bản: 45/2019/QH14; Điều 139; tiêu đề: Nghỉ thai sản; URL nguồn.\\ID: tiền tố chung \code{bo-luat-lao-dong-2019::a139::}, hậu tố \code{c0}, \code{c1}, \code{c2}; parent hậu tố \code{full}.\\\textbf{Truy hồi chunk nhỏ} $\longrightarrow$ \textbf{mở rộng parent khi bật}.\\\textbf{Văn bản + số Điều + URL} $\longrightarrow$ \textbf{định danh nguồn trích dẫn}.};
 \end{tikzpicture}

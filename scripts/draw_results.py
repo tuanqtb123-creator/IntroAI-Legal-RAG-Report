@@ -4,49 +4,58 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
 d=json.loads((ROOT/'evidence/plot-data.json').read_text(encoding='utf-8'))
+display=json.loads((ROOT/'evidence/metric-display-data.json').read_text(encoding='utf-8'))
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 colors=['#173b5e','#79848c','#bd6a2e']
 parser=argparse.ArgumentParser()
 parser.add_argument('--generation-only',action='store_true',help='Preserve existing retrieval/behavior figures.')
+parser.add_argument('--retrieval-only',action='store_true',help='Regenerate only the retrieval comparison figure.')
 args=parser.parse_args()
 def save(fig,name):
-    if not args.generation_only or name=='generation-comparison.pdf':
+    if (not args.generation_only and not args.retrieval_only) or (args.generation_only and name=='generation-comparison.pdf') or (args.retrieval_only and name=='retrieval-comparison.pdf'):
         fig.savefig(ROOT/'figures'/name,bbox_inches='tight')
     plt.close(fig)
 
-fig,ax=plt.subplots(figsize=(6.5,3.0)); x=np.arange(3); w=.24
-for j,v in enumerate(['bm25','dense','hybrid']):
-    r=d[v]['questions']; vals=[r['retrieval']['recall@10'],r['retrieval']['mrr@10'],r['retrieval']['hit@1']]
-    b=ax.bar(x+(j-1)*w,vals,w,label=['BM25','Dense','Hybrid'][j],color=colors[j],hatch=['','//','..'][j])
-    ax.bar_label(b,fmt='%.3f',padding=3,fontsize=8)
-ax.set_xticks(x,['Recall@10 (hit rate)','MRR@10','Hit@1']); ax.set_ylim(0,1.12); ax.set_yticks(np.arange(0,1.1,.2)); ax.set_ylabel('Điểm (0–1)'); ax.legend(ncol=3,loc='lower center',bbox_to_anchor=(.5,1.03),frameon=False); ax.text(.01,-.23,'25 câu có đáp án; cùng chỉ mục và heuristic; xếp hạng theo Điều.',transform=ax.transAxes,fontsize=8)
+fig,axs=plt.subplots(1,3,figsize=(9.2,3.1),sharey=True); x=np.arange(3); w=.25
+for ax,(s,label) in zip(axs,[('questions','Dev (25)'),('robustness','Robustness (18)'),('demo_questions','Demo (11)')]):
+    for j,v in enumerate(['bm25','dense','hybrid']):
+        r=display[v][s]; vals=[r['hit@1'],r['mrr@10'],r['full_recall@10']]
+        b=ax.bar(x+(j-1)*w,vals,w,label=['BM25','Dense','Hybrid'][j],color=colors[j],hatch=['','//','..'][j])
+        for rect,val in zip(b,vals):
+            ax.text(rect.get_x()+rect.get_width()/2,max(.04,val-.07),f'{val:.3f}'.replace('.',','),ha='center',va='center',rotation=90,fontsize=6,color='white' if j!=1 else 'black')
+    ax.set_xticks(x,['Hit@1','MRR','Full\nRecall@10']); ax.set_ylim(0,1); ax.set_title(label,fontsize=10)
+axs[0].set_ylabel('Điểm (0–1)'); axs[0].set_yticks(np.arange(0,1.01,.2)); axs[0].yaxis.set_major_formatter(FuncFormatter(lambda value,_:f'{value:.1f}'.replace('.',',')))
+fig.legend(['BM25','Dense','Hybrid'],ncol=3,loc='upper center',bbox_to_anchor=(.5,1.09),frameon=False)
+fig.tight_layout(w_pad=.8)
 save(fig,'retrieval-comparison.pdf')
 
 fig,axs=plt.subplots(1,2,figsize=(7,3.0),gridspec_kw={'width_ratios':[1.1,1]})
 x=np.arange(2)
 for j,v in enumerate(['hybrid','llm']):
-    r=d[v]['questions']; b=axs[0].bar(x+(j-.5)*.33,[r['citations']['f1'],r['joint']['joint_strict']],.33,color=colors[j],hatch=['','//'][j],label=['Extractive','LLM + fallback'][j]); axs[0].bar_label(b,fmt='%.3f',padding=3,fontsize=8)
+    r=display[v]['questions']; b=axs[0].bar(x+(j-.5)*.33,[r['citation_f1'],r['joint_strict']],.33,color=colors[j],hatch=['','//'][j],label=['Extractive','LLM + fallback'][j]); axs[0].bar_label(b,labels=[f'{z.get_height():.3f}'.replace('.',',') for z in b],padding=3,fontsize=8)
 axs[0].set_xticks(x,['Citation F1','Joint strict']); axs[0].set_ylim(0,1.15); axs[0].set_ylabel('Điểm, 25 câu có đáp án'); axs[0].legend(frameon=False,fontsize=8,loc='lower left',bbox_to_anchor=(-.04,1.03),ncol=2)
 for j,v in enumerate(['hybrid','llm']):
     r=d[v]['questions']['latency_ms']; values=[r['p50']/1000,r['p95']/1000]
     positions=x+(j-.5)*.16
-    axs[1].plot(positions,values,color=colors[j],marker=['o','s'][j],linestyle=['-','--'][j],linewidth=1.4)
+    axs[1].scatter(positions,values,color=colors[j],marker=['o','s'][j],s=48)
     for position,value in zip(positions,values):
-        axs[1].annotate(f'{value:.3f}',(position,value),xytext=(0,7),textcoords='offset points',ha='center',fontsize=8)
+        axs[1].annotate(f'{value:.3f}'.replace('.',','),(position,value),xytext=(0,7),textcoords='offset points',ha='center',fontsize=8)
 axs[1].set_xticks(x,['p50','p95']); axs[1].set_xlim(-.4,1.4)
 axs[1].set_yscale('log'); axs[1].set_ylim(.09,100)
 axs[1].set_yticks([.1,1,10,100],['0,1','1','10','100']); axs[1].grid(axis='y',which='major',alpha=.25)
 axs[1].set_ylabel('Độ trễ tổng (giây), 30 câu\nTrục logarit (cơ số 10)'); fig.tight_layout(w_pad=2)
 save(fig,'generation-comparison.pdf')
 
-fig,ax=plt.subplots(figsize=(6.5,3.1)); labels=['Cơ sở: từ chối\n(n=5)','Ngoài miền khó\n(n=27)','Mơ hồ: không\nkhẳng định (n=10)']; x=np.arange(3)
+fig,ax=plt.subplots(figsize=(6.5,3.1)); labels=['Dev: từ chối\n(n=5)','Ngoài miền khó\n(n=27)','Mơ hồ\n(n=10)']; x=np.arange(3)
 for j,v in enumerate(['hybrid','llm']):
-    vals=[d[v]['questions']['behavior']['refuse']['accuracy'],d[v]['ood_hard']['behavior']['refuse']['accuracy'],d[v]['ambiguous']['behavior']['clarify']['accuracy']]
-    b=ax.bar(x+(j-.5)*.32,vals,.32,color=colors[j],hatch=['','//'][j],label=['Extractive','LLM + fallback'][j]); ax.bar_label(b,fmt='%.3f',padding=3,fontsize=9)
-ax.set_xticks(x,labels); ax.set_ylim(0,1.17); ax.set_ylabel('Tỷ lệ đạt tiêu chí hành vi'); ax.legend(frameon=False,ncol=2,loc='upper center',fontsize=9)
+    cells=[d[v]['questions']['behavior']['refuse'],d[v]['ood_hard']['behavior']['refuse'],d[v]['ambiguous']['behavior']['clarify']]
+    b=ax.bar(x+(j-.5)*.32,[z['accuracy'] for z in cells],.32,color=colors[j],hatch=['','//'][j],label=['Extractive','LLM + fallback'][j])
+    ax.bar_label(b,labels=[f"{z['correct']}/{z['n']}" for z in cells],padding=3,fontsize=9)
+ax.set_xticks(x,labels); ax.set_ylim(0,1.17); ax.yaxis.set_major_formatter(FuncFormatter(lambda value,_:f'{value:.1f}'.replace('.',','))); ax.set_ylabel('Tỷ lệ không khẳng định theo quy tắc cũ'); ax.legend(frameon=False,ncol=2,loc='upper center',fontsize=9)
 save(fig,'behavior-comparison.pdf')
-print('Created generation figure only' if args.generation_only else 'Created 3 vector figures from evidence/plot-data.json')
+print('Created generation figure only' if args.generation_only else 'Created 3 vector figures from verified evidence')

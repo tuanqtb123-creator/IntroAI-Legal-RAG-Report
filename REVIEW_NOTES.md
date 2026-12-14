@@ -125,3 +125,7 @@ Script mới `audit_final_numbers.py` kiểm tra phép tính; `capture_ui.py` ch
 ứng dụng thật. Chạy minh họa trong bản sao riêng, không sửa repository hệ thống.
 Giới hạn còn lại: chưa thẩm định pháp lý độc lập, không tái chạy Hybrid/Qwen
 lịch sử, chưa kiểm tra trực tiếp Overleaf; hai underfull nhẹ ở bibliography.
+
+## R06 — Rà soát tài liệu sau R01–R05
+
+R06 đồng bộ kết luận theo RQ1–RQ3, thêm phụ lục truy xuất nguồn, ghi rõ mẫu số p50 và Demo refuse/clarify, bỏ nhận định chất lượng diễn đạt chưa đo. Log audit token được đối chiếu hash với candidate dựng lại; khác B2 gốc, không đảo kết quả giảm joint strict. Xem `evidence/candidate-token-audit.md` và `revision/REVIEW_DISPOSITION.md`. Không sửa repository hệ thống, không chạy benchmark mới; SYS01–SYS08 vẫn OPEN. Chưa sửa slide. Kết quả build chính thức và reviewer visual gate xem checkpoint R06/FINAL_QA.

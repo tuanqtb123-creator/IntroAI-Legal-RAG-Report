@@ -1,0 +1,160 @@
+{
+  "kind": "candidate_rebuilt",
+  "system_snapshot": "92c170ac859d060109e2f183c7263b7edd9daac3",
+  "original_run_commit": "29224ae8536c7a6df95521e3dc67e47279da2fa0",
+  "rescore_commit": "71c4c060b3375c6345a1deb5b7e76e9bc01d9830",
+  "source_summary_url": "https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final_report.json",
+  "source_summary_sha256_local": "96ac1b0195d8c7c4f0c4610bfe2ff2be141934a9cdb8c5a2e1796d789a953f4a",
+  "corpus_sha256": "97b96ddc2032184a8c7fb15f28d0b3482a7512337e38529407724c6e656c02c8",
+  "original_B2_corpus_sha256": "fd9fcdcf81d4de7b2ea9898568863287baff7d17bdc3b895b3d09d6afb44f059",
+  "index_manifest_identity": "e92db880601a73ec1903b385c0725676b98f54a8c82896e03b638a4c585f1a4b",
+  "index_manifest_file_sha256": "9843277a2c8e7d2665152ba332e1b65e1743ed559f915908ad600c5450cb731c",
+  "index": {
+    "documents": 7,
+    "chunks": 6981,
+    "parents": 1216
+  },
+  "candidate_build_settings": {
+    "requested_embedder": "st",
+    "embedder_signature": "st-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "st_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_tokenizer_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "chunk_token_budget": 120,
+    "embed_batch_size": 32,
+    "embed_device": "cpu",
+    "hashing_dim": 0,
+    "openai_embedding_model": "",
+    "doc2query": false,
+    "document_prefix": "",
+    "runtime_token_limit": 128
+  },
+  "rounding": "Calculate from per_question, round once to 3 decimals; p50 ms to nearest integer for display; do not reround aggregate.",
+  "sets": {
+    "questions": {
+      "label": "Dev",
+      "n_questions": 30,
+      "n_answerable": 25,
+      "dataset": {
+        "path": "data/eval/questions.jsonl",
+        "sha256": "f2dbc8c6cf6c37c8e276d9e2fa06224e118d73868d861b20c4a6303e66f05522",
+        "n_questions": 30
+      },
+      "settings": {
+        "mode": "extractive",
+        "method": "hybrid",
+        "llm": "không dùng",
+        "embedder": "auto",
+        "reranker": "heuristic",
+        "llm_provider": "extractive",
+        "min_confidence": 0.6,
+        "fusion": "rrf",
+        "top_k_final": 6,
+        "article_ranking": true,
+        "expand_parent": true,
+        "allow_soft_filter": true,
+        "query_expansion": true
+      },
+      "source_path": "data/eval/final/candidate/questions/results.json",
+      "source_url": "https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final/candidate/questions/results.json",
+      "source_sha256_local": "b7066294d3558ab30571fcf85071256a486b43688cfc466bf0e9fb64ad77b15c",
+      "metrics_full": {
+        "hit@10": 1.0,
+        "mrr@10": 0.9413333333333334,
+        "citation_f1": 0.8533333333333333,
+        "joint_strict": 0.8
+      },
+      "p50_ms_full": 147.66,
+      "display": {
+        "hit@10": "1,000",
+        "mrr@10": "0,941",
+        "citation_f1": "0,853",
+        "joint_strict": "0,800",
+        "p50_ms": 148
+      }
+    },
+    "robustness": {
+      "label": "Robustness",
+      "n_questions": 18,
+      "n_answerable": 18,
+      "dataset": {
+        "path": "data/eval/robustness.jsonl",
+        "sha256": "3fa08b19f60a54a7d9540e423451f5149b5b066e0db218060c2503fe83d06f63",
+        "n_questions": 18
+      },
+      "settings": {
+        "mode": "extractive",
+        "method": "hybrid",
+        "llm": "không dùng",
+        "embedder": "auto",
+        "reranker": "heuristic",
+        "llm_provider": "extractive",
+        "min_confidence": 0.6,
+        "fusion": "rrf",
+        "top_k_final": 6,
+        "article_ranking": true,
+        "expand_parent": true,
+        "allow_soft_filter": true,
+        "query_expansion": true
+      },
+      "source_path": "data/eval/final/candidate/robustness/results.json",
+      "source_url": "https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final/candidate/robustness/results.json",
+      "source_sha256_local": "9a18bd86361ef14fbb1dc7da1d4f9f85edf6504665231c38a89f1182783292af",
+      "metrics_full": {
+        "hit@10": 1.0,
+        "mrr@10": 0.8564814814814815,
+        "citation_f1": 0.48148148148148145,
+        "joint_strict": 0.2777777777777778
+      },
+      "p50_ms_full": 147.15,
+      "display": {
+        "hit@10": "1,000",
+        "mrr@10": "0,856",
+        "citation_f1": "0,481",
+        "joint_strict": "0,278",
+        "p50_ms": 147
+      }
+    },
+    "demo_questions": {
+      "label": "Demo",
+      "n_questions": 14,
+      "n_answerable": 11,
+      "dataset": {
+        "path": "data/eval/demo_questions.jsonl",
+        "sha256": "22a343f65765c1db6b5fc772fc22483cd743b7250a8622e76c7dec09a9184611",
+        "n_questions": 14
+      },
+      "settings": {
+        "mode": "extractive",
+        "method": "hybrid",
+        "llm": "không dùng",
+        "embedder": "auto",
+        "reranker": "heuristic",
+        "llm_provider": "extractive",
+        "min_confidence": 0.6,
+        "fusion": "rrf",
+        "top_k_final": 6,
+        "article_ranking": true,
+        "expand_parent": true,
+        "allow_soft_filter": true,
+        "query_expansion": true
+      },
+      "source_path": "data/eval/final/candidate/demo_questions/results.json",
+      "source_url": "https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final/candidate/demo_questions/results.json",
+      "source_sha256_local": "56a2c9317837f432c9f58501585fb328cb14a5766f9945c4ff5aa8b4bd5b89ef",
+      "metrics_full": {
+        "hit@10": 1.0,
+        "mrr@10": 0.8939393939393939,
+        "citation_f1": 0.696969696969697,
+        "joint_strict": 0.6363636363636364
+      },
+      "p50_ms_full": 151.36,
+      "display": {
+        "hit@10": "1,000",
+        "mrr@10": "0,894",
+        "citation_f1": "0,697",
+        "joint_strict": "0,636",
+        "p50_ms": 151
+      }
+    }
+  }
+}

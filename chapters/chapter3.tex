@@ -10,6 +10,20 @@ NumPy được sử dụng để lưu và tính điểm vector, Sentence Transfo
 \input{tables/technologies}
 \end{table}
 
+\begin{table}[htbp]\centering\small
+\caption{Ánh xạ thành phần thiết kế với module hiện thực}\label{tab:implementation-modules}
+\begin{tabularx}{\textwidth}{lYY}\toprule
+Thành phần & Module & Vai trò\\\midrule
+Chuẩn bị corpus & \code{legal_rag/ingest} & Nạp, tách Điều/Khoản, chunk, parent, metadata\\
+Chuẩn hóa & \code{legal_rag/text} & Unicode, tokenizer nhiều kênh, HTML\\
+Truy hồi & \code{legal_rag/index} & BM25, embedding, fusion, query, rerank\\
+Trả lời & \code{legal_rag/generate} & Extractive, LLM, guard, hậu xử lý, fallback\\
+API và web & \code{legal_rag/api} & FastAPI, phục vụ giao diện\\
+Đánh giá & \code{legal_rag/eval} & Dataset, runner, metric, chấm lại\\
+\bottomrule\end{tabularx}\end{table}
+
+Các module thuộc repository hệ thống, không phải script Python sinh tài liệu trong repository báo cáo. Lệnh cài đặt và CLI chạy ứng dụng khác với lệnh biên dịch XeLaTeX. Chỉ mục và kết quả được xác định theo snapshot đã lưu; dựng mới corpus không bảo đảm tái tạo chỉ mục lịch sử. Các mô hình và thư viện dự phòng có trong mã không mặc nhiên được dùng trong cấu hình chính.
+
 Ma trận vài nghìn vector được tìm tuyến tính bằng NumPy; hệ thống không dùng FAISS, Chroma hoặc LangChain. Pipeline tự điều phối các bước, giúp quan sát điểm và metadata nhưng đòi hỏi kiểm tra sự nhất quán giữa các thành phần.
 
 Mô hình embedding dùng trong đánh giá là \code{paraphrase-multilingual-MiniLM-L12-v2} của Sentence Transformers, đầu ra 384 chiều. Nhánh LLM được đo với Qwen2.5 14B qua Ollama. Tên mô hình cấu hình mặc định của ứng dụng có thể khác mô hình thực nghiệm; vì vậy, các kết quả LLM trong Chương~\ref{chap:evaluation} luôn gắn với Qwen2.5 14B và fallback. Không dùng tên mô hình mặc định để suy ra backend đã đo.
@@ -22,7 +36,9 @@ Quá trình nhập dữ liệu đọc văn bản cùng metadata, làm sạch r�
 
 Corpus lưu bản văn bản và chunk dưới JSONL, thuận lợi cho kiểm tra từng đối tượng. Chỉ mục BM25 lưu danh sách posting và thống kê độ dài; chỉ mục dense lưu ma trận vector, danh sách chunk tương ứng cùng thông tin bộ mã hóa. Với baseline, có 3.281 hàng vector, 384 chiều, 697 parent và 31.059 token phân biệt trong BM25. Token ở đây gồm nhiều kênh, không đồng nghĩa với 31.059 từ vựng tiếng Việt độc lập.
 
-Lệnh dựng chỉ mục dùng \code{text} chứa header của chunk. Trong khi trả lời, hệ thống ưu tiên \code{raw_text} để tránh chọn header thành một câu nội dung. Các vector tài liệu được chuẩn hóa L2 ngay khi mã hóa; một câu hỏi mới được chuyển thành vector cùng không gian trước khi nhân ma trận. Bộ nạp kiểm tra số vector và số chunk, đồng thời đối chiếu chữ ký mô hình. Khi không khớp, dense bị tắt hoặc chương trình báo lỗi nếu yêu cầu bắt buộc, tránh trả thứ hạng từ hai không gian khác nhau.
+Chuỗi \code{text} có header được dùng để đánh chỉ mục; \code{raw_text} giữ thân văn bản cho trả lời. Baseline có ma trận $3281\times384$ (3.281 hàng, 384 chiều); với float32, riêng ma trận chiếm 5.039.616 byte, khoảng 4,81 MiB, chưa gồm model, BM25 và metadata. Vector được chuẩn hóa L2; truy vấn phải dùng cùng không gian embedding. Loader kiểm số vector và số chunk; nếu chữ ký bộ mã hóa lưu trong chỉ mục không rỗng và khác chữ ký đang dùng, dense bị tắt hoặc báo lỗi khi yêu cầu bắt buộc.
+
+Tuy đọc \code{chunk_ids.json}, loader chưa đối chiếu đầy đủ thứ tự định danh với danh sách chunk; truy hồi dense dùng chỉ số hàng để lấy chunk tương ứng. \code{embeddings_meta.json} của baseline có trường \code{text_hash} rỗng. Chỉ mục cùng số lượng nhưng sai thứ tự có thể không bị phát hiện. Cần bổ sung kiểm tra ordered IDs, hash chuỗi text, model revision, dim/dtype và hash artifact trước khi mở dense. Chỉ nạp chỉ mục BM25 dạng pickle từ nguồn tin cậy. Đây là yêu cầu tăng cường integrity, chưa phải cơ chế đã được hiện thực đầy đủ.
 
 \begin{examplebox}
 \textbf{Các lệnh chính}\par
@@ -31,43 +47,77 @@ Lệnh dựng chỉ mục dùng \code{text} chứa header của chunk. Trong khi
 \texttt{python -m legal\_rag serve --port 8000}
 \end{examplebox}
 
-Những lệnh trên lần lượt chuẩn bị corpus, xây chỉ mục và chạy ứng dụng. Để tái lập một đánh giá, cần giữ cả corpus và chỉ mục ứng với kết quả, không dựng lại rồi mặc định vẫn là cùng dữ liệu. Chính sách này đặc biệt quan trọng khi cấu hình chunking đã thay đổi từ ký tự sang token. Cấu hình mới có thể tạo nhiều chunk hơn và giữ tỷ lệ token cao hơn, nhưng đó là một phương án khác cần so sánh có kiểm soát.
+Các lệnh trên là ví dụ dựng hệ thống. Để đọc lại số liệu phải dùng manifest và dataset đã khóa trong artifact \code{data/eval/results.json} và các kết quả dưới \code{data/eval/final/}. Không ghi đè chỉ mục baseline bằng kết quả dựng mới rồi mặc định đó là tái lập chính xác lần chạy lịch sử.
 
-Với baseline, mục tiêu 900 ký tự không khớp hoàn toàn với giới hạn 128 token của encoder. Một kiểm tra hồi cứu ghi nhận 2.927/3.281 chunk vượt ngưỡng token này, tối đa 560 token theo tokenizer được dùng. Kết quả cho thấy nguy cơ mất phần đuôi khi mã hóa, không có nghĩa mọi câu hỏi trên các chunk đó đều sai. BM25 vẫn đọc chuỗi token và parent vẫn lưu nội dung, nên tác động cuối còn phụ thuộc câu hỏi và bước chọn bằng chứng.
+Với baseline mục tiêu khoảng 900 ký tự, phép kiểm hồi cứu ghi nhận 2.927/3.281 chunk (89,21\%) vượt 128 token, tối đa 560 token. Đây là tỷ lệ chunk vượt ngưỡng, không phải tỷ lệ token mất hay tỷ lệ câu trả lời sai. Script audit đếm trên chuỗi có header, gồm special token, không truncation/padding; revision tokenizer dùng khi dựng baseline không được lưu đầy đủ, nên chưa chứng minh tương đương tuyệt đối với lần mã hóa lịch sử. Khi mã hóa, phần ngoài giới hạn chuỗi có thể bị cắt. BM25 vẫn dùng văn bản và parent có thể bổ sung ngữ cảnh ở tầng sau. Cần đo bằng chứng còn lại sau từng tầng mới lượng hóa tác động; không quy toàn bộ mức giảm Dense trên robustness cho truncation.
 
-Phương án chunk theo token kiểm tra độ dài trên cả header và thân, với ngân sách cấu hình 120 token và overlap 16 token cho các mảnh cần cắt cứng. Trong báo cáo, kỹ thuật này được trình bày như một cách hiện thực hóa cải tiến, không gán nó cho chỉ mục baseline. Nhóm giữ baseline làm trục so sánh chính để tránh trộn tác động của chia đoạn với tác động của phương thức truy hồi.
+Phương án chia token kiểm tra header và thân theo ngân sách cấu hình 120 token, overlap 16 token đối với các mảnh cần cắt cứng. Ứng viên dựng lại tạo 6.981 chunk và 1.216 parent, khác baseline 3.281 chunk và 697 parent, đồng thời khác hash B2 gốc. Chương~\ref{chap:evaluation} cho thấy joint strict giảm trên cả ba bộ có đáp án. Log audit của lần dựng candidate ghi hash đầu vào trùng corpus candidate, tối đa 120 token và 0/6.981 chunk vượt 128 token; tỷ lệ token bị cắt theo giới hạn này là 0,00\% trong log. Đây là số liệu audit chuỗi đầu vào theo tokenizer đã ghim, không phải kiểm chứng độc lập việc mã hóa lịch sử hay chất lượng chọn ngữ cảnh. Giảm truncation không tự động nâng chất lượng hỏi đáp.
 
 \section{Cài đặt quá trình truy hồi}
 
-Tokenizer tạo các token có tiền tố \code{w:}, \code{f:}, \code{b:} cho unigram giữ dấu, unigram bỏ dấu và bigram bỏ dấu. Ví dụ ``đất đai'' có các biểu diễn \code{w:đất}, \code{f:dat}, \code{b:dat_dai}. Bigram được tạo trên chuỗi sau lọc hư từ nên có thể khác các cặp âm tiết liền kề nguyên gốc. Đây là xử lý từ vựng theo quy tắc, không phải bộ phân đoạn từ tiếng Việt đầy đủ.
+Tokenizer tạo các token có tiền tố \code{w:}, \code{f:}, \code{b:} cho unigram giữ dấu, unigram bỏ dấu và bigram bỏ dấu. Ví dụ ``đất đai'' sinh lần lượt \code{w:đất}, \code{f:dat}, \code{w:đai}, \code{f:dai}, \code{b:dat_dai}. Bigram được tạo trên chuỗi sau lọc hư từ nên có thể khác các cặp âm tiết liền kề nguyên gốc. Đây là xử lý từ vựng theo quy tắc, không phải bộ phân đoạn từ tiếng Việt đầy đủ.
+
+Tokenizer BM25 giữ tín hiệu phủ định và động từ tình thái, nhưng bộ nhận diện loại câu hỏi sử dụng các mẫu từ khóa có dấu; vì vậy truy vấn không dấu có thể truy hồi được đoạn đúng mà thiếu type bonus. Đề xuất chuẩn hóa cả mẫu và truy vấn theo cùng quy tắc, có test đối chứng có dấu/không dấu và bảo toàn phủ định. Chưa có kết quả đo sau cải tiến này.
 
 BM25 thống kê tần suất và document frequency khi lập chỉ mục, rồi cộng điểm từ các posting trùng truy vấn theo \eqref{eq:bm25}. Nhánh dense thực hiện tích vô hướng giữa ma trận tài liệu và vector câu hỏi theo \eqref{eq:cosine}. Trước khi chọn ứng viên tốt nhất, mặt nạ giới hạn văn bản được áp dụng nếu có. Khi chỉ chạy một nhánh, pipeline không cần hợp nhất hai danh sách; còn ở chế độ hybrid, RRF được dùng trước heuristic.
 
-Heuristic chuẩn hóa riêng điểm BM25 và dense trong tập ứng viên bằng min--max. Phần lõi điểm gồm 0,24 cho dense, 0,22 cho BM25 và 0,20 cho coverage; các thành phần còn lại đo khớp cụm, tiêu đề, loại câu hỏi, định ngữ số lượng và số Điều. Coverage phản ánh phần từ nội dung câu hỏi có mặt trong đoạn, còn khớp tiêu đề giúp phân biệt một quy định trung tâm với đoạn chỉ nhắc chủ đề. Các trọng số là lựa chọn thủ công trong phát triển, không phải tham số của mô hình learning-to-rank đã huấn luyện.
+Heuristic chuẩn hóa riêng điểm BM25 và dense bằng min--max trong tập ứng viên (khi khoảng điểm bằng không, mẫu số thay bằng một). Điểm của mỗi chunk được tính theo đúng các hệ số trong \code{heuristic_rerank}:
+\begin{equation}\label{eq:heuristic-score}
+\begin{aligned}
+s_h={}&0{,}24s_D+0{,}22s_B+0{,}20c_w+0{,}05p\\
+&+0{,}04t_o+0{,}08t_p+0{,}09t_c\\
+&+0{,}08b_t+0{,}10b_q+0{,}10b_a.
+\end{aligned}
+\end{equation}
+Trong đó $s_D,s_B$ là điểm dense/BM25 đã chuẩn hóa; $c_w$ là tỷ lệ giao tập từ nội dung truy vấn và chunk trên kích thước tập từ truy vấn (không phải coverage có trọng số IDF của tầng chọn câu). $p$ là tỷ lệ bigram truy vấn khớp thân đoạn; $t_o,t_p,t_c$ lần lượt là title overlap, title phrase và title coverage. $t_o$ chia cho số từ truy vấn, $t_c$ chia cho số từ tiêu đề; $t_p$ đo bigram truy vấn xuất hiện trong tiêu đề. Các mẫu số rỗng được thay bằng một. $b_t$ là type bonus, $b_q$ là qualifier trong $[-1,1]$; $b_a=1$ khi truy vấn có tham chiếu Điều và số Điều của chunk khớp, ngược lại bằng không. Thưởng số Điều không tự xác nhận đúng phiên bản văn bản.
+
+Tổng chín trọng số chính bằng 1,10, chưa tính thưởng số Điều. Điểm là tổ hợp heuristic dùng sắp xếp, không phải phân phối xác suất. RRF tạo shortlist theo thứ hạng, còn heuristic tính lại điểm bằng các tín hiệu riêng. Vì chuẩn hóa phụ thuộc tập ứng viên, thay nhánh truy hồi cũng thay phân bố điểm tầng sau. Các trọng số được chọn thủ công trong phát triển; chưa có kiểm chứng độc lập chúng tối ưu.
 
 Đặc trưng thời hạn tìm số đi kèm ngày/tháng/năm; đặc trưng mức hưởng tìm tiền hoặc tỷ lệ; đặc trưng độ tuổi tìm đơn vị tuổi. Định ngữ số lượng giúp phân biệt công ty một thành viên với hai thành viên. Tuy nhiên, cùng đối tượng vẫn có thể xuất hiện trong nhiều hành vi pháp lý; khớp loại câu hỏi không tự xác định được hành vi nào được hỏi. Đây là lý do giữ cả tập khó khi đánh giá, thay vì chỉ dùng câu chứa tiêu đề đúng.
 
-Xếp hạng theo Điều tính điểm nhóm từ điểm chunk tốt nhất cộng 10\% tổng ba chunk tốt nhất và tín hiệu tiêu đề/ý định điều kiện. Thứ hạng Điều được giữ trong metadata để bước chọn ngữ cảnh không vô tình xếp lại chỉ theo chunk score. Các chunk được xen kẽ theo Điều trước khi mở rộng parent, tránh để nhiều đoạn cùng Điều chiếm toàn bộ danh sách. Hai cờ xếp hạng Điều và mở rộng parent vẫn độc lập để có thể đánh giá riêng tác động của từng bước.
+Xếp hạng nhóm $A$ theo cặp văn bản--Điều sử dụng:
+\begin{equation}\label{eq:article-aggregate}
+\begin{aligned}
+S(A)={}&\max_{i\in A}s_i+0{,}10\sum_{i\in\mathrm{Top3}(A)}s_i\\
+&+0{,}15c_A+0{,}10h_A.
+\end{aligned}
+\end{equation}
+Ở đây $s_i$ là điểm chunk, $c_A$ là tỷ lệ từ nội dung của cụm mở rộng truy vấn được phủ trong tiêu đề Điều (bằng không nếu không có từ mở rộng), $h_A$ bằng một nếu cụm mở rộng đầu tiên có tiền tố ``điều kiện'' khớp tiêu đề sau bỏ dấu, ngược lại bằng không. Top3 dùng tối đa ba chunk hiện có. Chunk không có số Điều được giữ độc lập, không hưởng thưởng nhóm.
 
-Pipeline rút gọn được trình bày trong Bảng~\ref{tab:pseudocode}. Giả mã thể hiện thứ tự xử lý, không liệt kê mọi nhánh lỗi. Đáng chú ý, việc trả lời chỉ bắt đầu sau khi đã có nguồn cụ thể; tên Điều và URL không được tạo bằng cách yêu cầu LLM tự nhớ.
+Nếu ba chunk gần trùng có cùng điểm $s>0$, phần thưởng tổng là $0{,}30s$ thay vì $0{,}10s$ của một chunk có cùng điểm, khi tín hiệu khác bằng nhau. Đây là nguy cơ ưu tiên Điều nhiều đoạn chồng lấn, không phải kết luận mọi Điều dài luôn xếp cao. Cần đối chiếu max-only hoặc gom bằng chứng không trùng trên cùng corpus và bộ câu. Thứ hạng Điều được lưu trong metadata; chunk được xen kẽ theo thứ hạng nhóm, sau đó mở rộng parent nếu bật. Hai cờ xếp hạng Điều và mở rộng parent độc lập.
+
+Pipeline rút gọn trong Bảng~\ref{tab:pseudocode} mô tả hiện thực của snapshot, không liệt kê mọi nhánh lỗi và không phải chính sách fail-closed đề xuất ở Chương~\ref{chap:design}.
 
 \begin{table}[htbp]\centering\small
 \caption{Giả mã pipeline hỏi đáp chính}\label{tab:pseudocode}
 \begin{tabularx}{\textwidth}{rY}\toprule Bước & Xử lý\\\midrule
-1 & Phân tích câu hỏi; xác định văn bản, số Điều và loại nhu cầu.\\
-2 & Nếu đủ điều kiện tra cứu Điều trực tiếp, lấy căn cứ tương ứng; nếu không, chạy nhánh truy hồi được chọn.\\
-3 & Hợp nhất BM25--dense bằng RRF khi dùng hybrid; heuristic chấm lại ứng viên.\\
-4 & Gom và xếp hạng theo Điều; mở rộng parent khi bật; lấy top-$k$.\\
+1 & Phân tích câu hỏi; xác định gợi ý văn bản, số Điều và loại nhu cầu.\\
+2 & Thử tra cứu Điều trong tầng truy hồi; nếu khớp trực tiếp, lấy chunk/parent, ghép hoặc chọn câu và trả mode article-lookup với điểm quy tắc 0,92, cờ đủ bằng chứng đúng; bỏ qua bước 3--7.\\
+3 & Nếu không khớp trực tiếp, truy hồi theo phương thức đã chọn; RRF khi hybrid, heuristic chấm lại ứng viên theo cấu hình. Nếu không có đoạn, trả thông báo thiếu căn cứ.\\
+4 & Xếp hạng mức Điều và mở rộng parent khi bật; lấy top-$k$.\\
 5 & Chọn nhóm ngữ cảnh liên quan, ghép nội dung và giảm overlap.\\
-6 & Extractive chọn câu; hoặc LLM nhận ngữ cảnh đánh số và qua claim guard.\\
-7 & Nếu nhánh LLM không sử dụng được, fallback extractive; tạo citation, cảnh báo và đầu ra.\\
+6 & Extractive chọn câu và áp ngưỡng; hoặc LLM nhận nguồn đánh số và qua claim guard.\\
+7 & Nếu LLM không dùng được, fallback extractive; trả citation, cảnh báo và đầu ra. Cờ đủ bằng chứng của LLM chưa là chốt chặn cứng.\\
 \bottomrule\end{tabularx}\end{table}
 
 \section{Xử lý câu hỏi và tạo câu trả lời}
 
 Để minh họa xuyên suốt, xét câu q05: ``Lao động nữ được nghỉ thai sản trước và sau khi sinh con bao lâu?''. Nhãn căn cứ là Điều 139 của Bộ luật Lao động 2019; cụm cần có là ``06 tháng''. Đây là đầu vào trong bộ cơ sở, không phải tình huống pháp lý cá nhân mới. Kết quả lưu cho cấu hình chính trích đúng Điều và chứa thông tin vàng, nhưng đồng thời chọn thêm một số câu bổ trợ.
 
-Bộ phân tích nhận diện nhu cầu thời gian. BM25 khai thác các từ ``lao động'', ``nữ'', ``thai sản'', ``sinh con''; embedding bổ sung tín hiệu ngữ nghĩa. Kết quả được gom theo Điều và có thể mở rộng từ child ở Hình~\ref{fig:chunk} sang parent. Nhờ vậy, bước chọn câu tiếp cận được cả giới hạn trước sinh và các trường hợp nghỉ thêm mà không chỉ nhìn đoạn con đầu tiên.
+Câu này thuộc loại hỏi thời hạn. Bảng~\ref{tab:q05-trace} phân biệt trường quan sát được từ kết quả đã lưu với thông tin kiến trúc. Artifact chứa thứ hạng căn cứ và đầu ra nhưng không lưu đầy đủ các chunk, điểm từng ứng viên hay pool câu qua mọi tầng. Vì vậy, không khẳng định chunk cụ thể nào đã được chọn hoặc nguyên nhân chính xác của điểm số.
+
+\begin{table}[htbp]\centering\small
+\caption{Trace q05 từ đầu ra thực nghiệm đã lưu}\label{tab:q05-trace}
+\begin{tabularx}{\textwidth}{lY}\toprule
+Bước & Quan sát và giới hạn\\\midrule
+Nhãn vàng & Bộ luật Lao động 2019, Điều 139; cụm ``06 tháng''.\\
+Cấu hình & Hybrid--extractive baseline, dev; evaluator top-$k=10$.\\
+Truy hồi & Điều 139 Lao động 2019 đứng thứ nhất; tiếp theo là Điều 53, 54, 55, 61, 52 BHXH 2024, Điều 137 Lao động 2019 và Điều 50, 60, 59 BHXH 2024.\\
+Ngữ cảnh & Điều 139 có c0/c1/c2 và parent như Hình~\ref{fig:chunk}; danh sách chunk được chọn không lưu trong artifact.\\
+Đầu ra & Có 06 tháng, trước sinh không quá 02 tháng và các câu bổ trợ; mode extractive.\\
+Căn cứ và metric & Một căn cứ Điều 139; Hit@1, MRR@10, Citation F1, contains\_all, joint strict đều bằng 1.\\
+Điểm và thời gian & Confidence 0,821; cờ đủ bằng chứng đúng; truy hồi 160,85 ms, sinh 3,41 ms, tổng 164,26 ms (một câu).\\
+\bottomrule\end{tabularx}\end{table}
 
 Ví dụ dưới đây trình bày lại marker gốc [1] thành [S1] theo quy ước nguồn pháp luật của báo cáo. Đầu ra gốc và marker trên ảnh giao diện được giữ nguyên.
 
@@ -79,15 +129,19 @@ Theo quy định tại Điều 139. Nghỉ thai sản -- Bộ luật Lao động
 Phần trên chỉ trích một câu từ đầu ra đầy đủ; các câu bổ sung còn được lưu trong kết quả thực nghiệm.
 \end{examplebox}
 
+Ví dụ q05 đạt theo cụm vàng và citation của evaluator, nhưng nhãn ``06 tháng'' không kiểm được mọi điều kiện hoặc mức liên quan của các câu bổ trợ. Đầu ra lược trích không phải toàn bộ đầu ra đã chấm. Ảnh giao diện mục tiếp theo dùng BM25--extractive, offline, $k=6$, khác bản đo Hybrid với $k=10$. Hai nguồn được giữ tách biệt; không suy ra từ ảnh rằng lời đáp Hybrid đã được tái tạo chính xác.
+
 Trong extractive, pool câu được tạo từ thân đoạn sau khi bỏ tiêu đề. Mỗi câu được chấm theo coverage có trọng số IDF ước lượng trong pool, loại câu hỏi, tiêu đề và ưu tiên truy hồi. Vị trí đầu đoạn, nhóm Điều đứng đầu và dấu hiệu cực trị như ``tối đa'' hoặc ``ít nhất'' là các tín hiệu bổ sung. Những câu quá dài, câu dẫn nhập hoặc các mảnh tiêu đề có cách xử lý riêng; thuật toán không đơn thuần lấy câu đầu của đoạn đầu.
 
 Mặc định số câu được chọn là bốn; khi phát hiện liệt kê, giới hạn có thể tăng lên ít nhất 12 để giữ các điểm ngắn. Ghép câu theo nhóm Điều và khử trùng giảm việc lặp lại do overlap. Tuy nhiên, chọn ít câu cũng tạo nguy cơ bỏ mất một mốc thời gian hoặc một điều kiện nằm cạnh câu có điểm cao. Chương~\ref{chap:evaluation} dùng lỗi về nghỉ Tết để phân tích chính loại thất bại này.
 
-Citation được tạo từ chunk thực sự đóng góp vào câu trả lời, gồm số Điều, tên văn bản và đoạn trích. Trường hợp tra cứu Điều trực tiếp ghép các chunk theo thứ tự và loại chồng lấn, thay vì mặc định chỉ lấy chunk đầu. Nếu phải rút gọn hiển thị, ứng dụng có cảnh báo. Điểm 0,92 của tuyến này là giá trị quy tắc, không phải tỷ lệ đúng thực nghiệm được đo cho mọi truy vấn nêu số Điều.
+Citation được tạo từ nguồn đã chọn, gồm số Điều, tên văn bản và đoạn trích. Đường article-lookup dùng parent hoặc ghép chunk theo thứ tự, giảm overlap; có thể hiển thị nội dung Điều tối đa 4.000 ký tự (cảnh báo khi rút gọn), hoặc chọn câu. Nếu không chọn được văn bản trả lời, nhánh này có thể dùng 1.500 ký tự đầu của thân Điều. Code gán confidence 0,92 và \code{evidence_sufficient=True} theo quy tắc trước nhánh LLM. Đây không phải kiểm tra thuộc tính được hỏi; sáu bẫy o22--o27 cho thấy đúng số Điều vẫn có thể sai nhu cầu. Chưa có bản đo sau khi tách lookup nguyên văn khỏi QA theo thuộc tính.
 
 Nhánh LLM đóng gói ngữ cảnh có marker và hướng dẫn nêu nguồn sau mỗi ý. Claim guard tách phát biểu, kiểm tra số, tham chiếu Điều/Khoản và dấu hiệu phủ định trong nguồn được dẫn. Ngưỡng tỷ lệ claim có hỗ trợ là 0,70, cùng các kiểm tra marker và độ dài nội dung giữ lại. Nếu phần đủ hỗ trợ quá ngắn, hệ thống loại đầu ra đó và trả bằng extractive; token đã dùng vẫn được ghi nhận dù kết quả cuối là fallback.
 
 Đầu ra LLM có thể bị lọc bớt hoặc thay bằng thông báo từ chối chuẩn khi một câu từ chối vẫn kèm phát biểu không được nguồn hỗ trợ. Việc kiểm tra không phải suy luận ngữ nghĩa: câu có đủ các con số trong nguồn vẫn có thể gắn số với sai đối tượng. Nhóm dùng \emph{claim support heuristic}, tỷ lệ phát biểu đạt quy tắc hỗ trợ bề mặt, khi bàn về chỉ số này để tránh đồng nhất với kiểm chứng pháp lý từng phát biểu.
+
+Cờ \code{evidence_sufficient=False} ở nhánh LLM chưa phải cổng chặn cứng; code có thể vẫn trả văn bản đã sinh. Không dùng claim support như xác suất đúng và không xem fallback là tự động an toàn.
 
 \section{Giao diện và chức năng sử dụng}
 
@@ -98,11 +152,27 @@ Giao diện web cung cấp ô câu hỏi, bộ lọc văn bản, lựa chọn tr
 \caption{Giao diện hỏi đáp về thời gian nghỉ thai sản với cấu hình BM25--extractive (offline, top-$k=6$). Ảnh ghép phần câu hỏi và kết quả; ký hiệu [1] dùng để dẫn nguồn pháp luật, tương ứng với [S1] trong báo cáo.}\label{fig:ui}
 \end{figure}
 
+Ảnh được ghép từ hai vùng của cùng một kết quả thật, giữ marker gốc [1]. Lần chụp sử dụng BM25--extractive trên chỉ mục baseline, dense bị tắt vì chữ ký embedder runtime không tương thích; cache tắt. Vì vậy đây là minh chứng chức năng giao diện, không phải bằng chứng về độ trễ hoặc chất lượng Hybrid/LLM. Chưa có ảnh chạy Hybrid--LLM được lưu kèm báo cáo.
+
 Kết quả hỏi đáp được tổ chức thành nội dung, nguồn citation và cảnh báo. Người dùng có thể mở đoạn truy hồi để đối chiếu với câu trả lời. Nhãn chế độ phân biệt trích xuất, LLM và fallback; đây là thông tin cần thiết vì hai câu trông giống nhau có thể được tạo bằng đường khác. Chế độ offline bỏ bước LLM mà vẫn dùng pipeline truy hồi, nếu tài nguyên cần thiết đã sẵn trên máy.
 
-API nhận câu hỏi dài tối đa 1.000 ký tự và top-$k$ trong khoảng 1--50. Endpoint hỏi đáp trả dữ liệu có cấu trúc; endpoint tìm kiếm trả danh sách đoạn; các endpoint trạng thái và thống kê phản ánh chỉ mục đã nạp. Khi thiếu chỉ mục, lỗi HTTP 503 hướng người dùng chuẩn bị dữ liệu. Việc kiểm tra trạng thái có thể kích hoạt nạp lười, nên không thể dùng một phép gọi health trước đo rồi vẫn gọi kết quả sau đó là cold start.
+API kiểm tra câu hỏi/truy vấn dài 1--1.000 ký tự, top-$k$ trong khoảng 1--50 và phương thức thuộc hybrid, bm25, dense. Bảng~\ref{tab:api-contract} ghi hợp đồng thực tế, không phải kết quả gọi HTTP mới.
 
-Ứng dụng giữ chỉ mục dùng chung và có cơ chế đồng bộ khởi tạo. Cache trả lời là cache trong bộ nhớ tiến trình; cấu hình mặc định có sức chứa 100, giới hạn truy cập 60 yêu cầu/phút. Các khả năng phục vụ này không tham gia phép đo trực tiếp quanh hàm trả lời ở Chương~\ref{chap:evaluation}. Độ trễ evaluator không bao gồm mạng trình duyệt hoặc lợi ích lặp truy vấn từ cache API.
+\begin{table}[htbp]\centering\small
+\caption{Endpoint và trường dữ liệu chính của ứng dụng}\label{tab:api-contract}
+\begin{tabularx}{\textwidth}{p{2.9cm}YY}\toprule
+Endpoint & Đầu vào chính & Đầu ra chính\\\midrule
+POST \code{/ask} & \code{question}, \code{top_k}, \code{doc_ids}, \code{method}, \code{reranker}; query \code{offline} & \code{answer}, \code{citations}, \code{mode}, \code{confidence}, \code{evidence_sufficient}, \code{warnings}, \code{retrieval}, \code{debug}, độ trễ, \code{cached}\\
+GET/POST\newline\code{/search} & GET: \code{q}, \code{doc_id}; POST: \code{query}, \code{doc_ids}; cả hai có \code{top_k}, \code{method} & \code{query}, \code{trace}, \code{analysis}, \code{results}; tắt parent expansion\\
+GET \code{/health} & Không tham số & \code{status}, \code{index_ready}, \code{index_manifest}, trạng thái LLM/cache\\
+GET \code{/stats} & Không tham số & Thống kê chỉ mục\\
+GET \code{/documents} & Không tham số & Danh sách metadata văn bản\\
+GET \code{/examples} & \code{limit}: 1--20, mặc định 6 & Danh sách câu gợi ý\\
+\bottomrule\end{tabularx}\end{table}
+
+Giới hạn đầu vào và top-$k$ là kiểm tra hợp đồng API, không bảo đảm chất lượng truy hồi. Khi thiếu chỉ mục, đường hỏi đáp/tìm kiếm có thể báo HTTP 503. Health có thể kích hoạt nạp lười, vì vậy không gọi phép đo sau health là cold start. Trạng thái lỗi backend, từ chối do thiếu căn cứ và clarify cần được phân biệt ở ứng dụng lẫn đánh giá.
+
+Ứng dụng giữ chỉ mục dùng chung và đồng bộ khởi tạo. Cache trả lời LRU trong bộ nhớ tiến trình mặc định chứa 100 mục; rate limit mặc định 60 yêu cầu/phút theo IP áp dụng cả khi cache hit. Khóa cache gồm câu hỏi, danh sách văn bản đã sắp, phương thức, reranker, top-$k$ và offline. Fallback do lỗi LLM không được cache. Cache hit trả độ trễ tạo câu trả lời gốc, không phải thời gian phục vụ hit; có thêm \code{cached} và \code{cache_age_ms}. Cache chỉ có hiệu lực trong phạm vi tiến trình/cấu hình thực tế. Không suy từ độ trễ evaluator sang độ trễ HTTP hay lợi ích cache hit.
 
 Giao diện còn xử lý phản hồi đến muộn để một câu hỏi trước không ghi đè kết quả của câu mới. Đây là hành vi tương tác khác với chất lượng NLP: mô hình trả lời đúng vẫn chưa đủ nếu người dùng nhìn nhầm kết quả của request trước. Các test JavaScript và API kiểm tra một phần hợp đồng này, nhưng chưa thay thế kiểm thử thủ công toàn bộ trạng thái trên trình duyệt.
 
@@ -113,3 +183,5 @@ Kiểm thử chức năng kiểm tra hợp đồng phần mềm: chuẩn hóa Un
 Các test nhỏ tạo văn bản fixture và dùng hashing để tránh phụ thuộc tải mô hình. Luồng tích hợp kiểm tra nạp văn bản, dựng chỉ mục tạm, hỏi đáp và gọi API bằng client kiểm thử. Các ca hồi quy tập trung vào số Điều, thiếu parent, lọc mềm và sự nhất quán metadata. Dữ liệu fixture chỉ phục vụ kiểm tra hành vi, không được trộn vào corpus pháp luật hoặc coi là bộ benchmark độc lập.
 
 Nhánh LLM cần kiểm tra riêng marker không tồn tại, sai con số, lỗi kết nối, timeout, retry và fallback. Mock hoặc transport lỗi giúp kiểm tra quyết định phần mềm mà không gọi mô hình trả phí. Kết quả Qwen2.5 trong thí nghiệm chính là bằng chứng khác: nó phản ánh đầu ra từ backend thật và bao gồm những câu bị guard loại. Báo cáo không suy từ test mock sang chất lượng mô hình sinh.
+
+Danh sách test trong mã nguồn chứng minh có kịch bản kiểm thử, không chứng minh mọi test đã pass tại snapshot chạy thực nghiệm. Báo cáo chưa công bố log đầy đủ của một lần chạy toàn bộ test tại commit hiện tại. Cần kiểm thử hồi quy cho o22--o27, o08, trường hợp $e=\mathrm{False}$, truy vấn không dấu, thứ tự vector bị tráo, r08 và các cặp số/điều kiện. Các ca sửa vẫn là yêu cầu phát triển; fixture/mock không thay thế đánh giá đầu ra trên corpus thật.

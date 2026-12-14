@@ -1,0 +1,41 @@
+{
+  "package": "R02",
+  "status": "PUSHED_PENDING_REVIEW",
+  "parent_sha": "e364dec39767b21157617a4e76d9fd1221190ff5",
+  "commit_message": "docs(report): R02 report complete results and failure modes",
+  "source_snapshot": "Terivn/Ai_Project@92c170ac859d060109e2f183c7263b7edd9daac3",
+  "commands": [
+    {"command": "python scripts/make_tables.py", "exit_code": 0},
+    {"command": "python scripts/audit_final_numbers.py", "exit_code": 0},
+    {"command": "python scripts/draw_results.py", "exit_code": 0},
+    {"command": "python scripts/package_verify.py --out <BUILD_DIR>", "exit_code": 0},
+    {"command": "pdfinfo report.pdf", "exit_code": 0},
+    {"command": "pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page", "exit_code": 0}
+  ],
+  "audit": {
+    "baseline_reports": 25,
+    "candidate_reports": 3,
+    "retrieval_rows": 12,
+    "retrieval_e2e_rows": 12,
+    "candidate_rows": 3,
+    "ci_rows": 4,
+    "behavior_rows": 7,
+    "ood_llm_nonassertion": "21/21",
+    "ood_lookup_nonassertion": "0/6",
+    "bm25_demo_citation_f1_display": "0,848",
+    "candidate_robustness_mrr_display": "0,856",
+    "candidate_robustness_f1_display": "0,481",
+    "llm_robustness_f1_display": "0,731"
+  },
+  "pdf": {"total_pages": 40, "main_content_pages": 36, "chapters": 4, "figures": 6, "tables": 16, "page_numbering_continuous": true, "sha256": "e2cf11a2737d32fbb66977eb1dc4f0355f4ac843328fce467831a373f79543ab"},
+  "zip": {"source_and_zip_pdf_text_identical": true, "sha256": "00febcd0811a1fad384640d7196142691db2f50a1645166c923ac465ba1367c8"},
+  "source_log": {"underfull": 2, "overfull": 0, "missing_character": 0, "undefined_reference_or_citation": 0, "latex_error": 0, "bibtex_warning": 0},
+  "zip_log": {"underfull": 2, "overfull": 0, "missing_character": 0, "undefined_reference_or_citation": 0, "latex_error": 0, "bibtex_warning": 0},
+  "visual_audit": {"contact_sheet_pages": "1-40", "full_size_changed_pages": "28-37", "suspect_pages": [6, 8, 9, 11, 14, 15, 22, 26, 31, 38], "issues": []},
+  "changed_files": [
+    "FINAL_QA.md", "README.md", "chapters/chapter4.tex", "evidence/README.md", "evidence/candidate-rebuilt.json", "evidence/cases-extra.json", "evidence/final-number-audit.json", "evidence/mapping.json", "figures/behavior-comparison.pdf", "figures/generation-comparison.pdf", "figures/retrieval-comparison.pdf", "report-overleaf.zip", "report.pdf", "revision/PROGRESS.md", "revision/checkpoints/R02.md", "revision/qa/R02-summary.json", "scripts/audit_final_numbers.py", "scripts/draw_results.py", "scripts/make_tables.py", "tables/behavior.tex", "tables/candidate.tex", "tables/ci.tex", "tables/generation.tex", "tables/llm-usage.tex", "tables/ood-split.tex", "tables/retrieval-e2e.tex", "tables/retrieval.tex"
+  ],
+  "direct_overleaf_test": false,
+  "latexmk_limit": "Perl unavailable; direct XeLaTeX/BibTeX source and ZIP builds passed",
+  "open_issues": ["Reviewer visual QA independent verification deferred to R06"]
+}

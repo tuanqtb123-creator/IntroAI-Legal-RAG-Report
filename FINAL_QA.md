@@ -1,3 +1,70 @@
+# Kiểm tra hiện hành — R06
+
+- Parent local và main repo đích: `73e4988c08e0ae4ee212e21648603b5e8db7db63`. Patch gốc R06 SHA256 `166068bab2efad8338a3d47726baac56a3749b478d2773d260493f23fae6555b`; `git apply --check`, áp dụng và reverse check đã đạt trước lượt sửa bổ sung. Patch sửa lệnh của reviewer SHA256 `5188a8a921e8f695d9ad04dcef02dc2561726fcd294ed3175fba85d57e49f0d3`; `git apply --check`, áp dụng và reverse check đều exit 0. Không chạy lại `prepare_evidence.py`, không sửa repository hệ thống hoặc slides.
+- `python scripts/audit_final_numbers.py` exit 0 trước và sau generator; `python scripts/make_tables.py` và `python scripts/draw_results.py` exit 0. Ba PDF biểu đồ sinh lại có text và pixel render giống bản base; diff nhị phân do metadata thời điểm tạo.
+- `python scripts/package_verify.py --out <BUILD_DIR>` exit 0; XeLaTeX/BibTeX nguồn và ZIP đều exit 0. PDF 50 trang, 42 trang nội dung chính, 3 trang phụ lục, 4 chương, 8 hình và 21 bảng. Text PDF nguồn/ZIP giống nhau. Hai underfull boxes; không có overfull, missing glyph, undefined citation/reference hoặc lỗi biên dịch. Font TeX Gyre Termes/Heros và Latin Modern Mono được nhúng.
+- `appendix_command_spacing_verified=true`: trên trang vật lý 49 (trang in 48), cả bốn lệnh `python scripts/audit_final_numbers.py`, `python scripts/make_tables.py`, `python scripts/draw_results.py`, `python scripts/package_verify.py --out build-review` xuất hiện đúng một lần theo `pdftotext`. Render 50 trang ở 150 dpi; xem contact sheet và xem kỹ các trang bảng, công thức, sơ đồ, ảnh giao diện, kết luận, phụ lục. Đối chiếu ảnh render trước/sau sửa bổ sung: chỉ trang vật lý 49 thay đổi, lệnh hiển thị đúng và không bị cắt.
+- PDF có 36 bookmark, 77 liên kết nội bộ có đích trang hợp lệ và 31 liên kết HTTPS. Số trang in liên tục 1–49 từ trang vật lý 2–50.
+- PDF SHA256 `f8ca37c9af9d560f3578405142e9334e3ecf8414c8cdc64f2f2f9a326b460d94`; ZIP SHA256 `3271b7fb0757c2d6c189e636574fc47fc352dc6961d5559c006af6a7dc8595f5`.
+- Chưa kiểm tra Overleaf trực tuyến. Trạng thái: PUSHED_PENDING_REVIEW, chờ reviewer nghiệm thu độc lập; chưa chốt bản nộp, không chạy R07.
+
+## Hồ sơ QA R05 và trước đó (lịch sử, giữ nguyên)
+
+# Kiểm tra hiện hành — R05
+
+- Base local và main repo đích cùng là `8ca614180db2aaf3d379c8967cc828550c643364`; tracked working tree sạch trước sửa. `git apply --check`, áp dụng nguyên văn `LEGAL_RAG_REVISION/R05_SOURCE.patch` và `git apply --reverse --check` đều exit 0. Source LaTeX và tài liệu reviewer không được sửa ngoài patch.
+- `python scripts/audit_final_numbers.py` exit 0: 25 baseline, 3 candidate, 8 bảng, CI, OOD split, ca lỗi và tỷ lệ độ trễ. Không sửa script hoặc dữ liệu số liệu.
+- `python scripts/package_verify.py --out <BUILD_DIR>` exit 0; nguồn và ZIP đều biên dịch XeLaTeX/BibTeX exit 0 với TeX Gyre Termes/Heros và Latin Modern Mono đã nhúng. PDF 48 trang, 43 trang nội dung chính, 4 chương, 8 hình, 19 bảng. Text PDF nguồn/ZIP giống nhau. Có 2 underfull boxes; không có overfull, missing glyph, undefined citation/reference hoặc lỗi biên dịch.
+- `pdfinfo`, `pdffonts` và `pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page` đều exit 0. Đã xem contact sheet 48 trang và xem riêng trang PDF 3–11, 48: tóm tắt, mục lục, mở đầu, công thức Chương 1, bảng nghiên cứu liên quan và tài liệu tham khảo. Không thấy chữ, công thức hoặc bảng bị cắt.
+- PDF có 35 bookmark đến đúng trang; 82 hyperlink gồm 71 liên kết nội bộ có đích trang hợp lệ và 11 liên kết HTTPS. Số trang in từ trang vật lý 2 đến 48 liên tục, tương ứng 1–47.
+- PDF SHA256 `93830aba5508c9e41837d22eff41430323a0ebce688c9e40a748754c6c6f5fd9`; ZIP SHA256 `76e9ddf9eeed7d6be6492de207e6ce250e996a60be305ab612a6fd624324c0ae`.
+- Chưa kiểm tra Overleaf trực tuyến. Trạng thái: PUSHED_PENDING_REVIEW, chờ reviewer nghiệm thu; không chạy R06.
+
+## Hồ sơ QA R04 và trước đó (lịch sử, giữ nguyên)
+
+# Kiểm tra hiện hành — R04
+
+- Base local và main repo đích cùng là `e2e4e4935443256b3941b803ca6d6b1e53512e37`; tracked working tree sạch trước sửa. `git apply --check`, áp dụng nguyên văn `LEGAL_RAG_REVISION/R04_SOURCE.patch` và `git apply --reverse --check` đều exit 0. Sau cập nhật trạng thái tracker, reverse check riêng hai file reviewer `chapters/chapter3.tex` và `evidence/implementation-review.md` vẫn exit 0.
+- `python scripts/audit_final_numbers.py` exit 0: 25 baseline, 3 candidate, 8 bảng, CI, OOD split, ca lỗi và tỷ lệ độ trễ. Không sửa script hoặc dữ liệu số liệu.
+- `python scripts/package_verify.py --out <BUILD_DIR>` exit 0; nguồn và ZIP đều biên dịch XeLaTeX/BibTeX exit 0 với TeX Gyre Termes/Heros và Latin Modern Mono đã nhúng. PDF 47 trang, 43 trang nội dung chính, 4 chương, 8 hình, 19 bảng; số trang liên tục. Text PDF nguồn/ZIP giống nhau. Có 2 underfull boxes; không có overfull, missing glyph, undefined citation/reference hoặc lỗi biên dịch.
+- `pdfinfo`, `pdffonts` và `pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page` đều exit 0. Đã xem contact sheet 47 trang và xem riêng trang PDF 21, 22, 24, 25, 26, 28, 29 để kiểm tra công thức, các bảng mới và ảnh giao diện Chương 3. Không thấy nội dung bị cắt.
+- PDF SHA256 `881def24aa89b1545ec082864ae64b9bfa37f3756df3edab16fb64adaf66dbf7`; ZIP SHA256 `366831470489153dd245fcfdcb14d28d095bd81ffde1ac0de638cdf38c126347`.
+- Chưa kiểm tra Overleaf trực tuyến. Trạng thái: PUSHED_PENDING_REVIEW, chờ reviewer nghiệm thu; không chạy R05.
+
+## Hồ sơ QA R03 và trước đó (lịch sử, giữ nguyên)
+
+# Kiểm tra hiện hành — R03
+
+- Áp dụng nguyên văn `LEGAL_RAG_REVISION/R03_SOURCE.patch` trên parent `46195909a60178456f44fecb09b923832153d676`; `git apply --check` trước và `git apply --reverse --check` sau áp dụng đều exit 0. Patch chỉ thay `chapters/chapter2.tex`, `figures/architecture.tex`, `figures/chunk-parent.tex` và thêm `figures/architecture-offline.tex`, `figures/proposed-policy.tex`.
+- `python scripts/audit_final_numbers.py` exit 0; audit xác nhận 25 baseline, 3 candidate, 8 bảng, CI, OOD split, ca lỗi và tỷ lệ độ trễ. Không sửa số liệu hoặc script của reviewer.
+- `python scripts/package_verify.py --out <BUILD_DIR>` exit 0; XeLaTeX/BibTeX nguồn và ZIP đều exit 0. PDF 44 trang, 40 trang nội dung chính, 4 chương, 8 hình, 16 bảng; số trang liên tục. Text PDF nguồn và ZIP giống nhau. Có 2 underfull boxes; không có overfull, missing glyph, undefined citation/reference hoặc lỗi biên dịch.
+- `pdfinfo report.pdf` và `pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page` đều exit 0. Đã xem contact sheet 44 trang, xem riêng trang PDF 12, 14, 17, 20 chứa bảng và sơ đồ mới. Không thấy nội dung bị cắt.
+- PDF SHA256 `d571a5ffc08df37f16a8d5d84d44857568c64955d9db5ab250c2591eed24e5ba`; ZIP SHA256 `8dcff8175d3a2a0abd996cbea2509a5861585a450150a50ef9661d5a78da6686`.
+- Chưa kiểm tra Overleaf trực tuyến. Trạng thái: PUSHED_PENDING_REVIEW; chỉ reviewer quyết định nghiệm thu. Không chạy R04.
+
+## Hồ sơ QA R02 và trước đó (lịch sử, giữ nguyên)
+
+# Kiểm tra hiện hành — R02
+
+- R01 và R01-FIX đã được reviewer APPROVED để chuyển R02; reviewer xác minh source/evidence và checksum, còn visual QA độc lập bảo lưu tới R06. R02 bổ sung 12 hàng truy hồi và đầu cuối trên baseline, 3 hàng ứng viên dựng lại, 4 CI, tách tuyến OOD 21+6, Demo theo ba nhãn và các ca lỗi bổ sung. Không sửa dữ liệu raw hoặc repository hệ thống.
+- `python scripts/make_tables.py`, `python scripts/audit_final_numbers.py`, `python scripts/draw_results.py` đều exit 0. Audit tính từ 25 báo cáo baseline và 3 báo cáo ứng viên, kiểm đủ 8 bảng, CI, OOD split và ca lỗi. BM25/Demo citation F1 là 0,848; candidate/robustness MRR là 0,856 và F1 là 0,481; LLM/robustness F1 là 0,731.
+- `python scripts/package_verify.py --out <BUILD_DIR>` exit 0; XeLaTeX/BibTeX từ nguồn và ZIP đều exit 0. PDF 40 trang, 36 trang nội dung chính, 4 chương, 6 hình, 16 bảng; số trang in liên tục. Text PDF nguồn và ZIP giống nhau. Mỗi log có 2 underfull; không có overfull, missing glyph, undefined citation/reference, lỗi LaTeX hoặc cảnh báo BibTeX.
+- `pdfinfo report.pdf` exit 0. `pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page` exit 0; đã xem contact sheet 40 trang, xem riêng toàn bộ các trang PDF 28–37 có bảng/hình/văn bản R02 và 10 trang nghi lỗi 6, 8, 9, 11, 14, 15, 22, 26, 31, 38. Không thấy bảng/hình/công thức bị cắt; bảng ca lỗi đứng trước phần q25.
+- PDF SHA256 `e2cf11a2737d32fbb66977eb1dc4f0355f4ac843328fce467831a373f79543ab`; ZIP SHA256 `00febcd0811a1fad384640d7196142691db2f50a1645166c923ac465ba1367c8`.
+- Chưa kiểm tra trực tiếp trên Overleaf. Trạng thái: PUSHED_PENDING_REVIEW, chờ reviewer nghiệm thu độc lập; chưa chạy R03.
+
+## Hồ sơ QA R01 và R01-FIX (lịch sử, giữ nguyên)
+
+# Kiểm tra hiện hành — R01 và R01-FIX
+
+- R01 chỉnh giao thức đánh giá, định nghĩa Hit@10/Full Recall, cách đọc joint strict và hành vi; R01-FIX làm rõ hai trường joint và đồng bộ hồ sơ QA.
+- Lần chạy gốc 29224ae và lần chấm lại 71c4c06 được ghi trong Chương 4; hồ sơ evidence lưu provenance đầy đủ. Không chạy lại benchmark hoặc sửa repository hệ thống.
+- PDF 37 trang, 33 trang nội dung chính, đúng 4 chương; số trang in liên tục từ trang vật lý 2.
+- `python scripts/audit_final_numbers.py`: exit 0; `python scripts/make_tables.py`: exit 0, không tạo diff nội dung; `python scripts/package_verify.py --out C:/Users/AnhTruong/AppData/Local/Temp/IntroAI-Legal-RAG-Report-R01-FIX-build`: exit 0. XeLaTeX/BibTeX nguồn và ZIP đều exit 0, text hai PDF giống nhau; hai log mỗi log có 2 cảnh báo underfull, không có overfull, missing glyph hoặc undefined citation/reference. Đã render toàn bộ 37 trang ở 150 dpi và xem contact sheet; xem riêng trang PDF 26, 27 (metric và định nghĩa joint) và 35 (Kết luận), không thấy chữ hoặc công thức bị cắt. PDF SHA256 `9265a0e61061e09af74f4cc79c329cd2d910abba0ff7818ea647742594819133`; ZIP SHA256 `94a27d5194b4f7771511e4644ec05506902662b2fa9b255da8a0cbdf4d2cc14d`.
+- Chưa kiểm tra trực tiếp trên Overleaf. Trạng thái: PUSHED_PENDING_REVIEW, chờ nghiệm thu độc lập.
+
+## Hồ sơ QA trước R01 (lịch sử, giữ nguyên; không mô tả bản hiện hành)
+
 # Kiểm tra hiện hành: bìa hai dòng và bỏ nguồn bốn bảng
 
 - Tiêu đề bìa được dàn đúng hai dòng, căn giữa, cỡ 19 pt; không thu nhỏ

@@ -1,0 +1,27 @@
+{
+  "package": "R01-FIX",
+  "status": "PUSHED_PENDING_REVIEW",
+  "parent_sha": "b63d7c55846425139c4bf65cbf00de514c9e9e4b",
+  "commit_message": "docs(report): R01 fix metric naming and QA provenance",
+  "commands": [
+    {"command": "python scripts/audit_final_numbers.py", "exit_code": 0},
+    {"command": "python scripts/make_tables.py", "exit_code": 0, "unexpected_content_diff": false},
+    {"command": "python scripts/package_verify.py --out C:/Users/AnhTruong/AppData/Local/Temp/IntroAI-Legal-RAG-Report-R01-FIX-build", "exit_code": 0},
+    {"command": "pdfinfo report.pdf", "exit_code": 0},
+    {"command": "pdftoppm -r 150 -png report.pdf C:/Users/AnhTruong/AppData/Local/Temp/IntroAI-Legal-RAG-Report-R01-FIX-build/page", "exit_code": 0}
+  ],
+  "pages_total": 37,
+  "pages_main_content": 33,
+  "chapters": 4,
+  "page_numbering_continuous": true,
+  "source_and_zip_pdf_text_identical": true,
+  "visual_audit": {"contact_sheet_pages": "1-37", "full_size_pages": [26, 27, 35], "issues": []},
+  "source_log": {"underfull": 2, "overfull": 0, "missing_character": 0, "undefined_reference_or_citation": 0, "latex_error": 0, "bibtex_warning": 0},
+  "zip_log": {"underfull": 2, "overfull": 0, "missing_character": 0, "undefined_reference_or_citation": 0, "latex_error": 0, "bibtex_warning": 0},
+  "pdf_sha256": "9265a0e61061e09af74f4cc79c329cd2d910abba0ff7818ea647742594819133",
+  "zip_sha256": "94a27d5194b4f7771511e4644ec05506902662b2fa9b255da8a0cbdf4d2cc14d",
+  "changed_files": ["chapters/chapter4.tex", "README.md", "FINAL_QA.md", "scripts/package_verify.py", "report.pdf", "report-overleaf.zip", "revision/PROGRESS.md", "revision/checkpoints/R01-FIX.md", "revision/qa/R01-FIX-summary.json"],
+  "direct_overleaf_test": false,
+  "latexmk_limit": "Perl unavailable; direct XeLaTeX/BibTeX source and ZIP builds passed",
+  "open_issues": []
+}

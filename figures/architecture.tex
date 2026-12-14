@@ -1,22 +1,37 @@
-\begin{tikzpicture}[b/.style={draw,rounded corners=2pt,align=center,font=\small\setstretch{1.05},fill=black!3,minimum height=10mm,text width=4.6cm},a/.style={-{Stealth[length=2mm]},semithick}]
-\node[font=\bfseries,anchor=south] at (0,1.0) {Chuẩn bị dữ liệu};
-\node[b,text width=10.7cm] (src) at (0,0) {Văn bản pháp luật và metadata nguồn};
-\node[b,text width=10.7cm] (prep) at (0,-1.25) {Chuẩn hóa văn bản; nhận diện Điều/Khoản; tạo chunk và parent};
-\node[b] (bm) at (-3.2,-2.8) {BM25\\Giữ dấu / bỏ dấu / bigram};
-\node[b] (dn) at (3.2,-2.8) {Vector MiniLM 384 chiều\\Tìm kiếm NumPy};
-\draw[a] (src)--(prep);\draw[a] (prep.south)--(bm.north);\draw[a] (prep.south)--(dn.north);
-\draw[dashed] (-6.1,-3.9)--(6.1,-3.9);
-\node[font=\bfseries,fill=white] at (-5,-3.9) {Hỏi đáp};
-\node[b,text width=2.5cm] (q) at (-4.65,-5) {Câu hỏi\\Phân tích, mở rộng};
-\node[b,text width=6.2cm] (rank) at (1.5,-5) {Ứng viên BM25 + dense; RRF\\Heuristic và xếp hạng theo Điều};
-\draw[a] (q)--(rank);
-\coordinate (join) at (1.5,-3.65);
-\draw (bm.south)|-(join);\draw (dn.south)|-(join);\draw[a] (join)--(rank.north);
-\node[b,text width=7cm] (context) at (0,-6.5) {Mở rộng parent, chọn nhóm Điều và ngữ cảnh};
-\draw[a] (rank.south)--(context.north);
-\node[b] (ext) at (-3.2,-8) {Extractive mặc định\\Chọn câu, kiểm tra ngưỡng};
-\node[b] (llm) at (3.2,-8) {LLM tùy chọn\\Prompt, marker, claim guard};
-\draw[a] (context.south)--(ext.north);\draw[a] (context.south)--(llm.north);
-\node[b,text width=9.5cm] (out) at (0,-9.6) {Câu trả lời hoặc thông báo thiếu căn cứ; trích dẫn và cảnh báo};
-\draw[a] (ext.south)--(ext.south |- out.north);\draw[a] (llm.south)--(llm.south |- out.north);
+\begin{tikzpicture}[
+ b/.style={draw,rounded corners=2pt,align=center,font=\small\setstretch{1.05},fill=black!3,minimum height=9mm,inner sep=5pt},
+ a/.style={-{Stealth[length=2mm]},semithick},
+ w/.style={b,draw=black!75,dashed,fill=black!7},
+ lab/.style={font=\small,fill=white,inner sep=2pt}]
+\node[b,text width=10.6cm] (q) at (0,0) {Câu hỏi $\longrightarrow$ phân tích tên luật, Điều và ý định\\Alias; lọc mềm khi suy ra văn bản};
+\node[align=center,font=\small] (d) at (0,-1.65) {Nhận diện\\tra cứu Điều trực tiếp?};
+\draw[semithick] (0,-.70)--(2.95,-1.65)--(0,-2.60)--(-2.95,-1.65)--cycle;
+\draw[a] (q.south)--(0,-.70);
+\node[b,text width=4.6cm] (lookup) at (-4.7,-3.5) {Lấy Điều/parent\\hoặc ghép đoạn};
+\node[b,text width=7.4cm] (method) at (2.8,-3.5) {Chọn phương thức BM25 / Dense / Hybrid};
+\draw[a] (-2.95,-1.65)-| node[lab,pos=.18,above]{Có} (lookup.north);
+\draw[a] (2.95,-1.65)-| node[lab,pos=.18,above]{Không} (method.north);
+\node[b,text width=4.6cm] (select) at (-4.7,-5.35) {Chọn câu hoặc hiển thị nội dung Điều\\(có thể rút gọn)};
+\draw[a] (lookup)--(select);
+\node[w,text width=4.6cm] (direct) at (-4.7,-7.55) {Trả trực tiếp\\Confidence quy tắc 0,92; cờ đủ bằng chứng = true\\Chưa kiểm thuộc tính};
+\draw[a] (select)--(direct);
+\node[b,text width=7.4cm] (retrieve) at (2.8,-5.1) {Lấy ứng viên; với Hybrid: BM25 + dense, RRF hợp nhất};
+\node[b,text width=7.4cm] (rerank) at (2.8,-6.65) {Heuristic $\longrightarrow$ xếp hạng mức Điều};
+\node[b,text width=7.4cm] (context) at (2.8,-8.1) {Mở rộng parent, chọn nhóm Điều và context};
+\draw[a] (method)--(retrieve);\draw[a] (retrieve)--(rerank);\draw[a] (rerank)--(context);
+\node[align=center,font=\small] at (2.8,-9.55) {Mode tạo\\trả lời?};
+\draw[semithick] (2.8,-8.70)--(5.00,-9.55)--(2.8,-10.40)--(.60,-9.55)--cycle;
+\draw[a] (context.south)--(2.8,-8.70);
+\node[b,text width=3.3cm] (ext) at (.25,-11.8) {Extractive\\Chọn câu; điểm heuristic và ngưỡng};
+\node[b,text width=3.35cm] (llm) at (5.25,-11.8) {LLM\\Prompt + marker; kiểm tra marker/claim};
+\draw[a] (.60,-9.55)-| (ext.north);\draw[a] (5.00,-9.55)-| (llm.north);
+\node[w,text width=3.35cm] (flag) at (5.25,-14.05) {Giữ đầu ra; cờ bằng chứng chưa chặn mọi khẳng định};
+\draw[a] (llm)--(flag);
+\draw[a,dashed] (llm.west)--node[lab,above]{Fallback}(ext.east);
+\node[b,text width=3.3cm] (exout) at (.25,-14.05) {Câu trả lời hoặc thông báo thiếu căn cứ};
+\draw[a] (ext)--(exout);
+\node[b,text width=11.6cm] (out) at (0,-16) {Đầu ra: nội dung, citation, mode, điểm và cảnh báo};
+\draw[a] (direct.south)|-(-4.7,-15.15)--(-4.7,-15.15 |- out.north);
+\draw[a] (exout.south)--(.25,-15.15 |- out.north);\draw[a] (flag.south)|-(4.7,-15.15)--(4.7,-15.15 |- out.north);
+\node[font=\small,align=center] at (0,-17.05) {Nét đứt trong ô: hạn chế đã nhận diện; mũi tên đứt: fallback.};
 \end{tikzpicture}

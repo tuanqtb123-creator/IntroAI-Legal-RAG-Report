@@ -1,0 +1,71 @@
+\unnumchapter{PHỤ LỤC: HỒ SƠ TÁI LẬP}
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\theHtable}{appendix.\arabic{table}}
+\setcounter{table}{0}
+
+\textbf{A. Phiên bản và định danh kết quả}
+
+Mã hệ thống đối chiếu được ghim tại \href{https://github.com/Terivn/Ai_Project/tree/92c170ac859d060109e2f183c7263b7edd9daac3}{snapshot hệ thống}; các định danh đầy đủ được ghi dưới đây để phân biệt lần tạo đầu ra, lần chấm lại và phiên bản đọc mã. Hai lần ghi nhận ngày 06/12/2026; chấm lại không chạy lại mô hình. Manifest identity là SHA-256 của JSON chuẩn hóa, khác SHA-256 byte của tệp.
+
+\begin{description}[style=nextline,leftmargin=1em,font=\normalfont\bfseries,itemsep=0pt,topsep=2pt,parsep=0pt]
+\item[Snapshot đối chiếu] \code{92c170ac859d060109e2f183c7263b7edd9daac3}
+\item[Suy luận gốc -- 2026-12-06T13:20:17Z] \code{29224ae8536c7a6df95521e3dc67e47279da2fa0}
+\item[Chấm lại -- 2026-12-06T15:03:44Z] \code{71c4c060b3375c6345a1deb5b7e76e9bc01d9830}
+\item[Baseline manifest identity] \code{8ea5b356f4333b59819e01e91710d8cedaa556d5c981ab248acab0ba6b96c341}
+\item[Corpus candidate dựng lại] \code{97b96ddc2032184a8c7fb15f28d0b3482a7512337e38529407724c6e656c02c8}
+\item[Corpus B2 gốc (khác candidate)] \code{fd9fcdcf81d4de7b2ea9898568863287baff7d17bdc3b895b3d09d6afb44f059}
+\item[Candidate manifest identity] \code{e92db880601a73ec1903b385c0725676b98f54a8c82896e03b638a4c585f1a4b}
+\end{description}
+
+\clearpage\noindent\textbf{B. Ánh xạ số liệu và nguồn}
+
+Các liên kết dưới đây trỏ tới artifact tại snapshot đối chiếu, không phải nhánh động. Các đường dẫn ở cột phải nằm trong repository báo cáo; gói Overleaf chỉ chứa tài nguyên biên dịch đã sinh.
+
+\begin{table}[htbp]\centering\small
+\caption{Nguồn thực nghiệm và hồ sơ dẫn xuất}\label{tab:reproduction}
+\begin{tabularx}{\textwidth}{p{2.3cm}YY}\toprule
+Nội dung & Nguồn hệ thống (đường dẫn tương đối) & Hồ sơ báo cáo\\\midrule
+Dev & \href{https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/results.json}{\code{data/eval/results.json}} & \code{evidence/metric-display-data.json}\\
+Robustness & \href{https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final/robustness/results.json}{\code{data/eval/final/robustness/results.json}} & \code{evidence/metric-display-data.json}\\
+Demo & \href{https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final/demo_questions/results.json}{\code{data/eval/final/demo_questions/results.json}} & \code{evidence/metric-display-data.json}\\
+So sánh & \href{https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final_report.json}{\code{data/eval/final_report.json}}, cây \code{data/eval/final/} & \code{evidence/plot-data.json}, \code{evidence/candidate-rebuilt.json}\\
+OOD & \href{https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final/llm/ood_hard/results.json}{\code{data/eval/final/llm/ood_hard/results.json}} & \code{evidence/cases-extra.json}\\
+Gold và ca lỗi & \href{https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/questions.jsonl}{\code{data/eval/questions.jsonl}}, các bộ tương ứng và \code{per_question} & \code{evidence/cases.json}, \code{evidence/cases-extra.json}\\
+Audit token & \href{https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final/run_log/chi_muc/audit_chunks_b2.txt}{Log audit candidate dựng lại} & \code{evidence/candidate-token-audit.md}\\
+UI & Ảnh thật BM25--extractive, offline, $k=6$ & \code{evidence/ui-q05/}: \code{capture.json}, \code{response.json}\\
+Chấm số & \href{https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/legal_rag/eval/metrics.py}{\code{legal_rag/eval/metrics.py}}, \code{runner.py} & \code{scripts/audit_final_numbers.py}, \code{evidence/final-number-audit.json}\\
+\bottomrule\end{tabularx}\end{table}
+\FloatBarrier
+
+\noindent\textbf{C. Định danh dữ liệu pháp luật}
+
+Bảng~\ref{tab:corpus-source} lấy từ \href{https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/corpus/documents.jsonl}{metadata corpus}. Ngày hiệu lực là giá trị được lưu trong metadata, không phải kết quả thẩm tra pháp lý hiện hành. Các liên kết là nguồn được lưu khi nạp, gồm cả bản từ trang tổng hợp LuatVietnam. Chưa xác minh riêng ngày tải, hash từng bản, toàn văn hợp nhất, sửa đổi và quyền sử dụng nội dung biên tập của trang nguồn.
+
+\begin{table}[htbp]\centering\small
+\caption{Văn bản, số hiệu, ngày hiệu lực ghi trong metadata và nguồn bản nạp}\label{tab:corpus-source}
+\begin{tabularx}{\textwidth}{Yll>{\raggedright\arraybackslash}p{2.2cm}}\toprule
+Văn bản & Số hiệu & Ngày hiệu lực & Nguồn nạp\\\midrule
+Luật Đất đai 2024 & 31/2024/QH15 & 01/08/2024 & \href{https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/31-2024-qh15_1.pdf}{Chính phủ}\\
+Bộ luật Lao động 2019 & 45/2019/QH14 & 01/01/2021 & \href{https://luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-so-45-2019-qh14-179015-d1.html}{LuatVietnam}\\
+Luật Nhà ở 2023 & 27/2023/QH15 & 01/08/2024 & \href{https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/luat27.pdf}{Chính phủ}\\
+Luật Căn cước 2023 & 26/2023/QH15 & 01/07/2024 & \href{https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/luat26.pdf}{Chính phủ}\\
+Luật Bảo hiểm xã hội 2024 & 41/2024/QH15 & 01/07/2025 & \href{https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/41-2024-qh15.pdf}{Chính phủ}\\
+Luật Hôn nhân và gia đình 2014 & 52/2014/QH13 & 01/01/2015 & \href{https://luatvietnam.vn/hon-nhan-gia-dinh/luat-hon-nhan-va-gia-dinh-2014-so-52-2014-qh13-87930-d1.html}{LuatVietnam}\\
+Luật Doanh nghiệp 2020 & 59/2020/QH14 & 01/01/2021 & \href{https://luatvietnam.vn/doanh-nghiep/luat-doanh-nghiep-2020-so-59-2020-qh14-186272-d1.html}{LuatVietnam}\\
+\bottomrule\end{tabularx}\end{table}
+\FloatBarrier
+
+\clearpage\noindent\textbf{D. Quy ước và quy trình kiểm tra}
+
+IR: truy hồi thông tin; QA: hỏi đáp; RRF: hợp nhất thứ hạng nghịch đảo; MRR: trung bình nghịch đảo thứ hạng; OOD: câu ngoài miền; CI: khoảng tin cậy; LLM: mô hình ngôn ngữ lớn. Chunk là đoạn truy hồi, parent là đoạn cha; citation là căn cứ được trích. $q$ là câu hỏi, $d$ là đoạn, $N$ là số đoạn, $m$ là chiều vector, $k$ là số kết quả, $G_q$ và $C_q$ là tập căn cứ vàng và trích dẫn. Joint strict là thước đo xấp xỉ lịch sử, không phải tỷ lệ đúng pháp lý.
+
+Để kiểm tra số liệu, chuẩn bị các kết quả và dataset đã ghim, đối chiếu manifest identity, hash và mẫu số theo Chương~\ref{chap:evaluation}. Hồ sơ \code{evidence/provenance.json} giữ đường dẫn và hash file sao chép; \code{cases.json} và \code{cases-extra.json} giữ đầu ra gốc. Ví dụ [S1] chỉ thay cách trình bày marker trong báo cáo, không sửa JSON hoặc ảnh. Đường dẫn local và cách chuẩn bị snapshot xem \code{evidence/README.md}. Từ repository báo cáo, dùng các lệnh sau:
+
+\begin{examplebox}
+\texttt{python scripts/audit\_final\_numbers.py}\par
+\texttt{python scripts/make\_tables.py}\par
+\texttt{python scripts/draw\_results.py}\par
+\texttt{python scripts/package\_verify.py --out build-review}
+\end{examplebox}
+
+Ba lệnh đầu kiểm tra hoặc tái tạo bảng/hình từ dữ liệu lưu sẵn; audit và sinh bảng candidate cần snapshot gốc phù hợp. Lệnh cuối đóng gói và biên dịch lại ZIP. Không chạy lại mô hình trong bước biên tập. Muốn đánh giá phương án sửa hệ thống, cần lưu kết quả mới riêng theo commit, cấu hình, corpus và rubric tương ứng; không ghi đè artifact lịch sử.

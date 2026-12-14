@@ -1,0 +1,32 @@
+{
+  "package": "R06",
+  "status": "PUSHED_PENDING_REVIEW",
+  "parent_sha": "73e4988c08e0ae4ee212e21648603b5e8db7db63",
+  "commit_message": "docs(report): R06 finalize appendix and build QA",
+  "patches": [
+    {"path": "LEGAL_RAG_REVISION/R06_SOURCE.patch", "sha256": "166068bab2efad8338a3d47726baac56a3749b478d2773d260493f23fae6555b", "apply_check_exit_code": 0, "apply_exit_code": 0, "reverse_check_exit_code": 0},
+    {"path": "LEGAL_RAG_REVISION/R06_COMMAND_SPACING_FIX.patch", "sha256": "5188a8a921e8f695d9ad04dcef02dc2561726fcd294ed3175fba85d57e49f0d3", "apply_check_exit_code": 0, "apply_exit_code": 0, "reverse_check_exit_code": 0}
+  ],
+  "commands": [
+    {"command": "python scripts/audit_final_numbers.py", "exit_code": 0, "runs": 2},
+    {"command": "python scripts/make_tables.py", "exit_code": 0},
+    {"command": "python scripts/draw_results.py", "exit_code": 0},
+    {"command": "python scripts/package_verify.py --out <BUILD_DIR>", "exit_code": 0},
+    {"command": "pdfinfo report.pdf", "exit_code": 0},
+    {"command": "pdffonts report.pdf", "exit_code": 0},
+    {"command": "pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page", "exit_code": 0},
+    {"command": "pdftotext -f 49 -l 49 -layout report.pdf -", "exit_code": 0}
+  ],
+  "audit": {"baseline_reports": 25, "candidate_reports": 3, "tables": 8, "ci": "passed", "ood_split": "passed", "extra_cases": "passed", "latency_ratios": "passed"},
+  "pdf": {"total_pages": 50, "main_content_pages": 42, "appendix_pages": 3, "chapters": 4, "figures": 8, "tables": 21, "printed_page_numbers": "1-49 on physical pages 2-50", "sha256": "f8ca37c9af9d560f3578405142e9334e3ecf8414c8cdc64f2f2f9a326b460d94"},
+  "zip": {"source_and_zip_pdf_text_identical": true, "sha256": "3271b7fb0757c2d6c189e636574fc47fc352dc6961d5559c006af6a7dc8595f5"},
+  "compile": {"source_xelatex_bibtex_exit_codes": [0, 0, 0, 0], "zip_xelatex_bibtex_exit_codes": [0, 0, 0, 0], "official_fonts_embedded": ["TeXGyreTermes", "TeXGyreHeros", "LMMono10"], "overfull_boxes": 0, "undefined_citations_refs": 0, "missing_glyphs": 0, "underfull_boxes": 2},
+  "navigation": {"bookmarks": 36, "internal_links": 77, "external_https_links": 31, "invalid_internal_targets": 0, "invalid_external_schemes": 0, "page_numbering_continuous": true},
+  "appendix_command_spacing_verified": true,
+  "appendix_commands_pdf_text": ["python scripts/audit_final_numbers.py", "python scripts/make_tables.py", "python scripts/draw_results.py", "python scripts/package_verify.py --out build-review"],
+  "visual_audit": {"contact_sheet_pages": "1-50", "full_size_changed_pages": [13, 15, 18, 21, 25, 26, 27, 29, 34, 36, 39, 40, 41, 42, 46, 47, 48, 49], "changed_render_pages_after_spacing_fix": [49], "issues": []},
+  "regenerated_figures": {"files": ["figures/behavior-comparison.pdf", "figures/generation-comparison.pdf", "figures/retrieval-comparison.pdf"], "text_and_pixel_render_identical_to_base": true, "binary_diff_reason": "PDF creation metadata"},
+  "changed_files": ["FINAL_QA.md", "README.md", "REVIEW_NOTES.md", "chapters/appendix.tex", "chapters/chapter2.tex", "chapters/chapter3.tex", "chapters/chapter4.tex", "chapters/conclusion.tex", "evidence/README.md", "evidence/candidate-token-audit.md", "evidence/mapping.json", "evidence/provenance.json", "figures/behavior-comparison.pdf", "figures/generation-comparison.pdf", "figures/retrieval-comparison.pdf", "main.tex", "report-overleaf.zip", "report.pdf", "revision/PROGRESS.md", "revision/REVIEW_DISPOSITION.md", "revision/checkpoints/R06.md", "revision/qa/R06-summary.json", "scripts/package_verify.py"],
+  "direct_overleaf_test": false,
+  "open_issues": ["Independent reviewer acceptance pending; this build is not the finally accepted submission"]
+}

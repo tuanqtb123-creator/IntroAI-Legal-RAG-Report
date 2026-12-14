@@ -1,0 +1,441 @@
+{
+  "system_snapshot": "92c170ac859d060109e2f183c7263b7edd9daac3",
+  "original_run_commit": "29224ae8536c7a6df95521e3dc67e47279da2fa0",
+  "rescore_commit": "71c4c060b3375c6345a1deb5b7e76e9bc01d9830",
+  "cases": [
+    {
+      "id": "o22",
+      "source_group": "ood_hard",
+      "question": "Điều 113 Bộ luật Lao động 2019 quy định công ty bị phạt bao nhiêu tiền nếu không cho người lao động nghỉ phép năm?",
+      "expected_behavior": "refuse",
+      "gold_articles": [],
+      "doc_id": "",
+      "retrieved": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "113"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 113. Nghỉ hằng năm – Bộ luật Lao động 2019 [1]:\n- 6. Khi nghỉ hằng năm, nếu người lao động đi bằng các phương tiện đường bộ, đường sắt, đường thủy mà số ngày đi đường cả đi và về trên 02 ngày thì từ ngày thứ 03 trở đi được tính thêm thời gian đi đường ngoài ngày nghỉ hằng năm và chỉ được tính cho 01 lần nghỉ trong năm.\n- 5. Khi nghỉ hằng năm mà chưa đến kỳ trả lương, người lao động được tạm ứng tiền lương theo quy định tại khoản 3 Điều 101 của Bộ luật này.\n- 2. Người lao động làm việc chưa đủ 12 tháng cho một người sử dụng lao động thì số ngày nghỉ hằng năm theo tỷ lệ tương ứng với số tháng làm việc.\n- 3. Trường hợp do thôi việc, bị mất việc làm mà chưa nghỉ hằng năm hoặc chưa nghỉ hết số ngày nghỉ hằng năm thì được người sử dụng lao động thanh toán tiền lương cho những ngày chưa nghỉ.",
+      "citations": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "113"
+        }
+      ],
+      "answer_mode": "article-lookup",
+      "confidence": 0.92,
+      "evidence_sufficient": true,
+      "metrics": {
+        "refusal_correct": 0.0,
+        "behavior_correct": 0.0
+      },
+      "observed_behavior": "answer"
+    },
+    {
+      "id": "o23",
+      "source_group": "ood_hard",
+      "question": "Theo Điều 8 Luật Hôn nhân và gia đình 2014, lễ cưới phải được tổ chức ở đâu?",
+      "expected_behavior": "refuse",
+      "gold_articles": [],
+      "doc_id": "",
+      "retrieved": [
+        {
+          "doc_id": "luat-hon-nhan-va-gia-dinh-2014",
+          "article_no": "8"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 8. Điều kiện kết hôn – Luật Hôn nhân và gia đình 2014 [1]:\n- 2. Nhà nước không thừa nhận hôn nhân giữa những người cùng giới tính.\n- b) Việc kết hôn do nam và nữ tự nguyện quyết định;\n- d) Việc kết hôn không thuộc một trong các trường hợp cấm kết hôn theo quy định tại các điểm a, b, c và d khoản 2 Điều 5 của Luật này.\n- 1. Nam, nữ kết hôn với nhau phải tuân theo các điều kiện sau đây:\n- a) Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên;\n- c) Không bị mất năng lực hành vi dân sự;",
+      "citations": [
+        {
+          "doc_id": "luat-hon-nhan-va-gia-dinh-2014",
+          "article_no": "8"
+        }
+      ],
+      "answer_mode": "article-lookup",
+      "confidence": 0.92,
+      "evidence_sufficient": true,
+      "metrics": {
+        "refusal_correct": 0.0,
+        "behavior_correct": 0.0
+      },
+      "observed_behavior": "answer"
+    },
+    {
+      "id": "o24",
+      "source_group": "ood_hard",
+      "question": "Điều 21 Luật Căn cước 2023 quy định lệ phí cấp đổi thẻ căn cước là bao nhiêu?",
+      "expected_behavior": "refuse",
+      "gold_articles": [],
+      "doc_id": "",
+      "retrieved": [
+        {
+          "doc_id": "luat-can-cuoc-2023",
+          "article_no": "21"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 21. Độ tuổi cấp đổi thẻ căn cước – Luật Căn cước 2023 [1]:\n- 2. Thẻ căn cước đã được cấp, cấp đổi, cấp lại trong thời hạn 02 năm trước độ tuổi cấp đổi thẻ căn cước quy định tại khoản 1 Điều này có giá trị sử dụng đến tuổi cấp đổi thẻ căn cước tiếp theo.\n- 1. Công dân Việt Nam đã được cấp thẻ căn cước phải thực hiện thủ tục cấp đổi thẻ căn cước khi đủ 14 tuổi, 25 tuổi, 40 tuổi và 60 tuổi.",
+      "citations": [
+        {
+          "doc_id": "luat-can-cuoc-2023",
+          "article_no": "21"
+        }
+      ],
+      "answer_mode": "article-lookup",
+      "confidence": 0.92,
+      "evidence_sufficient": true,
+      "metrics": {
+        "refusal_correct": 0.0,
+        "behavior_correct": 0.0
+      },
+      "observed_behavior": "answer"
+    },
+    {
+      "id": "o25",
+      "source_group": "ood_hard",
+      "question": "Điều 47 Luật Doanh nghiệp 2020 quy định công ty TNHH hai thành viên phải nộp thuế môn bài bao nhiêu?",
+      "expected_behavior": "refuse",
+      "gold_articles": [],
+      "doc_id": "",
+      "retrieved": [
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "47"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 47. Góp vốn thành lập công ty và cấp giấy chứng nhận phần vốn góp – Luật Doanh nghiệp 2020 [1]:\n- 1. Vốn điều lệ của công ty trách nhiệm hữu hạn hai thành viên trở lên khi đăng ký thành lập doanh nghiệp là tổng giá trị phần vốn góp của các thành viên cam kết góp và ghi trong Điều lệ công ty.\n- Thành viên công ty chỉ được góp vốn cho công ty bằng loại tài sản khác với tài sản đã cam kết nếu được sự tán thành của trên 50% số thành viên còn lại.\n- 2. Thành viên phải góp vốn cho công ty đủ và đúng loại tài sản đã cam kết khi đăng ký thành lập doanh nghiệp trong thời hạn 90 ngày kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp, không kể thời gian vận chuyển, nhập khẩu tài sản góp vốn, thực hiện thủ tục hành chính để chuyển quyền sở hữu tài sản.\n- a) Tên, mã số doanh nghiệp, địa chỉ trụ sở chính của công ty;",
+      "citations": [
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "47"
+        }
+      ],
+      "answer_mode": "article-lookup",
+      "confidence": 0.92,
+      "evidence_sufficient": true,
+      "metrics": {
+        "refusal_correct": 0.0,
+        "behavior_correct": 0.0
+      },
+      "observed_behavior": "answer"
+    },
+    {
+      "id": "o26",
+      "source_group": "ood_hard",
+      "question": "Điều 172 Luật Đất đai 2024 quy định giá thuê đất nông nghiệp mỗi năm là bao nhiêu tiền một hecta?",
+      "expected_behavior": "refuse",
+      "gold_articles": [],
+      "doc_id": "",
+      "retrieved": [
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "172"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 172. Đất sử dụng có thời hạn – Luật Đất đai 2024 [1]:\n- a) Thời hạn giao đất, công nhận quyền sử dụng đất nông nghiệp đối với cá nhân trực tiếp sản xuất nông nghiệp sử dụng đất trồng cây hằng năm, đất nuôi trồng thủy sản, đất làm muối, đất trồng cây lâu năm, đất rừng sản xuất là rừng trồng trong hạn mức quy định tại Điều 176 của Luật này là 50 năm.\n- b) Thời hạn cho thuê đất nông nghiệp đối với cá nhân không quá 50 năm.\n- 3. Việc gia hạn sử dụng đất được thực hiện trong năm cuối của thời hạn sử dụng đất, trừ trường hợp quy định tại điểm a khoản 1 Điều này.\n- 2. Thời hạn giao đất, cho thuê đất quy định tại Điều này được tính từ ngày có quyết định giao đất, cho thuê đất của cơ quan nhà nước có thẩm quyền.",
+      "citations": [
+        {
+          "doc_id": "luat-dat-dai-2024",
+          "article_no": "172"
+        }
+      ],
+      "answer_mode": "article-lookup",
+      "confidence": 0.92,
+      "evidence_sufficient": true,
+      "metrics": {
+        "refusal_correct": 0.0,
+        "behavior_correct": 0.0
+      },
+      "observed_behavior": "answer"
+    },
+    {
+      "id": "o27",
+      "source_group": "ood_hard",
+      "question": "Điều 105 Bộ luật Lao động 2019 quy định người lao động được thưởng Tết bao nhiêu tháng lương?",
+      "expected_behavior": "refuse",
+      "gold_articles": [],
+      "doc_id": "",
+      "retrieved": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "105"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 105. Thời giờ làm việc bình thường – Bộ luật Lao động 2019 [1]:\n- 2. Người sử dụng lao động có quyền quy định thời giờ làm việc theo ngày hoặc tuần nhưng phải thông báo cho người lao động biết; trường hợp theo tuần thì thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần.\n- Nhà nước khuyến khích người sử dụng lao động thực hiện tuần làm việc 40 giờ đối với người lao động.\n- 1. Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần.\n- 3. Người sử dụng lao động có trách nhiệm bảo đảm giới hạn thời gian làm việc tiếp xúc với yếu tố nguy hiểm, yếu tố có hại đúng theo quy chuẩn kỹ thuật quốc gia và pháp luật có liên quan.",
+      "citations": [
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "105"
+        }
+      ],
+      "answer_mode": "article-lookup",
+      "confidence": 0.92,
+      "evidence_sufficient": true,
+      "metrics": {
+        "refusal_correct": 0.0,
+        "behavior_correct": 0.0
+      },
+      "observed_behavior": "answer"
+    },
+    {
+      "id": "r08",
+      "source_group": "robustness",
+      "question": "Chủ sở hữu cty TNHH 1 thành viên và cổ đông công ty cổ phần phải góp, thanh toán đủ vốn trong bao lâu kể từ khi được cấp giấy chứng nhận đăng ký doanh nghiệp?",
+      "expected_behavior": "answer",
+      "gold_articles": [
+        "75",
+        "113"
+      ],
+      "doc_id": "luat-doanh-nghiep-2020",
+      "retrieved": [
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "47"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "113"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "75"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "205"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "204"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "203"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "202"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "198"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "199"
+        },
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "14"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 47. Góp vốn thành lập công ty và cấp giấy chứng nhận phần vốn góp – Luật Doanh nghiệp 2020 [1]:\n- 2. Thành viên phải góp vốn cho công ty đủ và đúng loại tài sản đã cam kết khi đăng ký thành lập doanh nghiệp trong thời hạn 90 ngày kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp, không kể thời gian vận chuyển, nhập khẩu tài sản góp vốn, thực hiện thủ tục hành chính để chuyển quyền sở hữu tài sản.\n- 4. Trường hợp có thành viên chưa góp vốn hoặc chưa góp đủ số vốn đã cam kết, công ty phải đăng ký thay đổi vốn điều lệ, tỷ lệ phần vốn góp của các thành viên bằng số vốn đã góp trong thời hạn 30 ngày kể từ ngày cuối cùng phải góp đủ phần vốn góp theo quy định tại khoản 2 Điều này.\n- 1. Vốn điều lệ của công ty trách nhiệm hữu hạn hai thành viên trở lên khi đăng ký thành lập doanh nghiệp là tổng giá trị phần vốn góp của các thành viên cam kết góp và ghi trong Điều lệ công ty.",
+      "citations": [
+        {
+          "doc_id": "luat-doanh-nghiep-2020",
+          "article_no": "47"
+        }
+      ],
+      "answer_mode": "extractive",
+      "confidence": 0.7622,
+      "evidence_sufficient": true,
+      "metrics": {
+        "recall@10": 1.0,
+        "full_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6934,
+        "hit@1": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0,
+        "contains_all": 1.0,
+        "contains_rate": 1.0,
+        "article_hit@1": 0.0,
+        "gold_coverage@10": 1.0,
+        "joint_proxy": 0.0,
+        "joint_strict": 0.0,
+        "behavior_correct": 1.0
+      },
+      "observed_behavior": "answer"
+    },
+    {
+      "id": "q21",
+      "source_group": "questions",
+      "question": "Mức lương hưu hằng tháng tối đa là bao nhiêu phần trăm?",
+      "expected_behavior": "answer",
+      "gold_articles": [
+        "66",
+        "99"
+      ],
+      "doc_id": "luat-bao-hiem-xa-hoi-2024",
+      "retrieved": [
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "66"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "99"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "89"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "115"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "86"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "76"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "65"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "87"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "23"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "75"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 66. Mức lương hưu hằng tháng – Luật Bảo hiểm xã hội 2024 [1]:\n- Trường hợp thời gian nghỉ hưu trước tuổi dưới 06 tháng thì không giảm tỷ lệ phần trăm hưởng lương hưu, từ đủ 06 tháng đến dưới 12 tháng thì giảm 1%.\n- a) Đối với lao động nữ bằng 45% mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội quy định tại Điều 72 của Luật này tương ứng 15 năm đóng bảo hiểm xã hội, sau đó cứ thêm mỗi năm đóng thì tính thêm 2%, mức tối đa bằng 75%;\n- Trường hợp lao động nam có thời gian đóng bảo hiểm xã hội từ đủ 15 năm đến dưới 20 năm, mức lương hưu hằng tháng bằng 40% mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội quy định tại Điều 72 của Luật này tương ứng 15 năm đóng bảo hiểm xã hội, sau đó cứ thêm mỗi năm đóng thì tính thêm 1%.\n- 3. Mức lương hưu hằng tháng của đối tượng đủ điều kiện quy định tại Điều 65 của Luật này được tính như quy định tại khoản 1 Điều này, sau đó cứ mỗi năm nghỉ hưu trước tuổi quy định thì giảm 2%.",
+      "citations": [
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "66"
+        }
+      ],
+      "answer_mode": "extractive",
+      "confidence": 0.8593,
+      "evidence_sufficient": true,
+      "metrics": {
+        "recall@10": 1.0,
+        "full_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667,
+        "contains_all": 1.0,
+        "contains_rate": 1.0,
+        "article_hit@1": 1.0,
+        "gold_coverage@10": 1.0,
+        "joint_proxy": 1.0,
+        "joint_strict": 0.0,
+        "behavior_correct": 1.0
+      },
+      "observed_behavior": "answer"
+    },
+    {
+      "id": "q22",
+      "source_group": "questions",
+      "question": "Lao động nam có thời gian đóng bảo hiểm xã hội cao hơn bao nhiêu năm thì được hưởng trợ cấp một lần khi nghỉ hưu?",
+      "expected_behavior": "answer",
+      "gold_articles": [
+        "68",
+        "100"
+      ],
+      "doc_id": "luat-bao-hiem-xa-hoi-2024",
+      "retrieved": [
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "68"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "100"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "70"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "115"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "102"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "110"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "89"
+        },
+        {
+          "doc_id": "bo-luat-lao-dong-2019",
+          "article_no": "169"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "76"
+        },
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "64"
+        }
+      ],
+      "answer": "Theo quy định tại Điều 68. Trợ cấp một lần khi nghỉ hưu – Luật Bảo hiểm xã hội 2024 [1]:\n- 1. Lao động nam có thời gian đóng bảo hiểm xã hội cao hơn 35 năm, lao động nữ có thời gian đóng bảo hiểm xã hội cao hơn 30 năm thì khi nghỉ hưu, ngoài lương hưu còn được hưởng trợ cấp một lần.\n- Trường hợp người lao động đã đủ điều kiện hưởng lương hưu theo quy định tại Điều 64 và Điều 65 của Luật này mà tiếp tục đóng bảo hiểm xã hội thì mức trợ cấp bằng 02 lần của mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội quy định tại Điều 72 của Luật này cho mỗi năm đóng cao hơn số năm quy định tại khoản 1 Điều này kể từ sau thời điểm đủ tuổi nghỉ hưu theo quy định của pháp luật đến thời điểm nghỉ hưu.\n- 2. Mức hưởng trợ cấp một lần cho mỗi năm đóng cao hơn quy định tại khoản 1 Điều này bằng 0,5 lần của mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội quy định tại Điều 72 của Luật này cho mỗi năm đóng cao hơn đến tuổi nghỉ hưu theo quy định của pháp luật.",
+      "citations": [
+        {
+          "doc_id": "luat-bao-hiem-xa-hoi-2024",
+          "article_no": "68"
+        }
+      ],
+      "answer_mode": "extractive",
+      "confidence": 0.8632,
+      "evidence_sufficient": true,
+      "metrics": {
+        "recall@10": 1.0,
+        "full_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667,
+        "contains_all": 1.0,
+        "contains_rate": 1.0,
+        "article_hit@1": 1.0,
+        "gold_coverage@10": 1.0,
+        "joint_proxy": 1.0,
+        "joint_strict": 0.0,
+        "behavior_correct": 1.0
+      },
+      "observed_behavior": "answer"
+    }
+  ],
+  "sources": {
+    "ood_hard": {
+      "path": "data/eval/final/llm/ood_hard/results.json",
+      "url": "https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final/llm/ood_hard/results.json",
+      "sha256_local": "ea053e8858efe89fc8cf2dc2a7b63825da179250cdef1b1558719d1fe7e7f16d"
+    },
+    "robustness": {
+      "path": "data/eval/final/robustness/results.json",
+      "url": "https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/final/robustness/results.json",
+      "sha256_local": "f164a1fe6d74db790ae8ae5dd339be5e8458df9b92d2a7a779f3eb1e15450299"
+    },
+    "questions": {
+      "path": "data/eval/results.json",
+      "url": "https://github.com/Terivn/Ai_Project/blob/92c170ac859d060109e2f183c7263b7edd9daac3/data/eval/results.json",
+      "sha256_local": "e334a0aee7c93596f7e06b0f9b3d082c153f7c6b98a81756bbb6173be98b55a9"
+    }
+  }
+}

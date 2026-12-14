@@ -3,6 +3,7 @@
 \documentclass[12pt,a4paper,oneside]{report}
 \input{preamble}
 \begin{document}
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \noindent
 \begin{tikzpicture}[remember picture,overlay]
@@ -41,6 +42,7 @@ Nguyễn Ngọc Tuấn & 23001948
 {Học kỳ 1, năm học 2026--2027\\[7pt]Hà Nội, 12/2026\par}
 \end{titlepage}
 \pagenumbering{arabic}
+\hypersetup{pageanchor=true}
 \chapter*{THÔNG TIN DỰ ÁN}
 \noindent\begin{tabularx}{\textwidth}{p{3.7cm}Y}
 \toprule
@@ -66,6 +68,8 @@ STT & Thành viên & Công việc phụ trách\\
 \bottomrule
 \end{tabularx}
 \clearpage
+\input{chapters/abstract}
+\clearpage
 \begingroup\small\setstretch{1.05}\setlength{\parskip}{0pt}
 \tableofcontents
 \endgroup
@@ -76,6 +80,7 @@ STT & Thành viên & Công việc phụ trách\\
 \input{chapters/chapter3}
 \input{chapters/chapter4}
 \input{chapters/conclusion}
+\input{chapters/appendix}
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}

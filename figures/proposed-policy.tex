@@ -1,0 +1,30 @@
+\begin{tikzpicture}[
+ b/.style={draw,dashed,rounded corners=2pt,align=center,font=\small\setstretch{1.05},fill=black!3,minimum height=9mm,inner sep=5pt},
+ a/.style={-{Stealth[length=2mm]},semithick,dashed},lab/.style={font=\small,fill=white,inner sep=2pt}]
+\node[font=\small\bfseries] at (0,0) {KIẾN TRÚC MỤC TIÊU -- CHƯA TRIỂN KHAI};
+\node[b,text width=7.2cm] (q) at (-2.5,-1) {Phân tích ý định, tên và phiên bản văn bản};
+\node[b,text width=7.2cm] (v) at (-2.5,-2.5) {Version Gate: văn bản/phiên bản tồn tại?};
+\node[b,text width=3.2cm] (vr) at (5.0,-2.5) {Không hỗ trợ phiên bản; nêu thiếu nguồn};
+\draw[a] (q)--(v);\draw[a] (v)--node[lab,above]{Không}(vr);
+\node[b,text width=7.2cm] (k) at (-2.5,-4.3) {Đủ khe thông tin cần thiết?};
+\node[b,text width=3.2cm] (kr) at (5.0,-4.3) {Hỏi làm rõ};
+\draw[a] (v)--node[lab,right]{Có}(k);\draw[a] (k)--node[lab,above]{Không}(kr);
+\node[b,text width=7.2cm] (i) at (-2.5,-5.95) {Ý định xem nguyên văn Điều?};
+\node[b,text width=3.2cm] (ir) at (5.0,-5.95) {Lookup sau xác minh; báo nếu rút gọn};
+\draw[a] (k)--node[lab,right]{Có}(i);\draw[a] (i)--node[lab,above]{Có}(ir);
+\node[b,text width=7.2cm] (r) at (-2.5,-7.6) {QA theo thuộc tính: truy hồi với ràng buộc phiên bản cứng};
+\draw[a] (i)--node[lab,right]{Không}(r);
+\node[b,text width=7.2cm] (e) at (-2.5,-9.4) {Evidence Gate: bằng chứng hỗ trợ đúng chủ thể, hành vi, giá trị, điều kiện và thuộc tính?};
+\node[b,text width=3.2cm] (er) at (5.0,-9.4) {Thiếu căn cứ hoặc hỏi thêm};
+\draw[a] (r)--(e);\draw[a] (e)--node[lab,above]{Không}(er);
+\node[b,text width=7.2cm] (g) at (-2.5,-11.35) {Tạo câu trả lời extractive hoặc LLM};
+\draw[a] (e)--node[lab,right]{Có}(g);
+\node[b,text width=7.2cm] (c) at (-2.5,-13.05) {Kiểm tra từng phát biểu và đủ bằng chứng};
+\node[b,text width=3.2cm] (fb) at (5.0,-13.05) {Fallback extractive; kiểm lại cùng điều kiện};
+\draw[a] (g)--(c);\draw[a] (c)--node[lab,above]{Không đạt}(fb);
+\node[b,text width=7.2cm] (ans) at (-2.5,-15) {Trả lời có căn cứ};
+\node[b,text width=3.2cm] (ref) at (5.0,-15) {Từ chối};
+\draw[a] (c)--node[lab,right]{Đạt}(ans);\draw[a] (fb)--node[lab,right]{Không đạt}(ref);
+\draw[a] (fb.south west)|-node[lab,pos=.7,above]{Đạt}(ans.east);
+\node[font=\small,align=center] at (0,-16.15) {Lỗi kỹ thuật: trả trạng thái error riêng. Mọi khối đều là đề xuất.};
+\end{tikzpicture}
